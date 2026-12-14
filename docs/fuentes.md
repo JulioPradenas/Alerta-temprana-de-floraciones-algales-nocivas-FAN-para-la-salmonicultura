@@ -8,7 +8,7 @@ Regla del proyecto: **toda cifra del README y del PLAN tiene una fila aquí con 
 
 | Fuente | Identificador | Cobertura | Estado |
 |---|---|---|---|
-| Copernicus Marine — CHL 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104`, `cmems_obs-oc_glo_bgc-plankton_my_l4-olci-300m_P1M` | 2016-04 → 2026-10 (127 pasos) | ✅ Verificado |
+| Copernicus Marine — CHL 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104`, `cmems_obs-oc_glo_bgc-plankton_my_l4-olci-300m_P1M` | 2016-04 → 2026-10 (127 pasos) | ✅ Verificado — **fijar versión `202211`**: la reprocesión `202611` anula abr/jul-2016 a nivel global (ver `reports/spike/C2.md`) |
 | Copernicus Marine — CHL 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104`, `..._my_l4-multi-4km_P1D` | 1997-09-06 → 2026-12-06 | ✅ Verificado |
 | Copernicus Marine — NRT 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | 2023-10-01 → 2026-12-13 (1.170 días) | ✅ Verificado |
 | Copernicus Marine — NRT 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | solo oct–nov 2026 | ⚠️ Historial insuficiente |
