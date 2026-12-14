@@ -11,7 +11,7 @@ Decidir con criterios numéricos, antes de comprometer 7 semanas, si los datos a
 
 | # | Chequeo | Umbral GO | Cómo se mide | Evidencia a guardar |
 |---|---|---|---|---|
-| **C1** | Crosswalk de centros | **≥ 95 %** de los 1.354 centros con ACS; las 83 ACS presentes | Join de la hoja "Centros de cultivo" de la planilla FAN; listar el 5 % restante y su causa | `reports/spike/C1_crosswalk.parquet` + tabla de faltantes |
+| **C1** | Crosswalk de centros | **≥ 95 %** de los 1.354 centros con ACS; las 83 ACS presentes | Join de las **tres** listas de centros de la planilla FAN (`Centros de cultivo` + los dos bloques de `Hoja3`); listar el 5 % restante y su causa | `reports/spike/C1_crosswalk.parquet` + `C1_faltantes.csv` + `C1.md` |
 | **C2** | Cobertura 300 m en los 3 eventos | **≥ 15 %** de píxeles válidos en el buffer del sitio ancla: Reloncaví abr-2016, Comau abr-2021, Magallanes oct-2026 | Recorte del zarr MY 300 m mensual + `flags`; `coverage_frac` por sitio | `reports/spike/C2_coverage.csv` + 3 mapas |
 | **C3** | NRT accesible y latencia | Descarga OK y **latencia observada ≤ 3 días** | Último chunk del NRT 4 km vs `end_datetime` del STAC | `reports/spike/C3_latency.md` con timestamp |
 | **C4** | Universo de casos | **≥ 3 sitios de caso + 2 controles por evento**, con centro/ACS y fuente | Catálogo mínimo a mano desde SERNAPESCA/IFOP | `reports/spike/C4_sites.csv` |
@@ -32,8 +32,11 @@ Decidir con criterios numéricos, antes de comprometer 7 semanas, si los datos a
 
 ## Checklist operativo (en orden)
 
-- [ ] Descargar la planilla FAN vigente y versionarla en `data/raw/sernapesca/` con fecha.
-- [ ] Hacer el join centros↔ACS y contar cobertura.
+- [x] Descargar la planilla FAN vigente y versionarla en `data/raw/sernapesca/` con fecha.
+- [x] Hacer el join centros↔ACS y contar cobertura → **C1: GO con restricciones** (`reports/spike/C1.md`).
+  - 1.354 / 1.354 centros con ACS asignable (100 %), 84 áreas en vez de 83.
+  - Restricción principal: ninguna hoja por sí sola cubre el universo; usar `acs_final` del crosswalk.
+  - `43` desdoblada en `43A`/`43B`; `62` (3 centros) sin área en `Hoja3` y sin región.
 - [ ] Recortar el 300 m de cada sitio ancla y calcular `coverage_frac`.
 - [ ] Descargar el último chunk NRT 4 km y medir latencia real.
 - [ ] Armar la lista de 3 sitios de caso + 2 controles por evento con fuente.

@@ -4,22 +4,43 @@ Se completa en S1–S2 a medida que se crean las tablas. Hasta ahora solo existe
 
 ## `dim_centro` — centros de cultivo
 
-Fuente: hoja `Centros de cultivo` de la planilla FAN de SERNAPESCA (1.354 filas).
+Fuente: cruce de las tres listas de la planilla FAN de SERNAPESCA (ver `reports/spike/C1.md`).
+El universo son los 1.354 centros de la hoja `Centros de cultivo`; la ACS sale del voto entre esa hoja y
+los dos bloques de `Hoja3`.
 
 | Columna | Tipo | Descripción |
 |---|---|---|
 | `codigo_centro` | string | Código del centro según SERNAPESCA. Clave primaria. |
-| `acs` | string | Área de Concesiones de Salmónidos (83 valores distintos). |
-| `macrozona` | string | Macrozona según la planilla. |
+| `acs` | string | Área de Concesiones de Salmónidos (**84** valores distintos; ver nota). |
+| `origen_acs` | string | Qué fuentes sostienen la etiqueta: `cc`, `b1`, `b2` o combinación con `+`. |
+| `region` | string | Región administrativa (`X`, `XI`, `XII`). Nula en 8 centros que no están en `Hoja3`. |
+| `macrozona` | string | Macrozona según la planilla. Coherente con `region` donde ambas existen. |
 | `sitio_ancla` | bool | `true` si el centro es uno de los sitios de caso/control del catálogo. |
 
 ## `dim_acs` — áreas de concesiones
 
 | Columna | Tipo | Descripción |
 |---|---|---|
-| `acs` | string | Clave primaria. 83 filas. |
+| `acs` | string | Clave primaria. **84 filas**. |
 | `region` | string | Región administrativa. |
 | `n_centros` | int | Número de centros en la ACS. |
+
+### Nota sobre el conteo de ACS: 83 no es el número correcto
+
+La hoja `Centros de cultivo` trae **82** etiquetas de ACS distintas (una de ellas es `SIN ACS`), y la
+documentación previa hablaba de 83. El número real de áreas operativas es **84**, por dos motivos:
+
+1. **`43` está desdoblada en `43A` y `43B`.** `Centros de cultivo` usa `43` para 8 centros; `Hoja3` los
+   separa (4 y 4). Son áreas distintas y el evento de octubre de 2026 afectó a ambas, así que agregarlas
+   ocultaría justo la distinción que importa.
+2. **`58` no aparece en `Centros de cultivo`:** el centro `120123` figura como `SIN ACS`, pero ambos
+   bloques de `Hoja3` le asignan `58`.
+
+En sentido inverso, **`62` no existe en `Hoja3`**: sus 3 centros (`120099`, `120100`, `120105`) solo están
+en `Centros de cultivo` y no tienen región. Queda fuera de `dim_acs` hasta revisión manual.
+
+**Ninguna hoja por sí sola cubre las 1.354 filas.** Cualquier conteo que se publique debe salir de
+`reports/spike/C1_crosswalk.parquet`, no de un `value_counts` sobre la hoja cruda.
 
 ## Umbrales de nocividad (referencia para el índice)
 
