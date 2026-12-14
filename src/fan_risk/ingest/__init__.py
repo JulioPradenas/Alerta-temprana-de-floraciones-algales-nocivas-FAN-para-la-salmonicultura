@@ -2,4 +2,4 @@
 
 from __future__ import annotations
 
-__all__ = ["centros"]
+__all__ = ["centros", "copernicus"]

@@ -37,7 +37,10 @@ Decidir con criterios numéricos, antes de comprometer 7 semanas, si los datos a
   - 1.354 / 1.354 centros con ACS asignable (100 %), 84 áreas en vez de 83.
   - Restricción principal: ninguna hoja por sí sola cubre el universo; usar `acs_final` del crosswalk.
   - `43` desdoblada en `43A`/`43B`; `62` (3 centros) sin área en `Hoja3` y sin región.
-- [ ] Recortar el 300 m de cada sitio ancla y calcular `coverage_frac`.
+- [x] Recortar el 300 m de cada sitio ancla y calcular `coverage_frac` → **C2: GO con restricciones** (`reports/spike/C2.md`).
+  - Versión fijada `202211`: Reloncaví abr-2016 17,39 %, Comau abr-2021 19,17 %, Magallanes oct-2026 30,37 % (umbral 15 %).
+  - Restricción principal: la reprocesión `202611` anula abr/jul-2016 a nivel global (0 válidos); no seguir «la última» sin re-verificar.
+  - Magallanes es un proxy de fiordo (área 43A/43B), no un buffer de centro: C4 debe fijar coordenadas reales.
 - [ ] Descargar el último chunk NRT 4 km y medir latencia real.
 - [ ] Armar la lista de 3 sitios de caso + 2 controles por evento con fuente.
 - [ ] Escribir el memo y crear el tag `spike-go` o `spike-pivot` en el repo.
