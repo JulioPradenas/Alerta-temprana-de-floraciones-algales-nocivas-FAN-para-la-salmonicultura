@@ -127,23 +127,22 @@ SERNAPESCA publica límites referenciales de nocividad por especie, en cél/mL, 
 
 ## Estructura del repositorio
 
+Lo que existe hoy (S0) y lo previsto para S1–S3:
+
 ```
-├── PLAN.md                      Plan completo (v2.1), con la evidencia verificada
+├── PLAN.md                      ✅ Plan completo (v2.1), con la evidencia verificada
 ├── docs/
-│   ├── backlog.md               8 épicas, 38 tickets, ruta crítica
-│   ├── protocolo_spike.md       Criterios numéricos del go/no-go (S0)
-│   ├── protocolo_piloto.md      Pre-registro del modo sombra (se congela en S4)
-│   ├── fuentes.md               Catálogo de fuentes con URLs y DOIs verificados
-│   └── adr/                     Decisiones de arquitectura (ADR-01…10)
+│   ├── backlog.md               ✅ 8 épicas, 38 tickets, ruta crítica
+│   ├── protocolo_spike.md       ✅ Criterios numéricos del go/no-go (S0)
+│   ├── protocolo_piloto.md      ✅ Pre-registro del modo sombra (se congela en S4)
+│   ├── fuentes.md               ✅ Qué está verificado y qué no
+│   ├── data_dictionary.md       ✅ Esquema de tablas (se completa en S1–S2)
+│   └── adr/                     ✅ Decisiones de arquitectura (ADR-01…10)
 ├── src/fan_risk/
-│   ├── ingest/                  Copernicus, ERA5, centros
-│   ├── features/                Anomalías y variables físicas
-│   ├── risk/                    Índice y triggers
-│   ├── eval/                    Backtest as-of y métricas
-│   ├── llm/                     Extracción del catálogo con citas
-│   └── pricing/                 Escenarios paramétricos
-├── tests/
-└── .github/workflows/ci.yml
+│   ├── anomaly.py               ✅ Anomalía robusta (mediana + MAD sobre log-clorofila)
+│   └── ingest/ · features/ · risk/ · eval/ · llm/ · pricing/   ⏳ S1–S5
+├── tests/                       ✅ 15 tests sobre anomaly.py
+└── .github/workflows/ci.yml     ✅ ruff + pytest (Python 3.11 / 3.12)
 ```
 
 ---
