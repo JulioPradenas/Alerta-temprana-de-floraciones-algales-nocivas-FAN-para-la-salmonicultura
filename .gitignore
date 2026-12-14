@@ -13,6 +13,9 @@ htmlcov/
 data/
 !data/.gitkeep
 *.parquet
+# Excepción: las evidencias del spike son pequeñas (<100 KB) y son la única
+# traza reproducible cuando `data/` no se versiona.
+!reports/spike/*.parquet
 *.zarr/
 *.nc
 

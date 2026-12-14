@@ -43,7 +43,16 @@ io = [
 # Solo para el spike de S0 y exploración
 spike = ["openpyxl>=3.1", "matplotlib>=3.8", "jupyterlab>=4.0"]
 # Herramientas de desarrollo
-dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.4"]
+# ``dev`` incluye lo que los tests necesitan para importar el paquete:
+# ``fan_risk.ingest`` usa pandas, y los fixtures escriben .xlsx con openpyxl.
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "pandas>=2.1",
+    "openpyxl>=3.1",
+    "pyarrow>=15",
+]
 
 [project.urls]
 Repository = "https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura"

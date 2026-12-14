@@ -1,0 +1,94 @@
+centro,causa,region,macrozona,acs_cc,acs_b1,acs_b2,acs_final
+100068,conflicto_acs_entre_fuentes,X,3 X,10A,10B,10A,10A
+120151,conflicto_acs_entre_fuentes,XII,SIN MACROZONA,43,43B,43B,43B
+120153,conflicto_acs_entre_fuentes,XII,SIN MACROZONA,43,43A,43A,43A
+120155,conflicto_acs_entre_fuentes,XII,SIN MACROZONA,43,43B,43B,43B
+120171,conflicto_acs_entre_fuentes,XII,SIN MACROZONA,43,43B,43B,43B
+120172,conflicto_acs_entre_fuentes,XII,SIN MACROZONA,43,43B,43B,43B
+120173,conflicto_acs_entre_fuentes,XII,SIN MACROZONA,43,43A,43A,43A
+120181,conflicto_acs_entre_fuentes,XII,SIN MACROZONA,43,43A,43A,43A
+101551,sin_region_en_hoja3,,5 X,17B,,,17B
+103624,sin_region_en_hoja3,,1 X,2,,,2
+110409,sin_region_en_hoja3,,2 XI,28B,,,28B
+110826,sin_region_en_hoja3,,2 XI,23C,,,23C
+120099,sin_region_en_hoja3,,SIN MACROZONA,62,,,62
+120100,sin_region_en_hoja3,,SIN MACROZONA,62,,,62
+120105,sin_region_en_hoja3,,SIN MACROZONA,62,,,62
+120159,sin_region_en_hoja3,,SIN MACROZONA,53,,,53
+101551,solo_en_centros_de_cultivo,,5 X,17B,,,17B
+103624,solo_en_centros_de_cultivo,,1 X,2,,,2
+110409,solo_en_centros_de_cultivo,,2 XI,28B,,,28B
+110826,solo_en_centros_de_cultivo,,2 XI,23C,,,23C
+120099,solo_en_centros_de_cultivo,,SIN MACROZONA,62,,,62
+120100,solo_en_centros_de_cultivo,,SIN MACROZONA,62,,,62
+120105,solo_en_centros_de_cultivo,,SIN MACROZONA,62,,,62
+120159,solo_en_centros_de_cultivo,,SIN MACROZONA,53,,,53
+100070,solo_en_hoja3_fuera_del_universo,X,,,,,
+100081,solo_en_hoja3_fuera_del_universo,X,,,,,
+100093,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+100100,solo_en_hoja3_fuera_del_universo,X,,,,,
+100205,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+100304,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+100332,solo_en_hoja3_fuera_del_universo,X,,,,,
+100369,solo_en_hoja3_fuera_del_universo,X,,,,,
+100370,solo_en_hoja3_fuera_del_universo,X,,,,,
+100389,solo_en_hoja3_fuera_del_universo,X,,,,,
+100390,solo_en_hoja3_fuera_del_universo,X,,,,,
+100394,solo_en_hoja3_fuera_del_universo,X,,,,,
+100427,solo_en_hoja3_fuera_del_universo,X,,,,,
+100437,solo_en_hoja3_fuera_del_universo,X,,,,,
+100507,solo_en_hoja3_fuera_del_universo,X,,,,,
+100510,solo_en_hoja3_fuera_del_universo,X,,,,,
+100511,solo_en_hoja3_fuera_del_universo,X,,,,,
+100522,solo_en_hoja3_fuera_del_universo,X,,,,,
+100545,solo_en_hoja3_fuera_del_universo,X,,,,,
+100546,solo_en_hoja3_fuera_del_universo,X,,,,,
+100556,solo_en_hoja3_fuera_del_universo,X,,,,,10B
+100578,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+100600,solo_en_hoja3_fuera_del_universo,X,,,,,
+100616,solo_en_hoja3_fuera_del_universo,X,,,,,
+100617,solo_en_hoja3_fuera_del_universo,X,,,,,
+100618,solo_en_hoja3_fuera_del_universo,X,,,,,
+100625,solo_en_hoja3_fuera_del_universo,X,,,,,
+100627,solo_en_hoja3_fuera_del_universo,X,,,,,
+100628,solo_en_hoja3_fuera_del_universo,X,,,,,
+100671,solo_en_hoja3_fuera_del_universo,X,,,,,
+100968,solo_en_hoja3_fuera_del_universo,X,,,,,
+100972,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+101051,solo_en_hoja3_fuera_del_universo,X,,,,,
+101278,solo_en_hoja3_fuera_del_universo,X,,,,,
+101332,solo_en_hoja3_fuera_del_universo,X,,,,,
+101477,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+101478,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+101479,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+101480,solo_en_hoja3_fuera_del_universo,X,,,,,
+101521,solo_en_hoja3_fuera_del_universo,X,,,,,
+101522,solo_en_hoja3_fuera_del_universo,X,,,,,
+101707,solo_en_hoja3_fuera_del_universo,X,,,,,
+101746,solo_en_hoja3_fuera_del_universo,X,,,,,
+101851,solo_en_hoja3_fuera_del_universo,X,,,,,
+101862,solo_en_hoja3_fuera_del_universo,X,,,,,
+101866,solo_en_hoja3_fuera_del_universo,X,,,,,
+101955,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+103068,solo_en_hoja3_fuera_del_universo,X,,,,,7
+103426,solo_en_hoja3_fuera_del_universo,XIV,,,,,
+104413,solo_en_hoja3_fuera_del_universo,X,,,,,17B
+110037,solo_en_hoja3_fuera_del_universo,XI,,,,,
+110038,solo_en_hoja3_fuera_del_universo,XI,,,,,
+110612,solo_en_hoja3_fuera_del_universo,XI,,,,,18C
+110954,solo_en_hoja3_fuera_del_universo,XI,,,,,28B
+120162,solo_en_hoja3_fuera_del_universo,XII,,,,,53
+120180,solo_en_hoja3_fuera_del_universo,XII,,,,,50B
+120206,solo_en_hoja3_fuera_del_universo,XII,,,,,50B
+120207,solo_en_hoja3_fuera_del_universo,XII,,,,,50B
+120208,solo_en_hoja3_fuera_del_universo,XII,,,,,49B
+120210,solo_en_hoja3_fuera_del_universo,XII,,,,,52
+120211,solo_en_hoja3_fuera_del_universo,XII,,,,,52
+120215,solo_en_hoja3_fuera_del_universo,XII,,,,,50B
+120216,solo_en_hoja3_fuera_del_universo,XII,,,,,50B
+120217,solo_en_hoja3_fuera_del_universo,XII,,,,,52
+120220,solo_en_hoja3_fuera_del_universo,XII,,,,,52
+120221,solo_en_hoja3_fuera_del_universo,XII,,,,,51
+120222,solo_en_hoja3_fuera_del_universo,XII,,,,,51
+120223,solo_en_hoja3_fuera_del_universo,XII,,,,,51
+90040,solo_en_hoja3_fuera_del_universo,IX,,,,,
