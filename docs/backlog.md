@@ -1,0 +1,111 @@
+# Backlog — épicas, tickets y criterios de aceptación
+
+**Base:** PLAN.md v2.1 · **Modalidad:** full-time, 8 semanas (S0–S8, 15-dic-2026 → 14-feb-2027) · **Total:** 8 épicas, 38 tickets
+
+**Leyenda de prioridad:** P0 = bloquea la semana · P1 = entra en v1.0 · P2 = nice-to-have.
+**Leyenda de estado:** `[ ]` pendiente · `[x]` hecho.
+
+---
+
+## E0 — Fundaciones (S0, 15–20 dic) · 6 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E0.1 | Repo público + CI | `git init`, README, licencia MIT, GitHub Actions corriendo `pytest` en un PR de prueba | P0 | — |
+| E0.2 | Cuentas y credenciales | CMEMS, CDS (ERA5), Gemini API key, (GCP solo si se usa); secretos en `.env` no versionado | P0 | — |
+| E0.3 | `docs/adr/` ADR-01…10 | 10 ADRs en formato contexto/decisión/consecuencias; cada uno cita §3 del PLAN | P0 | — |
+| E0.4 | Spike C1–C4 | `reports/spike/` con las 4 evidencias y pesos medidos vs umbral | P0 | E0.1 |
+| E0.5 | Memo go/no-go | `reports/memo_go_no_go.md` con decisión y tag `spike-go` o `spike-pivot` | P0 | E0.4 |
+| E0.6 | Post #1 | "El hallazgo de resolución: 4 km vs 300 m en un fiordo chileno" publicado | P1 | E0.4 |
+
+## E1 — Sitios y datos base (S1, 21–27 dic) · 5 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E1.1 | `dim_centro` + `dim_acs` | 1.354 centros y 83 ACS como Parquet; sin duplicados; columnas tipadas; test de conteo | P0 | E0.5 |
+| E1.2 | Crosswalk centro↔ACS + snapshot | Planilla FAN versionada con fecha en `data/raw/sernapesca/`; join ≥ 95 % (C1) | P0 | E1.1 |
+| E1.3 | Concesiones / respaldo | Si SUBPESCA no está accesible, usar `dim_acs` como respaldo y documentarlo en `docs/fuentes.md` | P1 | E1.1 |
+| E1.4 | Sitios de caso + controles | `reports/spike/C4_sites.csv`: ≥3 sitios de caso + 2 controles por evento, con centro/ACS y fuente | P0 | E1.2 |
+| E1.5 | `data_dictionary.md` + Dagster skeleton | Diccionario de cada tabla/columna; `dagster_project/` con un asset dummy que corre | P0 | E1.1 |
+
+## E2 — Ingesta completa (S2, 28 dic–3 ene) · 6 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E2.1 | Ingesta MY 4 km y 300 m | Assets descargan y recortan 40–56°S/66–78°O; Parquet particionado por año/mes | P0 | E1.5 |
+| E2.2 | Ingesta NRT 4 km y 300 m | Mismo pipeline; latencia medida y registrada | P0 | E2.1 |
+| E2.3 | Ingesta GLORYS12V1 + PHY | SST, salinidad, MLD, corrientes; ventana correcta (PHY solo últimos 2 años) | P0 | E2.1 |
+| E2.4 | Ingesta ERA5/ERA5T | Viento, ssrd, tp, t2m; 0,25°; recorte a la zona | P0 | E2.1 |
+| E2.5 | Tests de calidad de datos | No nulos donde no debe haberlos (p. ej. coords); `coverage_frac` reportado; flags aplicados; ningún valor imputado sin marca | P0 | E2.1–E2.4 |
+| E2.6 | Climatología precomputada integrada | Asset consume `..._multi-climatology-4km_P1D` y la expone como baseline | P1 | E2.1 |
+
+## E3 — Señal + casos (S3, 4–10 ene) · 6 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E3.1 | Anomalía de clorofila | `y=log10(CHL+0.1)`, climatología mediana ±15 d, z con MAD; tests unitarios con serie sintética | P0 | E2.5 |
+| E3.2 | Features físicas y atmosféricas | SST, salinidad, estratificación, viento, ssrd, lluvia 7–14 d; tabla `fact_ambient_site_week` | P0 | E2.3, E2.4 |
+| E3.3 | Índice v0 + explain | 3 niveles (Normal/Vigilancia/Alerta) con pesos en YAML; contribución de variables por nivel | P0 | E3.1, E3.2 |
+| E3.4 | Caso Comau 2021 | Figura 300 m vs 4 km, serie temporal, valores; notebook reproducible | P0 | E3.1 |
+| E3.5 | Caso Reloncaví 2016 | Igual que E3.4 | P0 | E3.1 |
+| E3.6 | Lanzamiento público | Dashboard v0.1 desplegado + post #2 + repo público con README entendible en 5 min | P0 | E3.3 |
+
+## E4 — Backtest as-of + protocolo (S4, 11–17 ene) · 5 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E4.1 | `backtest_asof.py` | Cada predicción usa solo datos con timestamp ≤ t; test que verifica que no hay leakage | P0 | E3.3 |
+| E4.2 | Métricas | Recall por evento, lead time, carga de alertas, acierto espacial; tabla vs baseline | P0 | E4.1 |
+| E4.3 | Informe de backtest | `reports/backtest.md` con estudio de casos + rangos; sin AUC/accuracy; límites explícitos | P0 | E4.2 |
+| E4.4 | Protocolo publicado | `docs/protocolo_piloto.md` v1.0 con fecha y hash SHA-256 en repo y boletín | P0 | E4.3 |
+| E4.5 | Modo sombra operando | Primer boletín semanal emitido y archivado antes del desenlace; cron en GH Actions | P0 | E4.4 |
+
+## E5 — Catálogo LLM (S5, 18–24 ene) · 4 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E5.1 | Corpus | ≥20 fragmentos de SERNAPESCA, IFOP, papers y prensa, con URL y fecha | P0 | E1.5 |
+| E5.2 | Extractor con citas + Pydantic | Esquema §7.5; sin cita ⇒ `null`; validación y reintento; cached | P0 | E5.1 |
+| E5.3 | Golden set + evaluación | 20–30 ítems etiquetados a mano; F1 ≥ 0,90 en fechas/números/región; **0 campos sin cita** | P0 | E5.2 |
+| E5.4 | `event_catalog.parquet` revisado | Revisión humana completa; `revision_humana=true` en todas las filas | P0 | E5.3 |
+
+## E6 — Producto (S6, 25–31 ene) · 3 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E6.1 | Dashboard v1 | Mapa por ACS, series, fichas de evento, metodología, límites y disclaimer en todas las vistas | P0 | E3.6 |
+| E6.2 | Boletín semanal automatizado | Se genera y publica cada lunes; incluye predicción, disclaimer y hash del protocolo | P1 | E4.5 |
+| E6.3 | API / FastAPI | Endpoint `/risk?site=`; solo si el tiempo alcanza | P2 | E6.1 |
+
+## E7 — Pricing + prueba externa (S7, 1–7 feb) · 3 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E7.1 | Nota paramétrica | 3–4 pp: `risk_index` vs `parametric_trigger`, 2–3 triggers, payout, basis risk, descargo | P0 | E4.2 |
+| E7.2 | Frecuencia y severidad | Excedencias 1997–2026 (intervalos amplios); severidad por escenario, rango no punto | P0 | E7.1 |
+| E7.3 | Validación Magallanes 2026 | Análisis a 300 m del evento oct-2026; ¿el índice habría alertado? | P0 | E3.3 |
+
+## E8 — Cierre (S8, 8–14 feb) · 6 tickets
+
+| ID | Ticket | Criterio de aceptación | P | Dep. |
+|---|---|---|---|---|
+| E8.1 | Tests y docs | `pytest` verde; README, `data_dictionary`, `fuentes.md` actualizados | P0 | E2–E7 |
+| E8.2 | Reporte técnico | 6–10 pp con método, resultados, límites y lecciones | P0 | E8.1 |
+| E8.3 | Video 3 min | Demo del dashboard + explicación del método | P1 | E6.1 |
+| E8.4 | 2 posts finales | Uno técnico, uno de cierre/lecciones | P1 | E8.2 |
+| E8.5 | Bullets CV/LinkedIn | 3 bullets con números verificables | P1 | E8.2 |
+| E8.6 | Release v1.0 | Tag `v1.0`, changelog, repo público | P0 | E8.1–E8.5 |
+
+---
+
+## Orden de ejecución sugerido (lo que pediste)
+
+1. **E0 primero, y dentro de E0: E0.1 → E0.4 → E0.5.** El repo y CI antes que nada (2 h); luego el spike (C1–C4, 3 días); el memo go/no-go congela la decisión. Sin tag `spike-go`, no se empieza E1.
+2. **E1 en cuanto haya GO.** La unidad de análisis (centros↔ACS) es el cuello de botella de todo lo demás; si falla C1/C4, se pivota aquí y no después.
+3. **E2 en bloque** (ingesta). Es la semana más mecánica y la que más se puede paralelizar con `dask`; no mezclar con análisis.
+4. **E3 → E4 seguidos.** La señal se construye y se evalúa con el mismo código de features; el protocolo (E4.4) se congela **antes** de emitir el primer boletín (E4.5). Este es el punto de no retorno del piloto.
+5. **E5 en paralelo con E6** si el tiempo aprieta: el catálogo LLM no bloquea el dashboard, pero sí la nota paramétrica (E7).
+6. **E6 → E7 → E8.** El lanzamiento público (E3.6, 10-ene) es deliberado: debe existir algo público antes de las entrevistas de mediados de enero. E7 y E8 se pueden solapar si el dashboard ya está estable.
+7. **Lo que NO se adelanta:** pricing (E7) no empieza hasta que el backtest (E4) esté cerrado; el catálogo LLM (E5) no bloquea E3/E4; la API (E6.3) es P2 y se corta si el tiempo no alcanza.
+
+**Ruta crítica:** E0 → E1 → E2 → E3 → E4 → E6 → E8. Todo lo demás (E5, E7, E6.2, E6.3) es paralelizable o recortable.

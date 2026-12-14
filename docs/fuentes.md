@@ -1,0 +1,70 @@
+# Fuentes: qué está verificado y qué no
+
+Regla del proyecto: **toda cifra del README y del PLAN tiene una fila aquí con URL y fecha de consulta.** Lo que no se pudo verificar se marca explícitamente y no se usa en el discurso público.
+
+Última revisión: **14-dic-2026**.
+
+## 1. Datos satelitales y climáticos
+
+| Fuente | Identificador | Cobertura | Estado |
+|---|---|---|---|
+| Copernicus Marine — CHL 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104`, `cmems_obs-oc_glo_bgc-plankton_my_l4-olci-300m_P1M` | 2016-04 → 2026-10 (127 pasos) | ✅ Verificado |
+| Copernicus Marine — CHL 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104`, `..._my_l4-multi-4km_P1D` | 1997-09-06 → 2026-12-06 | ✅ Verificado |
+| Copernicus Marine — NRT 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | 2023-10-01 → 2026-12-13 (1.170 días) | ✅ Verificado |
+| Copernicus Marine — NRT 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | solo oct–nov 2026 | ⚠️ Historial insuficiente |
+| Climatología diaria 4 km | `cmems_obs-oc_glo_bgc-plankton_my_l4-multi-climatology-4km_P1D_202311` | referencia 2008 | ✅ Verificado |
+| GLORYS12V1 | `GLOBAL_MULTIYEAR_PHY_001_030` | 1993 → presente | ✅ Documentado (no descargado aún) |
+| PHY operacional | `GLOBAL_ANALYSISFORECAST_PHY_001_024` | últimos ~2 años | ✅ Documentado |
+| ERA5 / ERA5T | CDS | 1940 → presente | ✅ Documentado |
+
+**Acceso:** zarr S3 anónimo, sin cuenta. Los buckets **no son estables** (`mdl-arco-time-043` para MY, `mdl-arco-time-044` para NRT) y el nombre del producto lleva un sufijo mensual. Se leen desde el `dataset.stac.json` de cada ítem; nunca se hardcodean.
+
+## 2. Umbrales y centros de cultivo (SERNAPESCA)
+
+**Planilla de seguimiento de contingencia FAN**
+`https://www.sernapesca.cl/app/uploads/2018/03/planilla_seguimiento_contingencia_fan_v20260312.xlsx`
+Consultada 14-dic-2026 · HTTP 200 · 270.486 B · versión diaria en la URL.
+
+| Hoja | Contenido | Uso |
+|---|---|---|
+| `1. Información general` | Instrucciones y glosario | Contexto |
+| `2. Seguimiento diario FAN` | Plantilla vacía (A1:AH1000) | Esquema de campos a replicar |
+| `Listado microalgas` | 22 especies con límite referencial cél/mL | Umbrales del índice |
+| `Centros de cultivo` | **1.354 filas** (código, ACS, macrozona) | `dim_centro` |
+
+**1.354 centros de cultivo · 83 ACS distintas.** Es la fuente que reemplaza a las concesiones de SUBPESCA como unidad de análisis.
+
+Respaldo normativo de los umbrales: **Res. Ex. N° 2198** y **Res. Ex. N° 6073** (2018), citadas en la propia planilla. El texto de la 6073 no está disponible en línea (URL 404 al intentarlo); se cita como referencia indirecta.
+
+## 3. Eventos y evidencia científica
+
+| Evento | Cifra | Fuente |
+|---|---|---|
+| Reloncaví 2016 | US$ 800 M · mayor mortalidad de peces cultivados registrada | Mardones et al. 2021, *STOTEN* 766, [10.1016/j.scitotenv.2020.144383](https://doi.org/10.1016/j.scitotenv.2020.144383) |
+| Reloncaví 2016 | Condiciones hidroclimáticas del bloom | León-Muñoz et al. 2018, *Sci Rep* 8, [10.1038/s41598-018-19461-4](https://doi.org/10.1038/s41598-018-19461-4) |
+| Comau 2021 | 4.120 t retiradas = 95 % en ACS 17A (~4.337 t) | SERNAPESCA, reporte 20-abr-2021 |
+| Comau 2021 | ~70 mg/L in-situ · ~70.000 cél/mL | Pinto-Torres et al. 2022, [10.5281/zenodo.7032991](https://doi.org/10.5281/zenodo.7032991) |
+| Magallanes 2026 | 917,79 t · ACS 43A/43B · contingencia cerrada 14-oct-2026 | SERNAPESCA |
+| Umbrales salmón | Cuantificación de umbrales de nocividad | Montes et al. 2018, *Harmful Algae*, [10.1016/j.hal.2018.05.004](https://doi.org/10.1016/j.hal.2018.05.004) |
+| Chiloé 2016 (evento distinto) | Influencia del vertimiento de salmones muertos | Armijo et al. 2020, *MPB*, [10.1016/j.marpolbul.2019.110603](https://doi.org/10.1016/j.marpolbul.2019.110603) |
+
+### Hallazgo que sostiene el ADR-08
+
+Mardones et al. (2021) concluye, textualmente en su abstract, que **"no hay correlación entre la magnitud de la mortalidad de peces y la abundancia de células algales, ni con la edad de los peces"**. Es la razón por la que el índice alerta sobre *riesgo* y no estima daño, y por la que el pricing paramétrico tiene basis risk estructural.
+
+## 4. No verificado — no usar en el discurso público
+
+| Afirmación | Estado |
+|---|---|
+| Decreto de emergencia preventiva FAN nov-2026 → jun-2027 | ❌ Sin decreto ni resolución a la vista. Circula en resúmenes secundarios. **Fuera del pitch.** |
+| Concesiones de acuicultura SUBPESCA (xls oct-2026) | ❌ Rutas clásicas 404. `datos.gob.cl` devuelve 0 resultados. Sustituido por los 1.354 centros de SERNAPESCA. |
+| Mapa FAN de IFOP | ❌ No localizado como capa descargable. |
+| Informes sanitarios SERNAPESCA 2025 | ❌ No descargados. |
+| Texto de la Res. Ex. 6073-2018 | ❌ 404. Los umbrales se citan vía la planilla, que sí los contiene. |
+
+## 5. Cómo se verificó
+
+- DOIs contra la API de Crossref (`api.crossref.org/works/<doi>`) y DataCite para Zenodo.
+- Disponibilidad de la planilla FAN con `curl -I` y apertura con `openpyxl` para contar filas y hojas.
+- Cobertura y latencia leyendo los `dataset.stac.json` de cada ítem STAC de Copernicus, no de la documentación.
+- `coverage_frac` del 300 m recortando el zarr real sobre el recuadro de Comau.

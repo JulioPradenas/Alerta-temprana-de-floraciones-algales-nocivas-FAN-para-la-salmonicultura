@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Datos: nunca se versionan crudos ni derivados (ver docs/data_dictionary.md)
+data/
+!data/.gitkeep
+*.parquet
+*.zarr/
+*.nc
+
+# Credenciales
+.env
+.env.*
+!.env.example
+credentials*.json
+
+# Sistema
+.DS_Store
+.idea/
+.vscode/
+.dagster/
