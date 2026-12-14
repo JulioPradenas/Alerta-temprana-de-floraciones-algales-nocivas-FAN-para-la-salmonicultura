@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Si usas este software o los datos derivados, cítalo con los metadatos de abajo."
+title: "Alerta temprana de floraciones algales nocivas (FAN) para la salmonicultura chilena"
+abstract: >-
+  Piloto abierto de vigilancia satelital que construye un índice explicable de
+  riesgo de episodios FAN por centro de cultivo y ACS en Los Lagos y Magallanes,
+  a partir de clorofila de Copernicus Marine (300 m mensual y 4 km diario),
+  reanálisis físico y ERA5. Incluye backtest as-of, catálogo de eventos con
+  citas y operación en modo sombra con protocolo pre-registrado. No es una
+  alerta oficial ni reemplaza a IFOP o SERNAPESCA.
+type: software
+version: "0.1.0"
+date-released: "2026-12-14"
+license: MIT
+authors:
+  - family-names: Pradenas
+    given-names: Julio
+    email: pradnas@gmail.com
+    affiliation: "Independiente"
+keywords:
+  - harmful algal blooms
+  - FAN
+  - salmonicultura
+  - Copernicus Marine
+  - ocean colour
+  - Chile
+  - anomaly detection
+  - early warning
+repository-code: "https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura"
+url: "https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura"
+language: es
