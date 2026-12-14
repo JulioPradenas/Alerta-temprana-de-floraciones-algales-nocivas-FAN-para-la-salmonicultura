@@ -19,12 +19,13 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: GIS",
 ]
-dependencies = []
+dependencies = [
+    "numpy>=1.26",
+]
 
 [project.optional-dependencies]
 # Núcleo científico. Se instala con: pip install -e ".[sci]"
 sci = [
-    "numpy>=1.26",
     "pandas>=2.1",
     "xarray>=2024.1",
     "zarr>=2.18,<3",
