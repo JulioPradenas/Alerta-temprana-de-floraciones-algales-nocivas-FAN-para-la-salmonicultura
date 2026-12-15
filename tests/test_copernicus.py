@@ -1,4 +1,4 @@
-"""Tests del acceso al L4 300 m y de la medición de cobertura (criterio C2).
+"""Tests del acceso al L4 300 m, la cobertura (C2) y la latencia NRT (C3).
 
 Dos capas, como en ``test_centros.py``:
 
@@ -8,30 +8,47 @@ Dos capas, como en ``test_centros.py``:
    comportamiento ante ventana vacía (``nan``, no 0: un mes vacío no es un
    mes con señal cero). También fija que ``flags`` desalineadas revienten en
    vez de producir un ``land_frac`` silenciosamente malo.
+   Para C3: el cálculo de latencia y ``last_valid_day`` sobre un dataset
+   sintético en memoria (retrocede hasta encontrar datos, respeta el límite).
 2. **Red** (marcados ``network``, se omiten con ``-m 'not network'``): resuelven
    el STAC real y miden los tres sitios ancla en ambas versiones del producto.
    Fijan el hallazgo de C2: la reforcesión ``202611`` anula abr/jul-2016 y la
    ``202211`` no; Comau y Magallanes coinciden entre versiones. Si Copernicus
    publica una versión nueva y estos números cambian, el test lo delata en vez
    de dejar pasar un CSV obsoleto en silencio — igual que el fixture de la
-   planilla real en C1.
+   planilla real en C1. Los de C3 verifican el feed diario real (NRT y MY):
+   el STAC declara un fin y el zarr lo respalda con datos en Comau.
 
-Los valores fijados son los medidos el 2026-12-14 (ver ``reports/spike/C2.md``).
+Los valores fijados son los medidos el 2026-12-14 (ver ``reports/spike/C2.md``
+y ``C3_latency.md``). Los tests de red de C3 comparan contra el instante real
+de ejecución, no contra una fecha hardcodeada: siguen valiendo mañana.
 """
 
 from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 import pytest
 
 from fan_risk.ingest.copernicus import (
+    DATASET_MY_DIARIO,
+    DATASET_NRT_DIARIO,
+    PRODUCT_ID,
+    PRODUCT_ID_NRT,
     SITIOS_ANCLA,
     UMBRAL_C2,
+    UMBRAL_C3_DIAS,
     SiteBox,
+    build_latency_report,
     coverage_stats,
+    fetch_stac,
+    last_valid_day,
+    latency_days,
     measure_box,
     open_asset,
     passes_c2,
+    passes_c3,
     resolve_asset,
 )
 
@@ -43,6 +60,11 @@ requires_sci_io = pytest.mark.skipif(
     pytest.importorskip("xarray", reason="xarray no instalado (extra sci)") is None
     or pytest.importorskip("s3fs", reason="s3fs no instalado (extra io)") is None,
     reason="extras sci/io no instalados",
+)
+
+requires_xarray = pytest.mark.skipif(
+    pytest.importorskip("xarray", reason="xarray no instalado (extra sci)") is None,
+    reason="extra sci no instalado",
 )
 
 
@@ -159,3 +181,101 @@ class TestProductoReal:
             assert s.n_valid == 11806
             assert s.coverage_frac == pytest.approx(0.3037, abs=0.001)
             assert passes_c2(s)
+
+
+class TestLatencyLogic:
+    """Funciones puras de C3 (sin red). La única excepción es ``last_valid_day``,
+    que opera sobre un ``xarray.Dataset`` sintético en memoria."""
+
+    def test_umbral_c3_es_3_dias(self):
+        assert UMBRAL_C3_DIAS == 3.0
+        assert passes_c3(3.0)  # el borde pasa: ≤ 3 días
+        assert passes_c3(1.96)
+        assert not passes_c3(3.01)
+        assert not passes_c3(float("nan"))  # sin dato no se aprueba por defecto
+
+    def test_latency_days_fraccionario_y_tz(self):
+        ref = datetime(2026, 12, 13, tzinfo=UTC)
+        med = datetime(2026, 12, 14, 23, 2, 38, tzinfo=UTC)
+        assert latency_days(ref, med) == pytest.approx(1.9602, abs=1e-3)
+        # naive se interpreta como UTC en vez de explotar
+        assert latency_days(datetime(2026, 12, 13), med) == pytest.approx(1.9602, abs=1e-3)
+        assert latency_days(ref, ref) == 0.0
+
+    @requires_xarray
+    def test_last_valid_day_retrocede_hasta_encontrar_datos(self):
+        xr = pytest.importorskip("xarray")
+        # Ultimos 3 dias vacios; el 4o desde el final (2026-12-10) tiene datos.
+        dias = [datetime(2026, 12, 7) + timedelta(days=i) for i in range(7)]
+        chl = np.full((7, 4, 5), np.nan)
+        chl[3, 0, 0] = 5.0  # 2026-12-10
+        chl[0, 1, 1] = 3.0  # 2026-12-07 (no debe ganar: hay uno mas reciente)
+        ds = xr.Dataset(
+            {"CHL": (["time", "latitude", "longitude"], chl)},
+            coords={
+                "time": dias,
+                "latitude": [-42.6, -42.5, -42.4, -42.3],
+                "longitude": [-72.8, -72.7, -72.6, -72.5, -72.4],
+            },
+        )
+        site = SITIOS_ANCLA["comau"]
+        assert last_valid_day(ds, site) == "2026-12-10"
+        # Con lookback=2 solo mira 13 y 12: ninguno tiene datos.
+        assert last_valid_day(ds, site, max_lookback=2) is None
+
+    @requires_xarray
+    def test_last_valid_day_sin_datos_devuelve_none(self):
+        xr = pytest.importorskip("xarray")
+        dias = [datetime(2026, 12, 10) + timedelta(days=i) for i in range(3)]
+        ds = xr.Dataset(
+            {"CHL": (["time", "latitude", "longitude"], np.full((3, 2, 2), np.nan))},
+            coords={
+                "time": dias,
+                "latitude": [-42.6, -42.5],
+                "longitude": [-72.8, -72.7],
+            },
+        )
+        assert last_valid_day(ds, SITIOS_ANCLA["comau"]) is None
+
+
+@pytest.mark.network
+@requires_sci_io
+class TestLatenciaReal:
+    """Feed diario real (NRT y MY). Lento: descarga el eje temporal y los
+    últimos chunks de cada zarr. No entra en CI (sin red ni extras sci/io)."""
+
+    @pytest.mark.slow
+    def test_nrt_cumple_c3_y_stac_coincide_con_dato(self):
+        ahora = datetime.now(UTC)
+        rep = build_latency_report(
+            "NRT diario 4 km (prueba)", PRODUCT_ID_NRT, f"{DATASET_NRT_DIARIO}_202311", ahora
+        )
+        assert rep.n_time > 1000  # serie diaria desde oct-2023
+        assert rep.last_valid_day is not None
+        # El STAC declara y el dato respalda: mismo día de cierre…
+        assert rep.declared_and_observed_agree
+        assert rep.last_day_axis == rep.last_valid_day
+        # …y la observación no puede ser peor que la declaración por construcción.
+        assert rep.latency_observed_days <= rep.latency_stac_days + 1e-9
+        # El criterio C3 propiamente tal.
+        assert passes_c3(rep.latency_observed_days)
+        assert rep.latency_observed_days == pytest.approx(rep.latency_stac_days, abs=1 / 86400)
+
+    @pytest.mark.slow
+    def test_stac_diario_trae_end_datetime(self):
+        doc = fetch_stac(PRODUCT_ID_NRT, f"{DATASET_NRT_DIARIO}_202311")
+        assert doc["properties"]["end_datetime"]  # existe y no es null
+        doc_my = fetch_stac(PRODUCT_ID, f"{DATASET_MY_DIARIO}_202611")
+        assert doc_my["properties"]["end_datetime"]
+
+    @pytest.mark.slow
+    def test_my_diario_de_referencia_queda_fuera_del_umbral(self):
+        ahora = datetime.now(UTC)
+        rep = build_latency_report(
+            "MY diario 4 km (referencia)",
+            PRODUCT_ID,
+            f"{DATASET_MY_DIARIO}_202611",
+            ahora,
+        )
+        assert rep.last_valid_day is not None
+        assert rep.latency_observed_days > UMBRAL_C3_DIAS
