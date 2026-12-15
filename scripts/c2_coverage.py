@@ -151,6 +151,8 @@ def _memo(df: pd.DataFrame) -> str:
             )
 
     rel_old = fila("reloncavi", "202211")
+    comau_old = fila("comau", "202211")
+    mag_old = fila("magallanes", "202211")
     lines += [
         "",
         "**Decisión: GO con restricciones.** En la versión `202211` los tres eventos",
@@ -174,7 +176,8 @@ def _memo(df: pd.DataFrame) -> str:
         f"| 202211 (Reloncaví) | {rel_old.coverage_frac:.2%} | 42,3 % | 40,4 % | — |",
         "",
         "Para Comau abr-2021 y Magallanes oct-2026 ambas versiones coinciden pixel a",
-        "pixel (1258 y 11806 válidos). Es una regresión de la reprocesión, no un límite",
+        f"pixel ({int(comau_old.n_valid)} y {int(mag_old.n_valid)} válidos). Es una regresión "
+        "de la reprocesión, no un límite",
         "del sensor: el mismo mes, en la versión anterior, tiene datos y banderas",
         "normales.",
         "",
@@ -198,9 +201,12 @@ def _memo(df: pd.DataFrame) -> str:
         "2. **`coverage_frac` con tierra en el denominador es conservadora.** Un recuadro",
         "   con mucha costa baja el porcentaje sin que falte observación de mar; interpretar",
         "   siempre junto a `land_frac` / `coverage_water_frac`.",
-        "3. **Magallanes es un proxy de fiordo, no un buffer de centro.** La planilla FAN no",
-        "   trae coordenadas; el recuadro representa el cuerpo de agua del área 43A/43B",
-        "   (Multiexport Patagonia). C4 debe fijar los sitios de caso con coordenadas reales.",
+        "3. **Magallanes se corrigió al caso real.** La primera medición usó Seno",
+        "   Skyring como proxy; las coordenadas de los centros 43A/43B (SUBPESCA,",
+        "   C4) están en Seno Taraba (comuna de Natales, ~1,8° al norte y al oeste).",
+        "   El recuadro ahora cubre los 7 centros del evento y se volvió a medir:",
+        f"   cobertura {mag_old.coverage_frac:.2%} en Seno Taraba "
+        f"({int(mag_old.n_valid)}/{int(mag_old.n_total)} válidos), sobre el umbral de 15 %.",
         "4. **Abr/jul-2016 no existen en `202611`.** Cualquier serie que parta de la versión",
         "   nueva pierde el mes del evento mayor registrado. El backtest de Reloncaví usa",
         "   `202211` o declara el hueco explícitamente.",

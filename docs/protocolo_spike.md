@@ -38,12 +38,16 @@ Decidir con criterios numéricos, antes de comprometer 7 semanas, si los datos a
   - Restricción principal: ninguna hoja por sí sola cubre el universo; usar `acs_final` del crosswalk.
   - `43` desdoblada en `43A`/`43B`; `62` (3 centros) sin área en `Hoja3` y sin región.
 - [x] Recortar el 300 m de cada sitio ancla y calcular `coverage_frac` → **C2: GO con restricciones** (`reports/spike/C2.md`).
-  - Versión fijada `202211`: Reloncaví abr-2016 17,39 %, Comau abr-2021 19,17 %, Magallanes oct-2026 30,37 % (umbral 15 %).
+  - Versión fijada `202211`: Reloncaví abr-2016 17,39 %, Comau abr-2021 19,17 %, Magallanes oct-2026 21,68 % (umbral 15 %).
   - Restricción principal: la reprocesión `202611` anula abr/jul-2016 a nivel global (0 válidos); no seguir «la última» sin re-verificar.
-  - Magallanes es un proxy de fiordo (área 43A/43B), no un buffer de centro: C4 debe fijar coordenadas reales.
+  - Magallanes se corrigió al cerrar C4: las coordenadas reales de los centros 43A/43B están en Seno Taraba, no en Seno Skyring; la medición corregida es 439/2.025 = 21,68 % y sigue sobre el umbral.
 - [x] Descargar el último chunk NRT 4 km y medir latencia real → **C3: GO** (`reports/spike/C3_latency.md`).
   - NRT diario 4 km: latencia observada 1,96 días (≤ 3), con timestamp de medición; STAC `end_datetime` y último dato real (Comau) coinciden.
   - MY diario de referencia: 8,96 días — fuera del umbral, queda descartado por evidencia.
   - Dataset diario correcto: `gapfree-multi-4km_P1D` (el `multi-4km_P1M` del mismo producto es mensual).
-- [ ] Armar la lista de 3 sitios de caso + 2 controles por evento con fuente.
-- [ ] Escribir el memo y crear el tag `spike-go` o `spike-pivot` en el repo.
+- [x] Armar la lista de 3 sitios de caso + 2 controles por evento con fuente → **C4: GO con restricciones** (`reports/spike/C4.md`, `C4_sites.csv`).
+  - 3+2 en Reloncaví (ACS 2 vs 3A), 5+2 en Comau (ACS 17A vs 16), 7+2 en Magallanes (ACS 43A/43B vs 44); centro, ACS, coordenadas y fuente por fila.
+  - Centros/ACS de la planilla FAN y el crosswalk C1; coordenadas y topónimos del MapServer oficial de SUBPESCA (14-dic-2026).
+  - Restricción principal: los controles son de conveniencia (ACS vecina no mencionada en la fuente del evento; ausencia de reporte, no prueba negativa).
+  - Pendiente: el centro `Loncochalgua` (Comau) no se mapea a código en SUBPESCA; Reloncaví se trabaja a nivel de ACS porque la fuente científica no individualiza centros.
+- [x] Escribir el memo y crear el tag `spike-go` o `spike-pivot` en el repo → **GO con restricciones**: `reports/memo_go_no_go.md`; tag `spike-go` creado al mergear.

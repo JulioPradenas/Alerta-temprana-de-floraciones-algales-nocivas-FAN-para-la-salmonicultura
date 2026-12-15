@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado: S0 — spike de viabilidad en curso (dic 2026).** Este repositorio todavía **no tiene resultados**. Lo que sigue documenta el diseño, los datos verificados y lo que se va a medir. Los resultados se publican a medida que existen, incluidos los negativos.
+> **Estado: S0 — spike de viabilidad cerrado (14-dic-2026): GO con restricciones.** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
 
 ---
 
