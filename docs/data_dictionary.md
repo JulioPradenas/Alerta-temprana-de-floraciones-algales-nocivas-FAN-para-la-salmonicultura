@@ -9,9 +9,12 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `dim_centro` | Implementada (S1, E1.1) | `data/processed/dim_centro.parquet`; `scripts/build_dimensions.py` |
 | `dim_acs` | Implementada (S1, E1.1) | `data/processed/dim_acs.parquet`; `scripts/build_dimensions.py` |
 | `dim_sitio_c4` | Implementada (S1, E1.4/C4) | `reports/spike/C4_sites.csv` |
-| `fact_chl_4km_diario` | Implementada (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_my.py` |
+| `fact_chl_4km_diario` | Implementada; backfill API en curso (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_chl_api.py` / `ingest_my.py` |
 | `fact_chl_nrt_4km` | Implementada (S2, E2.2, piloto) | `data/processed/chl_nrt_4km/`; `scripts/ingest_nrt.py` |
-| `fact_chl_300m_sitio` | Implementada (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
+| `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
+| `phy_glorys` | Piloto 2021-04 (S2, E2.3) | `data/processed/phy_glorys/`; `scripts/ingest_fisica.py` |
+| `phy_anfc` | Piloto 2026-10 (S2, E2.3) | `data/processed/phy_anfc/`; `scripts/ingest_fisica.py` |
+| `era5_diario` | Script listo; muestra en cola (S2, E2.4) | `data/processed/era5/`; `scripts/ingest_era5.py` |
 | `fact_evento` | Definida; se implementa en S5 | — |
 | `fact_ambient_site_week` | Definida; se implementa en S3 | — |
 
@@ -124,6 +127,44 @@ centro 100124: 324 filas, 154 válidas.
 rechaza nulos en coordenadas/metadatos, `chl` infinito o fuera de [0, 1000],
 flags fuera de 0..3 y `chl` finito en píxeles de tierra. No se imputa ningún
 valor: `NaN` se conserva y se reporta `coverage_frac`.
+
+## `phy_glorys` y `phy_anfc` — física diaria GLORYS12V1 / PHY (S2, E2.3)
+
+`phy_glorys` usa `cmems_mod_glo_phy_my_0.083deg_P1D-m` (versión `202311`,
+GLORYS12V1); `phy_anfc` usa los datasets operacionales `202406` de
+`GLOBAL_ANALYSISFORECAST_PHY_001_024`. Se pide superficie a 0,5 m de
+profundidad y se descarta la dimensión `depth` al pasar a Parquet; recorte
+40–56°S / 66–78°O; partición `year=/month=/part-0.parquet`. Los pilotos
+cargaron 2021-04 (GLORYS) y 2026-10 (PHY).
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `time` | datetime | Día del paso diario. |
+| `latitude`, `longitude` | float | Grilla 1/12° del producto. |
+| `thetao` | float | Temperatura potencial superficial (°C). |
+| `so` | float | Salinidad práctica superficial (1e-3). |
+| `uo`, `vo` | float | Componentes de corriente superficial (m/s). |
+| `mlotst` | float | Profundidad de la capa de mezcla (m). |
+| `asset` | string | `GLOBAL_MULTIYEAR_PHY_001_030` o `GLOBAL_ANALYSISFORECAST_PHY_001_024`. |
+| `version` | string | Versión del dataset. |
+| `downloaded_at` | string | Instante UTC de la descarga. |
+
+## `era5_diario` — ERA5 diaria (S2, E2.4)
+
+Dataset `derived-era5-single-levels-daily-statistics`: `daily_mean` para
+`u10`/`v10`/`t2m` y `daily_sum` para `ssrd`/`tp`; recorte 40–56°S / 66–78°O;
+partición `year=/month=/part-0.parquet`. La cola del CDS puede demorar; el
+script `scripts/ingest_era5.py` escribe el Parquet cuando termina la petición.
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `time` | datetime | Día (UTC). |
+| `latitude`, `longitude` | float | Grilla 0,25°. |
+| `u10`, `v10` | float | Viento a 10 m, componentes (m/s). |
+| `t2m` | float | Temperatura a 2 m (K). |
+| `ssrd` | float | Radiación solar superficial acumulada (J/m²); `daily_sum`. |
+| `tp` | float | Precipitación total acumulada (m); `daily_sum`. |
+| `asset`, `version`, `downloaded_at` | string | Trazabilidad (`ERA5`, `cds`, timestamp). |
 
 ## Umbrales de nocividad (referencia para el índice)
 

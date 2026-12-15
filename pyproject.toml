@@ -44,6 +44,8 @@ io = [
 spike = ["openpyxl>=3.1", "matplotlib>=3.8", "jupyterlab>=4.0"]
 # Orquestación (esqueleto S1; se instala con pip install -e ".[orchestration]")
 orchestration = ["dagster>=1.9", "dagster-webserver>=1.9"]
+# Clientes oficiales para GLORYS/PHY (CMEMS) y ERA5 (CDS); requieren credenciales
+download = ["copernicusmarine>=2.5", "cdsapi>=0.7.7", "h5netcdf>=1.3"]
 # Herramientas de desarrollo
 # ``dev`` incluye lo que los tests necesitan para importar el paquete:
 # ``fan_risk.ingest`` usa pandas, y los fixtures escriben .xlsx con openpyxl.

@@ -20,6 +20,7 @@ este módulo se puede importar sin ``xarray``/``s3fs`` (CI).
 from __future__ import annotations
 
 from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -162,17 +163,18 @@ def _ingest_4km(
     product_id: str,
     dataset_id: str,
     version: str,
+    workers: int = 4,
 ) -> list[Path]:
     """Implementación común de la ingesta diaria 4 km (MY o NRT)."""
     ds = open_asset(product_id=product_id, dataset_id=dataset_id)
     ahora = datetime.now(UTC).isoformat()
-    escritos: list[Path] = []
     try:
         recorte = recortar_region(ds)
-        for dia in _dias(start, end):
+
+        def procesar_dia(dia: date) -> Path | None:
             destino = partition_path(out_dir, dia.year, dia.month, day=dia.day)
             if destino.exists():
-                continue
+                return None
             ventana = recorte.sel(time=pd.Timestamp(dia))
             df = a_dataframe(
                 ventana,
@@ -181,16 +183,25 @@ def _ingest_4km(
                 downloaded_at=ahora,
             )
             write_parquet(df, destino)
-            escritos.append(destino)
+            return destino
+
+        dias = list(_dias(start, end))
+        if workers <= 1:
+            resultados = [procesar_dia(d) for d in dias]
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as ejecutor:
+                resultados = list(ejecutor.map(procesar_dia, dias))
     finally:
         ds.close()
-    return escritos
+    return [p for p in resultados if p is not None]
 
 
 def ingest_my_4km(
     start: date,
     end: date,
     out_dir: str | Path = "data/processed/chl_4km",
+    *,
+    workers: int = 4,
 ) -> list[Path]:
     """Ingesta MY 4 km diario para ``start``..``end`` (inclusive).
 
@@ -204,6 +215,7 @@ def ingest_my_4km(
         product_id=PRODUCT_ID,
         dataset_id=f"{DATASET_MY_DIARIO}_{VERSION_4KM}",
         version=VERSION_4KM,
+        workers=workers,
     )
 
 
@@ -211,6 +223,8 @@ def ingest_nrt_4km(
     start: date,
     end: date,
     out_dir: str | Path = "data/processed/chl_nrt_4km",
+    *,
+    workers: int = 4,
 ) -> list[Path]:
     """Ingesta NRT 4 km diario (mismo recorte y esquema que el MY)."""
     return _ingest_4km(
@@ -220,7 +234,17 @@ def ingest_nrt_4km(
         product_id=PRODUCT_ID_NRT,
         dataset_id=f"{DATASET_NRT_DIARIO}_{VERSION_NRT_4KM}",
         version=VERSION_NRT_4KM,
+        workers=workers,
     )
+
+
+def _grupos_por_evento(sitios: Iterable[object]) -> dict[str, list[object]]:
+    """Agrupa los sitios C4 por evento para leer una caja por evento/mes."""
+    grupos: dict[str, list[object]] = {}
+    for sitio in sitios:
+        evento = str(getattr(sitio, "evento", "sin_evento"))
+        grupos.setdefault(evento, []).append(sitio)
+    return grupos
 
 
 def ingest_my_300m(
@@ -230,33 +254,72 @@ def ingest_my_300m(
 ) -> list[Path]:
     """Ingesta MY 300 m mensual en buffers de los sitios C4.
 
-    ``sitios`` es una lista de objetos con ``centro``, ``lat`` y ``lon`` (los
-    :class:`fan_risk.ingest.sitios.Sitio` del catálogo). ``months`` usa
-    ``YYYY-MM``.
+    ``sitios`` es una lista de objetos con ``centro``, ``lat``, ``lon`` y
+    ``evento`` (los :class:`fan_risk.ingest.sitios.Sitio` del catálogo).
+    ``months`` usa ``YYYY-MM``.
+
+    Se lee **una vez** la caja de cada evento para todo el rango de meses; los
+    grupos de evento se procesan en paralelo (3 hilos) y los buffers de cada
+    sitio se recortan en memoria.
     """
     ds = open_asset(version=VERSION_300M)
     dataset_id = f"cmems_obs-oc_glo_bgc-plankton_my_l4-olci-300m_P1M_{VERSION_300M}"
     ahora = datetime.now(UTC).isoformat()
-    escritos: list[Path] = []
-    try:
-        for mes in months:
-            anio, mes_num = (int(x) for x in mes.split("-"))
-            for sitio in sitios:
+    grupos = _grupos_por_evento(sitios)
+    meses = list(months)
+    meses_set = set(meses)
+    if not meses:
+        ds.close()
+        return []
+    primero = min(meses)
+    ultimo = max(meses)
+
+    def procesar_grupo(grupo: list[object]) -> list[Path]:
+        escritos: list[Path] = []
+        lat_min = min(float(s.lat) for s in grupo) - BUFFER_DEG
+        lat_max = max(float(s.lat) for s in grupo) + BUFFER_DEG
+        lon_min = min(float(s.lon) for s in grupo) - BUFFER_DEG
+        lon_max = max(float(s.lon) for s in grupo) + BUFFER_DEG
+        caja = (
+            ds.sel(
+                latitude=slice(lat_min, lat_max),
+                longitude=slice(lon_min, lon_max),
+            )
+            .sel(time=slice(f"{primero}-01", f"{ultimo}-01"))
+            .load()
+        )
+        for sitio in grupo:
+            ventana = caja.sel(
+                latitude=slice(
+                    float(sitio.lat) - BUFFER_DEG,
+                    float(sitio.lat) + BUFFER_DEG,
+                ),
+                longitude=slice(
+                    float(sitio.lon) - BUFFER_DEG,
+                    float(sitio.lon) + BUFFER_DEG,
+                ),
+            )
+            df = a_dataframe(
+                ventana,
+                dataset_id=dataset_id,
+                version=VERSION_300M,
+                downloaded_at=ahora,
+                centro=str(sitio.centro),
+            )
+            df["_mes"] = pd.to_datetime(df["time"]).dt.strftime("%Y-%m")
+            for mes, parte in df.groupby("_mes", sort=True):
+                if mes not in meses_set:
+                    continue
+                anio, mes_num = (int(x) for x in str(mes).split("-"))
                 destino = partition_path(out_dir, anio, mes_num, centro=str(sitio.centro))
                 if destino.exists():
                     continue
-                ventana = recortar_sitio(ds, sitio.lat, sitio.lon).sel(
-                    time=pd.Timestamp(f"{mes}-01")
-                )
-                df = a_dataframe(
-                    ventana,
-                    dataset_id=dataset_id,
-                    version=VERSION_300M,
-                    downloaded_at=ahora,
-                    centro=str(sitio.centro),
-                )
-                write_parquet(df, destino)
+                write_parquet(parte.drop(columns="_mes"), destino)
                 escritos.append(destino)
+        return escritos
+
+    try:
+        resultados = [procesar_grupo(g) for g in grupos.values()]
     finally:
         ds.close()
-    return escritos
+    return [p for lista in resultados for p in lista]

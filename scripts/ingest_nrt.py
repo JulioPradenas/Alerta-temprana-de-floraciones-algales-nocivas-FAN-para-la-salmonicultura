@@ -24,12 +24,13 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--start", type=date.fromisoformat, required=True)
     parser.add_argument("--end", type=date.fromisoformat, required=True)
     parser.add_argument("--out-dir", default="data/processed/chl_nrt_4km")
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args(argv[1:])
 
     if args.end < args.start:
         print("--end no puede ser anterior a --start", file=sys.stderr)
         return 2
-    escritos = ingest_nrt_4km(args.start, args.end, args.out_dir)
+    escritos = ingest_nrt_4km(args.start, args.end, args.out_dir, workers=args.workers)
     print(f"NRT 4 km: {len(escritos)} particiones escritas en {args.out_dir}/")
     if escritos:
         print(f"  primera: {escritos[0]}")
