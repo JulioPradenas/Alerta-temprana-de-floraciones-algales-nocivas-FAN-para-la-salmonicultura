@@ -6,7 +6,7 @@
 **Leyenda de estado:** `[ ]` pendiente · `[x]` hecho.
 
 **Avance S1 (14-dic-2026):** E1.1 `dim_centro`/`dim_acs` generadas y testeadas; E1.2 crosswalk/planilla versionada; E1.3 SUBPESCA MapServer accesible y usado en C4 (fallback `dim_acs` documentado); E1.4 `C4_sites.csv`; E1.5 `data_dictionary.md` y esqueleto `dagster_project/` con asset dummy. E0.6 (post #1) queda pendiente.
-**Avance S2 (15-dic-2026):** E2.1/E2.5: **300 m completo** (2.667 particiones = 21 sitios × 127 meses; 866.394 filas, 277.289 válidas) con lectura optimizada por caja de evento; 4 km con backfill por API CMEMS en curso; E2.2 piloto NRT 4 km; **E2.3** muestras GLORYS 2021-04 (839.550 filas) y PHY 2026-10 (867.535 filas); **E2.4** script ERA5 listo, petición 2021-04 en cola CDS. Pendientes: fin del backfill 4 km, NRT 300 m, backfill GLORYS/PHY, ERA5 completo, E2.6 y Dagster real. Detalle en `reports/s2_ingesta.md`.
+**Avance S2 (15-dic-2026):** E2.1/E2.5: **300 m completo** (2.667 particiones = 21 sitios × 127 meses; 866.394 filas, 277.289 válidas) con lectura optimizada por caja de evento; **4 km completo** (3.993 particiones, 441.593.856 filas, 204.521.549 válidas, 1,7 GB) por API CMEMS; E2.2 piloto NRT 4 km; **E2.3** muestras GLORYS 2021-04 (839.550 filas) y PHY 2026-10 (867.535 filas); **E2.4** script ERA5 listo, petición 2021-04 en cola CDS. Pendientes: actualización 4 km posterior al 2026-06-18, NRT 300 m, backfill GLORYS/PHY, ERA5 completo, E2.6 y Dagster real. Detalle en `reports/s2_ingesta.md`.
 
 ---
 

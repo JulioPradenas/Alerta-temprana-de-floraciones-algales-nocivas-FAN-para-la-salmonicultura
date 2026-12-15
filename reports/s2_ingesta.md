@@ -1,12 +1,12 @@
 # S2 — Ingesta CHL, física y ERA5 (E2.1–E2.5)
 
-**Fecha:** 15-dic-2026 · **Estado:** 300 m completo; 4 km API en curso; GLORYS/PHY piloto; ERA5 en cola · **Datos:** `data/processed/` (no versionados)
+**Fecha:** 15-dic-2026 · **Estado:** 300 m y 4 km completos; GLORYS/PHY piloto; ERA5 en cola · **Datos:** `data/processed/` (no versionados)
 
 ## Qué se ingirió
 
 | Producto | Recorte | Partición | Muestra |
 |---|---|---|---|
-| MY 4 km diario (`..._P1D_202611`) | 40–56°S / 66–78°O | `year=/month=/day=/` | **2021-04-01** |
+| MY 4 km diario (`..._P1D_202611`) | 40–56°S / 66–78°O | `year=/month=/day=/` | **2016-01-01…2026-12-06 completo** (3.993 particiones) |
 | MY 300 m mensual (`..._P1M_202211`) | buffers ±0,05° de los 21 centros C4 | `year=/month=/centro=/` | **2016-04…2026-10 completo** (21 sitios × 127 meses) |
 | NRT 4 km diario (`..._P1D_202311`) | 40–56°S / 66–78°O | `year=/month=/day=/` | **2026-12-13** |
 | GLORYS12V1 (`..._my_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2021-04** |
@@ -66,15 +66,18 @@ lee **una sola vez** la caja del evento para todo el rango temporal
 releía el mismo chunk mes a mes y por sitio. La lectura de 127 meses de una
 caja de evento tarda ~54 s; el proceso completo bajó de horas a minutos.
 
-## Backfill 4 km por API oficial
+## Backfill 4 km — completo
 
-`scripts/ingest_chl_api.py` usa `copernicusmarine.subset` para descargar un
-NetCDF mensual del recorte regional (versión `202611`) y convertirlo a Parquet
-por día. Una muestra de 2021-04 dio 3.317.760 filas en 30 particiones; la
-descarga mensual tarda ~30–40 s (frente a ~4,5 s por día leyendo el zarr).
-El backfill 2016-01-01→2026-12-06 se está ejecutando con 5 workers; al cierre
-de este documento quedó **en curso** y se puede reanudar sin duplicar (salta
-particiones existentes).
+`scripts/ingest_chl_api.py` descarga un NetCDF mensual del recorte regional
+(versión `202611`) vía la API oficial de CMEMS y lo convierte a Parquet por día.
+
+**Resultado:** **3.993 particiones** (2016-01-01 → 2026-12-06), **441.593.856 filas**,
+**204.521.549 válidas** (cobertura 46,31 %; máximo 65,0 mg/m³), **1,7 GB**.
+Todas pasan `validar_tabla_chl`.
+
+**Restricción de actualización:** CMEMS avisó que la versión `202611` se está
+actualizando y que los datos posteriores al 2026-06-18 pueden no estar al día.
+Para esos meses hay que re-descargar la versión cuando termine la actualización.
 
 ## E2.3 — GLORYS12V1 y PHY (piloto)
 
@@ -112,7 +115,7 @@ tienen `chl` finito en tierra ni infinitos.
 ## Límites explícitos
 
 - **300 m completo:** 2.667 particiones (21 sitios × 127 meses). Se guarda en buffers C4, no el recorte regional completo (40× más denso).
-- **4 km en curso:** el backfill 2016–2026 por API queda ejecutándose; el script se puede reanudar y salta particiones existentes. Las muestras de 4 km y NRT son 1 día cada una.
+- **4 km completo:** 3.993 particiones (2016-01-01 → 2026-12-06). CMEMS avisó que la versión `202611` se está actualizando: los datos posteriores al 2026-06-18 pueden no estar al día y habrá que re-descargarlos cuando termine. La muestra NRT 4 km es de 1 día.
 - **NRT 300 m** no está ingestado.
 - **GLORYS12V1/PHY:** solo muestras de un mes (2021-04 y 2026-10); backfill completo pendiente. PHY operacional requiere 4 descargas separadas por variable.
 - **ERA5:** petición piloto de 2021-04 aceptada y en cola del CDS; no hay Parquet aún.
@@ -121,6 +124,6 @@ tienen `chl` finito en tierra ni infinitos.
 
 ## Siguiente
 
-1. Esperar/verificar el backfill 4 km en curso y el job ERA5 en cola.
+1. Verificar/esperar el job ERA5 en cola; re-descargar 4 km posterior al 2026-06-18 cuando CMEMS cierre la actualización.
 2. Completar backfill GLORYS12V1/PHY y NRT 300 m.
 3. E2.6 (climatología), assets Dagster reales y tests de calidad de física/ERA5.

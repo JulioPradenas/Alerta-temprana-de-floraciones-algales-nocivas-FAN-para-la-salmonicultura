@@ -9,7 +9,7 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `dim_centro` | Implementada (S1, E1.1) | `data/processed/dim_centro.parquet`; `scripts/build_dimensions.py` |
 | `dim_acs` | Implementada (S1, E1.1) | `data/processed/dim_acs.parquet`; `scripts/build_dimensions.py` |
 | `dim_sitio_c4` | Implementada (S1, E1.4/C4) | `reports/spike/C4_sites.csv` |
-| `fact_chl_4km_diario` | Implementada; backfill API en curso (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_chl_api.py` / `ingest_my.py` |
+| `fact_chl_4km_diario` | Completa: 3.993 particiones, 2016–2026 (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_chl_api.py` / `ingest_my.py` |
 | `fact_chl_nrt_4km` | Implementada (S2, E2.2, piloto) | `data/processed/chl_nrt_4km/`; `scripts/ingest_nrt.py` |
 | `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
 | `phy_glorys` | Piloto 2021-04 (S2, E2.3) | `data/processed/phy_glorys/`; `scripts/ingest_fisica.py` |
