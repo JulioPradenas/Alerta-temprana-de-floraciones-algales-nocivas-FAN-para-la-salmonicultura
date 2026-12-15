@@ -9,6 +9,9 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `dim_centro` | Implementada (S1, E1.1) | `data/processed/dim_centro.parquet`; `scripts/build_dimensions.py` |
 | `dim_acs` | Implementada (S1, E1.1) | `data/processed/dim_acs.parquet`; `scripts/build_dimensions.py` |
 | `dim_sitio_c4` | Implementada (S1, E1.4/C4) | `reports/spike/C4_sites.csv` |
+| `fact_chl_4km_diario` | Implementada (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_my.py` |
+| `fact_chl_nrt_4km` | Implementada (S2, E2.2, piloto) | `data/processed/chl_nrt_4km/`; `scripts/ingest_nrt.py` |
+| `fact_chl_300m_sitio` | Implementada (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
 | `fact_evento` | Definida; se implementa en S5 | — |
 | `fact_ambient_site_week` | Definida; se implementa en S3 | — |
 
@@ -71,6 +74,56 @@ Evidencia C4 (`reports/spike/C4_sites.csv`); une los centros con la ACS, coorden
 | `fuente_control` | string | sí | Solo para controles: por qué se eligió la ACS vecina (ausencia de reporte, no prueba negativa). |
 | `fuente_ubicacion` | string | no | MapServer de SUBPESCA consultado. |
 | `nota` | string | sí | Limitaciones de la fila (p. ej. centro representativo de una ACS). |
+
+## `fact_chl_4km_diario` — CHL 4 km diario (S2, E2.1)
+
+Producto MY `..._plankton_my_l4-gapfree-multi-4km_P1D_202611`, recortado a
+40–56°S / 66–78°O. Una fila por píxel × día; partición
+`year=/month=/day=/part-0.parquet`. En la muestra 2021-04-01: 110.592 filas,
+58.435 válidas, 58.005 de tierra sin `chl`.
+
+| Columna | Tipo | Nulos | Descripción |
+|---|---|---|---|
+| `time` | datetime | no | Fecha del paso diario (UTC). |
+| `latitude`, `longitude` | float | no | Centro del píxel en WGS84. |
+| `chl` | float | sí | Clorofila en mg/m³; `NaN` si no hay observación. |
+| `chl_uncertainty` | float | sí | Incertidumbre del producto; no se imputa. |
+| `flags` | int8 | no | Bits: `1` = LAND, `2` = INTERPOLATED. |
+| `dataset_id` | string | no | Dataset + versión resuelta por STAC. |
+| `version` | string | no | `202611` para el MY 4 km. |
+| `downloaded_at` | string | no | Instante UTC de la ingesta. |
+
+## `fact_chl_nrt_4km` — CHL NRT 4 km diario (S2, E2.2, piloto)
+
+Mismo esquema y recorte regional que `fact_chl_4km_diario`, pero del producto
+NRT `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102`,
+`cmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D_202311`. Versión
+`202311`; partición `year=/month=/day=/part-0.parquet`. Es el feed del modo
+sombra (C3); por ahora hay una muestra de un día, no la serie completa.
+
+## `fact_chl_300m_sitio` — CHL 300 m mensual en buffers de sitios (S2, E2.1)
+
+Producto MY `..._plankton_my_l4-olci-300m_P1M_202211`, buffer cuadrado de
+±0,05° (~5 km) alrededor de cada centro C4. Una fila por píxel × mes × sitio;
+partición `year=/month=/centro=/part-0.parquet`. En la muestra 2021-04,
+centro 100124: 324 filas, 154 válidas.
+
+| Columna | Tipo | Nulos | Descripción |
+|---|---|---|---|
+| `time` | datetime | no | Primer día del mes del paso mensual. |
+| `latitude`, `longitude` | float | no | Centro del píxel en WGS84. |
+| `chl` | float | sí | Clorofila en mg/m³; `NaN` si no hay observación. |
+| `chl_uncertainty` | float | sí | Incertidumbre del producto. |
+| `flags` | int8 | no | Bit `1` = LAND (el 300 m no trae INTERPOLATED). |
+| `dataset_id` | string | no | Dataset + versión (`202211`, fijada en C2). |
+| `version` | string | no | `202211`. |
+| `downloaded_at` | string | no | Instante UTC de la ingesta. |
+| `centro` | string | no | Código del centro C4; una partición tiene un solo centro. |
+
+**Regla de calidad (E2.5):** `fan_risk.ingest.calidad.validar_tabla_chl`
+rechaza nulos en coordenadas/metadatos, `chl` infinito o fuera de [0, 1000],
+flags fuera de 0..3 y `chl` finito en píxeles de tierra. No se imputa ningún
+valor: `NaN` se conserva y se reporta `coverage_frac`.
 
 ## Umbrales de nocividad (referencia para el índice)
 

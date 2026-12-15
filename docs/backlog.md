@@ -6,6 +6,7 @@
 **Leyenda de estado:** `[ ]` pendiente · `[x]` hecho.
 
 **Avance S1 (14-dic-2026):** E1.1 `dim_centro`/`dim_acs` generadas y testeadas; E1.2 crosswalk/planilla versionada; E1.3 SUBPESCA MapServer accesible y usado en C4 (fallback `dim_acs` documentado); E1.4 `C4_sites.csv`; E1.5 `data_dictionary.md` y esqueleto `dagster_project/` con asset dummy. E0.6 (post #1) queda pendiente.
+**Avance S2 (14-dic-2026):** E2.1 pipeline MY 4 km/300 m a Parquet particionado, con muestra 4 km (2021-04-01) y 300 m (tres meses de evento × 21 sitios C4); E2.2 piloto NRT 4 km (2026-12-13); E2.5 validador de calidad y tests. Backfill completo, NRT 300 m, E2.3–E2.4 y E2.6 pendientes; detalle en `reports/s2_ingesta.md`.
 
 ---
 
