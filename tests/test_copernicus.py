@@ -178,8 +178,9 @@ class TestProductoReal:
         for version in ("202211", "202611"):
             ds = open_asset(version)
             _, _, s = measure_box(ds, SITIOS_ANCLA["magallanes"])
-            assert s.n_valid == 11806
-            assert s.coverage_frac == pytest.approx(0.3037, abs=0.001)
+            assert s.n_valid == 439
+            assert s.coverage_frac == pytest.approx(0.2168, abs=0.001)
+            assert s.land_frac == pytest.approx(0.6958, abs=0.001)
             assert passes_c2(s)
 
 

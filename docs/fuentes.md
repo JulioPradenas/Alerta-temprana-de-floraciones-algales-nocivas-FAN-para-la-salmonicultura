@@ -36,6 +36,21 @@ Consultada 14-dic-2026 · HTTP 200 · 270.486 B · versión diaria en la URL.
 
 Respaldo normativo de los umbrales: **Res. Ex. N° 2198** y **Res. Ex. N° 6073** (2018), citadas en la propia planilla. El texto de la 6073 no está disponible en línea (URL 404 al intentarlo); se cita como referencia indirecta.
 
+### Catálogo de sitios de caso y controles (C4)
+
+**Concesiones de Acuicultura de Salmones — SUBPESCA**
+`https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA_SALMONES/MapServer/0`
+Consultada 14-dic-2026 · HTTP 200 · 1.326 polígonos / 1.321 centros únicos · campos `N_CODIGOCENTRO`, `AGRUPCONCESIONESID`, `TOPONIMIO`, `COMUNA`, `TITULAR`, coordenadas WGS84.
+
+Cruce con los 1.354 centros de la planilla SERNAPESCA: **1.271 con geometría** en SUBPESCA, de los cuales **1.191 coinciden en ACS** y **80 difieren**. Para C4 se usan los centros elegidos, todos con ACS coincidente; la ACS de trabajo sigue siendo `acs_final` de C1. Las coordenadas son centroides de concesión, no puntos de navegación.
+
+**Noticias SERNAPESCA para la selección de casos (consultadas 14-dic-2026)**
+- Comau 2021, ACS 17A y 6 centros: `https://www.sernapesca.cl/noticias/sernapesca-informa-contingencia-por-floraciones-algales-nocivas-fan-en-la-acs-17a-de-la/` (2-abr-2021).
+- Reloncaví = ACS 2: `https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-preventiva-ante-deteccion-de-microalgas-en-el-seno-de/` (24-oct-2019) y `https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/` (29-nov-2023).
+- Magallanes 2026, ACS 43A/43B y "Taraba 7 y 8": `https://www.sernapesca.cl/noticias/sernapesca-informo-activacion-de-planes-de-contingencia-por-floracion-algal-nociva-en-la-region-de-magallanes/` (8-oct-2026), `https://www.sernapesca.cl/noticias/sernapesca-fiscaliza-el-manejo-y-traslado-de-mortalidades-asociadas-a-evento-de-floracion-algal-en-centros-de-cultivo-de-magallanes/` (9-oct-2026), `https://www.sernapesca.cl/noticias/sernapesca-informo-el-termino-de-la-contingencia-de-mortalidades-masivas-por-fan-en-magallanes/` (14-oct-2026, cierre 917,79 t).
+
+Los controles se definen como centros de una ACS vecina que la fuente del evento no menciona: es **ausencia de reporte, no prueba negativa**. Ver `reports/spike/C4.md`.
+
 ## 3. Eventos y evidencia científica
 
 | Evento | Cifra | Fuente |

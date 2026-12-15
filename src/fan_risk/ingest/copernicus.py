@@ -184,11 +184,11 @@ class CoverageStats:
 
 #: Recuadros de los tres eventos del criterio C2. Comau es el recuadro ya
 #: publicado en ``PLAN.md`` §3.1; Reloncaví es el seno (el evento
-#: *Pseudochattonella* fue ahí, no en Chiloé); Magallanes es un proxy de fiordo
-#: para el área 43A/43B (Multiexport Patagonia, centros 120151–120181, región
-#: XII): la planilla no trae coordenadas de centro, así que el recuadro se
-#: declara explícitamente como proxy de cuerpo de agua, no como buffer de un
-#: centro. C4 deberá fijar los sitios de caso con coordenadas reales.
+#: *Pseudochattonella* fue ahí, no en Chiloé); Magallanes cubre los centros
+#: 43A/43B de Multiexport Patagonia en Seno Taraba, comuna de Natales. El
+#: recuadro de Magallanes se corrigió el 2026-12-14 al cerrar C4: la primera
+#: medición usó como proxy el Seno Skyring, pero las coordenadas reales de los
+#: centros (SUBPESCA) están en Seno Taraba, ~1,8° al norte y ~1,8° al oeste.
 SITIOS_ANCLA: dict[str, SiteBox] = {
     "comau": SiteBox(
         nombre="Canal Messier / Comau",
@@ -209,13 +209,16 @@ SITIOS_ANCLA: dict[str, SiteBox] = {
         fuente="Seno de Reloncaví (bloom Pseudochattonella, Mardones et al. 2021).",
     ),
     "magallanes": SiteBox(
-        nombre="Magallanes 43A/43B (proxy Seno Skyring)",
-        lat_min=-53.10,
-        lat_max=-52.35,
-        lon_min=-72.75,
-        lon_max=-71.15,
+        nombre="Magallanes 43A/43B (Seno Taraba)",
+        lat_min=-52.05,
+        lat_max=-51.80,
+        lon_min=-73.60,
+        lon_max=-73.35,
         mes_evento="2026-10",
-        fuente="Proxy de fiordo para ACS 43A/43B (Multiexport Patagonia, oct-2026).",
+        fuente=(
+            "Centros ACS 43A/43B en Seno Taraba, comuna de Natales "
+            "(SUBPESCA, concesiones de acuicultura de salmones; C4)."
+        ),
     ),
 }
 
