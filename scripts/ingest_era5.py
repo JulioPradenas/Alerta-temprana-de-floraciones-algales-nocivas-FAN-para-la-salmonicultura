@@ -9,14 +9,20 @@ Usa el dataset ``derived-era5-single-levels-daily-statistics``: una petición
 ``daily_mean`` para viento/T2m y otra ``daily_sum`` para radiación/lluvia. El
 recorte es 40–56°S / 66–78°O y se escribe por año/mes. Requiere ``cdsapi`` y
 la API key configurada en ``~/.cdsapirc``. La cola del CDS puede tardar.
+
+CDS puede devolver el resultado como un ZIP con un NetCDF por variable (en
+lugar de un NetCDF único) cuando ``download_format`` no está soportado. El
+script detecta y desempaqueta ambos formatos.
 """
 
 from __future__ import annotations
 
 import argparse
 import calendar
+import io
 import sys
 import tempfile
+import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -51,7 +57,30 @@ def _normalizar(ds: xr.Dataset) -> xr.Dataset:
     for nombre in ("number", "expver"):
         if nombre in ds.dims:
             ds = ds.isel({nombre: 0})
+        if nombre in ds.coords or nombre in ds.data_vars:
+            ds = ds.drop_vars(nombre)
     return ds
+
+
+def _abrir_resultado(path: str | Path) -> xr.Dataset:
+    """Abre el resultado de CDS: NetCDF único o ZIP con varios NetCDF."""
+    ruta = Path(path)
+    if not zipfile.is_zipfile(ruta):
+        return xr.open_dataset(ruta, engine="h5netcdf")
+
+    partes: list[xr.Dataset] = []
+    with zipfile.ZipFile(ruta) as z:
+        for nombre in z.namelist():
+            if nombre.lower().endswith((".nc", ".nc4")):
+                partes.append(xr.open_dataset(io.BytesIO(z.read(nombre)), engine="h5netcdf"))
+    if not partes:
+        raise ValueError(f"el ZIP {ruta} no contiene archivos NetCDF")
+    merged = xr.merge(partes, compat="override")
+    # Cargar en memoria antes de cerrar los datasets abiertos sobre BytesIO.
+    merged.load()
+    for ds in partes:
+        ds.close()
+    return merged
 
 
 def main(argv: list[str]) -> int:
@@ -79,17 +108,19 @@ def main(argv: list[str]) -> int:
                 ("sum", VAR_SUM, "daily_sum"),
             ]
             for etiqueta, variables, estadistico in pedidos:
-                nc = f"era5_{anio:04d}{mes_num:02d}_{etiqueta}.nc"
+                nc = Path(tmp) / f"era5_{anio:04d}{mes_num:02d}_{etiqueta}.nc"
                 cliente.retrieve(
                     DATASET,
                     _req(anio, mes_num, variables, estadistico),
-                    f"{tmp}/{nc}",
+                    str(nc),
                 )
-                ds = _normalizar(xr.open_dataset(f"{tmp}/{nc}"))
+                ds = _normalizar(_abrir_resultado(nc))
                 partes.append(ds)
             merged = xr.merge(partes, compat="override")
             df = merged.to_dataframe().reset_index()
             merged.close()
+            for ds in partes:
+                ds.close()
         df = df.rename(
             columns={
                 "10m_u_component_of_wind": "u10",
