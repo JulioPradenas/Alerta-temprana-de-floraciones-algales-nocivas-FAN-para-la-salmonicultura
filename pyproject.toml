@@ -42,6 +42,8 @@ io = [
 ]
 # Solo para el spike de S0 y exploración
 spike = ["openpyxl>=3.1", "matplotlib>=3.8", "jupyterlab>=4.0"]
+# Orquestación (esqueleto S1; se instala con pip install -e ".[orchestration]")
+orchestration = ["dagster>=1.9", "dagster-webserver>=1.9"]
 # Herramientas de desarrollo
 # ``dev`` incluye lo que los tests necesitan para importar el paquete:
 # ``fan_risk.ingest`` usa pandas, y los fixtures escriben .xlsx con openpyxl.
