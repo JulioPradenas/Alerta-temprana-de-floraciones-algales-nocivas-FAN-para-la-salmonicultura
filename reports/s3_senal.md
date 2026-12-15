@@ -1,6 +1,6 @@
 # S3 — Señal de clorofila y primeras anomalías (E3.1/E2.6)
 
-**Fecha:** 15-dic-2026 · **Estado:** E3.1 inicial implementado; E2.6 con climatología propia; casos E3.4/E3.5 con resumen inicial · **Datos:** `data/processed/` (no versionados) · **Depende de:** S2 CHL 300 m/4 km
+**Fecha:** 15-dic-2026 · **Estado:** E3.1 inicial implementado; E2.6 con climatología propia; E3.4/E3.5 con figuras iniciales · **Datos:** `data/processed/` (no versionados) · **Depende de:** S2 CHL 300 m/4 km
 
 ## Qué se hizo
 
@@ -51,6 +51,16 @@ Lectura cauta:
 - **Reloncaví 2016** a 300 m es heterogéneo: dos casos altos (1,91 y 3,34) y uno negativo (-0,70); los controles quedan bajo cero. A 4 km no se separa. Esto es consistente con la limitación de resolución ya documentada, no una validación.
 - Los controles son **ausencia de reporte**, no prueba negativa; n=2 por evento. Esta tabla no es el backtest: no hay métricas de recall/lead time todavía.
 
+## Figuras de los casos (E3.4/E3.5 inicial)
+
+Generadas con `scripts/case_figures.py` sobre las tablas de anomalía; también se pueden reproducir desde `notebooks/s3_casos.ipynb`.
+
+![Comau 2021: 300 m vs 4 km](s3/comau_2021_senal.png)
+
+![Reloncaví 2016: 300 m vs 4 km](s3/reloncavi_2016_senal.png)
+
+En Comau el 300 m muestra la señal en abril-2021 y el 4 km se queda por debajo de `z = 2`; en Reloncaví el 300 m es heterogéneo y el 4 km no separa casos de controles. Las figuras incluyen controles (línea discontinua) y el mes de evento sombreado.
+
 ## Alcance de E2.6
 
 Se generó una **climatología propia** sobre los años 2016–2026 con la base leave-one-year-out. No se descargó todavía el producto oficial `cmems_obs-oc_glo_bgc-plankton_my_l4-multi-climatology-4km_P1D_202311`; por eso E2.6 queda **parcial**: la línea base está disponible y reproducible, pero falta integrar el producto oficial y decidir si reemplaza esta climatología.
@@ -65,7 +75,7 @@ Se generó una **climatología propia** sobre los años 2016–2026 con la base 
 
 ## Siguiente
 
-1. **E3.4/E3.5**: figuras y notebook de Comau 2021 y Reloncaví 2016; revisar cobertura y los casos con `z` negativa.
-2. **E3.2**: lanzar backfill GLORYS/PHY y, cuando salga, incorporar ERA5; construir `fact_ambient_site_week`.
+1. **E3.4/E3.5**: revisar cobertura y los casos con `z` negativa; las figuras y el notebook ya están.
+2. **E3.2**: terminar backfill GLORYS/PHY y, cuando salga, incorporar ERA5; construir `fact_ambient_site_week`.
 3. **E3.3**: índice v0 con pesos YAML y contribución por variable.
 4. E2.6: integrar el producto oficial de climatología o documentar formalmente la climatología propia como baseline.

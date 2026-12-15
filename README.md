@@ -149,6 +149,7 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 ├── scripts/                     ✅ C1–C4, dims, ingest_my/nrt/chl_api/fisica/era5
 ├── reports/s2_ingesta.md        ✅ Ingesta CHL, física, ERA5 y calidad
 ├── reports/s3_senal.md          ✅ Señal CHL y anomalías iniciales (E3.1/E2.6)
+├── notebooks/s3_casos.ipynb     ✅ Figuras reproducibles de Comau 2021 y Reloncaví 2016 (E3.4/E3.5)
 ├── dagster_project/             ✅ Esqueleto Dagster con asset dummy
 ├── tests/                       ✅ Lógica pura + capa network/slow
 └── .github/workflows/ci.yml     ✅ ruff + pytest (Python 3.11 / 3.12)
