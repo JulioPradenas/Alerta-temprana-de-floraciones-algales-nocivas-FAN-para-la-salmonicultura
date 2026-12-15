@@ -59,8 +59,8 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura"
-Issues = "https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura/issues"
+Repository = "https://github.com/JulioPradenas/fan-salmonicultura-chile"
+Issues = "https://github.com/JulioPradenas/fan-salmonicultura-chile/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
