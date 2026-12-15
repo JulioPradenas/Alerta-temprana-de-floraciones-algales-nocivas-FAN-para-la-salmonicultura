@@ -41,6 +41,9 @@ Decidir con criterios numéricos, antes de comprometer 7 semanas, si los datos a
   - Versión fijada `202211`: Reloncaví abr-2016 17,39 %, Comau abr-2021 19,17 %, Magallanes oct-2026 30,37 % (umbral 15 %).
   - Restricción principal: la reprocesión `202611` anula abr/jul-2016 a nivel global (0 válidos); no seguir «la última» sin re-verificar.
   - Magallanes es un proxy de fiordo (área 43A/43B), no un buffer de centro: C4 debe fijar coordenadas reales.
-- [ ] Descargar el último chunk NRT 4 km y medir latencia real.
+- [x] Descargar el último chunk NRT 4 km y medir latencia real → **C3: GO** (`reports/spike/C3_latency.md`).
+  - NRT diario 4 km: latencia observada 1,96 días (≤ 3), con timestamp de medición; STAC `end_datetime` y último dato real (Comau) coinciden.
+  - MY diario de referencia: 8,96 días — fuera del umbral, queda descartado por evidencia.
+  - Dataset diario correcto: `gapfree-multi-4km_P1D` (el `multi-4km_P1M` del mismo producto es mensual).
 - [ ] Armar la lista de 3 sitios de caso + 2 controles por evento con fuente.
 - [ ] Escribir el memo y crear el tag `spike-go` o `spike-pivot` en el repo.
