@@ -5,6 +5,8 @@
 **Leyenda de prioridad:** P0 = bloquea la semana · P1 = entra en v1.0 · P2 = nice-to-have.
 **Leyenda de estado:** `[ ]` pendiente · `[x]` hecho.
 
+**Avance S1 (14-dic-2026):** E1.1 `dim_centro`/`dim_acs` generadas y testeadas; E1.2 crosswalk/planilla versionada; E1.3 SUBPESCA MapServer accesible y usado en C4 (fallback `dim_acs` documentado); E1.4 `C4_sites.csv`; E1.5 `data_dictionary.md` y esqueleto `dagster_project/` con asset dummy. E0.6 (post #1) queda pendiente.
+
 ---
 
 ## E0 — Fundaciones (S0, 15–20 dic) · 6 tickets

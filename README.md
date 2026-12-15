@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado: S0 — spike de viabilidad cerrado (14-dic-2026): GO con restricciones.** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
+> **Estado: S0 cerrado (14-dic-2026) con GO con restricciones; S1 en curso (sitios y datos base).** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
 
 ---
 
@@ -127,21 +127,27 @@ SERNAPESCA publica límites referenciales de nocividad por especie, en cél/mL, 
 
 ## Estructura del repositorio
 
-Lo que existe hoy (S0) y lo previsto para S1–S3:
+Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 
 ```
 ├── PLAN.md                      ✅ Plan completo (v2.1), con la evidencia verificada
 ├── docs/
-│   ├── backlog.md               ✅ 8 épicas, 38 tickets, ruta crítica
-│   ├── protocolo_spike.md       ✅ Criterios numéricos del go/no-go (S0)
+│   ├── backlog.md               ✅ 8 épicas, 38 tickets, ruta crítica y avance S1
+│   ├── protocolo_spike.md       ✅ Criterios C1–C4 y checklist del spike (S0)
 │   ├── protocolo_piloto.md      ✅ Pre-registro del modo sombra (se congela en S4)
 │   ├── fuentes.md               ✅ Qué está verificado y qué no
-│   ├── data_dictionary.md       ✅ Esquema de tablas (se completa en S1–S2)
+│   ├── data_dictionary.md       ✅ Diccionario de tablas; dims y catálogo C4 implementados
 │   └── adr/                     ✅ Decisiones de arquitectura (ADR-01…10)
+├── reports/
+│   ├── memo_go_no_go.md         ✅ Decisión S0: GO con restricciones (tag spike-go)
+│   └── spike/                   ✅ Evidencias C1–C4 y memo C4
 ├── src/fan_risk/
 │   ├── anomaly.py               ✅ Anomalía robusta (mediana + MAD sobre log-clorofila)
-│   └── ingest/ · features/ · risk/ · eval/ · llm/ · pricing/   ⏳ S1–S5
-├── tests/                       ✅ 15 tests sobre anomaly.py
+│   ├── dims.py                  ✅ dim_centro / dim_acs (Parquet, 1.354 centros y 84 ACS)
+│   └── ingest/                  ✅ centros, copernicus, sitios
+├── scripts/                     ✅ C1–C4 y build_dimensions.py
+├── dagster_project/             ✅ Esqueleto Dagster con asset dummy
+├── tests/                       ✅ Lógica pura + capa network/slow
 └── .github/workflows/ci.yml     ✅ ruff + pytest (Python 3.11 / 3.12)
 ```
 
