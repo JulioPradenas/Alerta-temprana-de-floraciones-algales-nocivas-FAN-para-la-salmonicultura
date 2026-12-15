@@ -12,6 +12,8 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_chl_4km_diario` | Completa: 3.993 particiones, 2016–2026 (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_chl_api.py` / `ingest_my.py` |
 | `fact_chl_nrt_4km` | Implementada (S2, E2.2, piloto) | `data/processed/chl_nrt_4km/`; `scripts/ingest_nrt.py` |
 | `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
+| `fact_physical_site_day` | Parcial: física GLORYS/PHY disponible (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
+| `risk_site_week` | Definida; E3.3 la genera cuando exista `fact_ambient_site_week` | `config/index_v0.yaml`; `src/fan_risk/index.py` |
 | `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_month` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_month.parquet`; `scripts/build_signal.py` |
@@ -205,6 +207,14 @@ Una fila por sitio × día (83.853 filas). Columnas `site_key`, `date`, `evento`
 ## `climatology_site_4km_daily` y `climatology_site_300m_month` — líneas base (S3/E2.6)
 
 Columnas `site_key`, `year`, `doy`/`month`, `center` (mediana), `scale` (`1.4826 * MAD`), `p90` y `n_obs`. Si `n_obs` es menor que el mínimo (10 diario / 3 mensual), `center`, `scale` y `p90` quedan en `NaN`. El producto oficial de climatología de CMEMS todavía no está integrado; estas tablas son la base propia de esta corrida.
+
+## `fact_physical_site_day` — física por sitio (S3, E3.2 parcial)
+
+Una fila por sitio × día. Columnas `site_key`, `date`, `sst`, `sal`, `mld`, `uo`, `vo`, `current_speed`, `physics_distance_deg`, `available`, `source`. Se usa el píxel oceánico válido más cercano dentro de 0,5°; si no existe, los valores quedan `NaN` y `available=False`. `physics_distance_deg` permite auditar el desajuste espacial. No hay todavía columna de estratificación: la ingesta física actual trae solo 0,5 m.
+
+## `risk_site_week` — índice v0 (S3, E3.3)
+
+La configuración vive en `config/index_v0.yaml`. Por sitio × semana devuelve `risk_level` (`alerta`, `vigilancia`, `normal`, `sin_dato`), `persistencia_chl`, `precursores_fuertes`, `score` y `explicacion` (JSON con valor, umbral, peso, contribución y disponibilidad de cada variable). `z_chl` es la anomalía de CHL y `coverage_frac` la cobertura de la fuente; los precursores son `wind_z`, `ssrd_z`, `tp7d_z` y `stratification_z`. La ausencia de un precursor no se interpreta como ausencia de riesgo.
 
 ## `fact_evento` — catálogo de eventos
 

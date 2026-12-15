@@ -1,0 +1,38 @@
+# Índice de riesgo v0 (PLAN.md §7.3) — pesos y umbrales versionados.
+# Los umbrales se aplican sobre anomalías z (mediana/MAD); la cobertura mínima
+# evita declarar "normal" donde no hay dato suficiente (se emite "sin_dato").
+version: "0.1.0"
+name: "indice_riesgo_fan_v0"
+coverage_min: 0.15
+chl:
+  variable: z_chl
+  vigilancia_threshold: 1.0
+  alerta_threshold: 2.0
+  alerta_persistence_weeks: 2
+precursores:
+  count_min: 2
+  indicators:
+    viento_calma:
+      variable: wind_z
+      direction: low
+      threshold: -1.0
+      weight: 0.25
+      label: "viento débil (z ≤ -1)"
+    radiacion_alta:
+      variable: ssrd_z
+      direction: high
+      threshold: 1.0
+      weight: 0.25
+      label: "radiación alta (z ≥ 1)"
+    lluvia_baja:
+      variable: tp7d_z
+      direction: low
+      threshold: -1.0
+      weight: 0.25
+      label: "lluvia 7 d baja (z ≤ -1)"
+    estratificacion_alta:
+      variable: stratification_z
+      direction: high
+      threshold: 1.0
+      weight: 0.25
+      label: "estratificación alta (z ≥ 1)"

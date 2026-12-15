@@ -144,11 +144,15 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 ├── src/fan_risk/
 │   ├── anomaly.py               ✅ Anomalía robusta (mediana + MAD sobre log-clorofila)
 │   ├── features/                ✅ Climatología, anomalía por sitio y series CHL (E3.1/E2.6)
+│   ├── features/physical.py     ✅ Extracción de física GLORYS/PHY por sitio (E3.2 inicial)
+│   ├── index.py                 ✅ Índice v0 explicable con reglas YAML (E3.3 esqueleto)
 │   ├── dims.py                  ✅ dim_centro / dim_acs (Parquet, 1.354 centros y 84 ACS)
 │   └── ingest/                  ✅ centros, copernicus, sitios, ingesta, calidad
 ├── scripts/                     ✅ C1–C4, dims, ingest_my/nrt/chl_api/fisica/era5
 ├── reports/s2_ingesta.md        ✅ Ingesta CHL, física, ERA5 y calidad
 ├── reports/s3_senal.md          ✅ Señal CHL y anomalías iniciales (E3.1/E2.6)
+├── reports/s3_indice.md         ✅ Índice v0 y avance de física (E3.3/E3.2)
+├── config/index_v0.yaml         ✅ Pesos y umbrales versionados del índice
 ├── notebooks/s3_casos.ipynb     ✅ Figuras reproducibles de Comau 2021 y Reloncaví 2016 (E3.4/E3.5)
 ├── dagster_project/             ✅ Esqueleto Dagster con asset dummy
 ├── tests/                       ✅ Lógica pura + capa network/slow
