@@ -29,6 +29,20 @@ def _fecha(valor: str) -> date:
     return date.fromisoformat(valor)
 
 
+def _rango_meses(inicio: str, fin: str) -> list[str]:
+    """Lista YYYY-MM inclusiva entre dos meses."""
+    ay, am = (int(x) for x in inicio.split("-"))
+    by, bm = (int(x) for x in fin.split("-"))
+    meses = []
+    while (ay, am) <= (by, bm):
+        meses.append(f"{ay:04d}-{am:02d}")
+        am += 1
+        if am == 13:
+            ay += 1
+            am = 1
+    return meses
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="producto", required=True)
@@ -37,9 +51,13 @@ def main(argv: list[str]) -> int:
     p4.add_argument("--start", type=_fecha, required=True)
     p4.add_argument("--end", type=_fecha, required=True)
     p4.add_argument("--out-dir", default="data/processed/chl_4km")
+    p4.add_argument("--workers", type=int, default=4)
 
     p3 = sub.add_parser("300m", help="MY 300 m mensual, buffers de sitios C4")
-    p3.add_argument("--months", nargs="+", required=True, help="YYYY-MM ...")
+    p3.add_argument("--months", nargs="+", help="YYYY-MM ...")
+    p3.add_argument("--start-month", help="YYYY-MM (primero, inclusive)")
+    p3.add_argument("--end-month", help="YYYY-MM (último, inclusive)")
+    p3.add_argument("--all-months", action="store_true", help="2016-04 a 2026-10")
     p3.add_argument("--centros", help="lista separada por coma; por defecto todos los C4")
     p3.add_argument("--sites", default=str(SITES))
     p3.add_argument("--out-dir", default="data/processed/chl_300m")
@@ -50,12 +68,24 @@ def main(argv: list[str]) -> int:
         if args.end < args.start:
             print("--end no puede ser anterior a --start", file=sys.stderr)
             return 2
-        escritos = ingest_my_4km(args.start, args.end, args.out_dir)
+        escritos = ingest_my_4km(args.start, args.end, args.out_dir, workers=args.workers)
         print(f"4 km: {len(escritos)} particiones escritas en {args.out_dir}/")
         if escritos:
             print(f"  primera: {escritos[0]}")
             print(f"  última : {escritos[-1]}")
         return 0
+
+    meses = args.months
+    if args.all_months:
+        meses = _rango_meses("2016-04", "2026-10")
+    elif args.start_month or args.end_month:
+        if not (args.start_month and args.end_month):
+            print("--start-month y --end-month van juntos", file=sys.stderr)
+            return 2
+        meses = _rango_meses(args.start_month, args.end_month)
+    if not meses:
+        print("indica --months, --start-month/--end-month o --all-months", file=sys.stderr)
+        return 2
 
     sitios = cargar_sitios(args.sites)
     if args.centros:
@@ -64,7 +94,7 @@ def main(argv: list[str]) -> int:
         if not sitios:
             print("ningún centro del catálogo coincide con --centros", file=sys.stderr)
             return 2
-    escritos = ingest_my_300m(sitios, args.months, args.out_dir)
+    escritos = ingest_my_300m(sitios, meses, args.out_dir)
     print(f"300 m: {len(escritos)} particiones escritas en {args.out_dir}/")
     if escritos:
         print(f"  primera: {escritos[0]}")
