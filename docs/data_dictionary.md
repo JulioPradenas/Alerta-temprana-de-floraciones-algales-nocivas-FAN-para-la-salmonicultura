@@ -12,6 +12,11 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_chl_4km_diario` | Completa: 3.993 particiones, 2016–2026 (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_chl_api.py` / `ingest_my.py` |
 | `fact_chl_nrt_4km` | Implementada (S2, E2.2, piloto) | `data/processed/chl_nrt_4km/`; `scripts/ingest_nrt.py` |
 | `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
+| `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
+| `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
+| `fact_anomaly_site_month` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_month.parquet`; `scripts/build_signal.py` |
+| `climatology_site_4km_daily` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_4km_daily.parquet`; `scripts/build_signal.py` |
+| `climatology_site_300m_month` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_300m_month.parquet`; `scripts/build_signal.py` |
 | `phy_glorys` | Piloto 2021-04 (S2, E2.3) | `data/processed/phy_glorys/`; `scripts/ingest_fisica.py` |
 | `phy_anfc` | Piloto 2026-10 (S2, E2.3) | `data/processed/phy_anfc/`; `scripts/ingest_fisica.py` |
 | `era5_diario` | Script listo; muestra en cola (S2, E2.4) | `data/processed/era5/`; `scripts/ingest_era5.py` |
@@ -176,6 +181,30 @@ Fuente: hoja `Listado microalgas`, con respaldo en Res. Ex. N° 2198 y N° 6073 
 | `limite_cel_ml` | float | Límite referencial en células/mL. |
 | `mecanismo` | string | `ictiotoxica` o `danio_branquial`. |
 | `definicion` | string | Siempre `nocividad_referencial`. |
+
+## `fact_anomaly_site_week` y `fact_anomaly_site_month` — anomalías CHL (S3, E3.1)
+
+La anomalía se calcula sobre `y = log10(CHL + 0.1)` contra una climatología de mediana y MAD escalado (`1.4826 * MAD`), con piso de dispersión `0.25`. La climatología es leave-one-year-out: para una observación de un año se excluye ese año de su línea base. El 4 km usa ventana de ±15 días y se agrega a semanas; el 300 m es mensual y usa el mes calendario.
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `site_key` | string | Código del centro C4. |
+| `week_start` / `month_start` | date | Inicio de semana (lunes) o del mes. |
+| `chl_median` | float | Mediana de CHL en el buffer del sitio. |
+| `z` / `z_median` | float | Anomalía robusta; en semanal es la mediana de los `z` diarios. |
+| `z_p90`, `frac_z_gt2` | float | En semanal: p90 de `z` diario y fracción de días con `z > 2`. |
+| `anom_ratio` | float | `chl_median / p90` de la climatología (solo mensual). |
+| `coverage_frac`, `land_frac` | float | Cobertura y fracción de tierra del buffer. |
+| `n_valid_pixels`, `n_days`, `n_valid_days` | int | Conteos de píxeles/días; no se imputan valores. |
+| `evento`, `rol`, `acs` | string | Metadatos del catálogo C4. |
+
+## `fact_site_day_4km` — serie diaria por sitio (S3, E3.1)
+
+Una fila por sitio × día (83.853 filas). Columnas `site_key`, `date`, `evento`, `rol`, `acs`, `lat`, `lon`, `n_total_pixels`, `n_valid_pixels`, `n_land_pixels`, `coverage_frac`, `land_frac`, `chl_median`, `chl_p90`, `chl_max`, `frac_gt10`, `frac_gt20`, `log_chl`. Es la entrada de la climatología y del resumen semanal; `log_chl` es `NaN` si no hay píxeles válidos.
+
+## `climatology_site_4km_daily` y `climatology_site_300m_month` — líneas base (S3/E2.6)
+
+Columnas `site_key`, `year`, `doy`/`month`, `center` (mediana), `scale` (`1.4826 * MAD`), `p90` y `n_obs`. Si `n_obs` es menor que el mínimo (10 diario / 3 mensual), `center`, `scale` y `p90` quedan en `NaN`. El producto oficial de climatología de CMEMS todavía no está integrado; estas tablas son la base propia de esta corrida.
 
 ## `fact_evento` — catálogo de eventos
 

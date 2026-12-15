@@ -1,0 +1,7 @@
+evento,rol,n_sitios_300m,n_sitios_4km,z_300m_mediana,n_300m_gt2,z_4km_semanal_max_mediana,n_4km_sitios_gt2,cobertura_300m_mediana
+reloncavi_2016,caso,3,3,1.907,1,1.52,0,0.355
+reloncavi_2016,control,2,2,-0.612,0,1.507,0,0.139
+comau_2021,caso,5,5,1.499,1,0.733,0,0.349
+comau_2021,control,2,2,-1.009,0,0.229,0,0.519
+magallanes_2026,caso,7,7,2.336,4,7.374,7,0.321
+magallanes_2026,control,2,2,-0.472,0,0.784,0,0.313

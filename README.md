@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2 avanzado: CHL 300 m y 4 km completos; física/ERA5 en progreso.** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
+> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m y 4 km completos; E3.1 señal inicial con CHL; física/ERA5 en progreso.** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
 
 ---
 
@@ -143,10 +143,12 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 │   └── spike/                   ✅ Evidencias C1–C4 y memo C4
 ├── src/fan_risk/
 │   ├── anomaly.py               ✅ Anomalía robusta (mediana + MAD sobre log-clorofila)
+│   ├── features/                ✅ Climatología, anomalía por sitio y series CHL (E3.1/E2.6)
 │   ├── dims.py                  ✅ dim_centro / dim_acs (Parquet, 1.354 centros y 84 ACS)
 │   └── ingest/                  ✅ centros, copernicus, sitios, ingesta, calidad
 ├── scripts/                     ✅ C1–C4, dims, ingest_my/nrt/chl_api/fisica/era5
 ├── reports/s2_ingesta.md        ✅ Ingesta CHL, física, ERA5 y calidad
+├── reports/s3_senal.md          ✅ Señal CHL y anomalías iniciales (E3.1/E2.6)
 ├── dagster_project/             ✅ Esqueleto Dagster con asset dummy
 ├── tests/                       ✅ Lógica pura + capa network/slow
 └── .github/workflows/ci.yml     ✅ ruff + pytest (Python 3.11 / 3.12)
