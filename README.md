@@ -3,7 +3,7 @@
 **Un piloto abierto de vigilancia satelital con protocolo pre-registrado.**
 Costo cero · datos 100 % abiertos · código reproducible.
 
-[![CI](https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura/actions/workflows/ci.yml/badge.svg)](https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura/actions/workflows/ci.yml)
+[![CI](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml/badge.svg)](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
@@ -157,8 +157,8 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 ## Inicio rápido
 
 ```bash
-git clone https://github.com/JulioPradenas/Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura.git
-cd Alerta-temprana-de-floraciones-algales-nocivas-FAN-para-la-salmonicultura
+git clone https://github.com/JulioPradenas/fan-salmonicultura-chile.git
+cd fan-salmonicultura-chile
 
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
