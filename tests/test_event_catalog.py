@@ -41,7 +41,7 @@ def test_catalogo_completo_y_sin_campos_sin_cita():
         assert validar_citas(registro, fragmentos) == []
         assert registro.citas  # todos los eventos tienen evidencia
         assert registro.fuente_url
-        assert not registro.revision_humana  # borrador: requiere revisión humana
+        assert registro.revision_humana  # revisión humana confirmada el 16-dic-2026
 
 
 def test_cita_fuera_de_fragmento_se_detecta():
