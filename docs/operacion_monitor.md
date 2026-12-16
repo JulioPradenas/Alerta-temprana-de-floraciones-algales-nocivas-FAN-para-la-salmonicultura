@@ -80,7 +80,8 @@ La ejecución programada está en `.github/workflows/monitor-weekly.yml`:
 - Corre los tests sin red y publica el dashboard, boletín, reportes y docs en
   **GitHub Pages** (el workflow usa `configure-pages`/`deploy-pages`).
 - El snapshot de datos es estático; si cambia la historia MY o el as-of hay que
-  reemplazar el asset. El NRT operativo se refresca en cada corrida.
+  reemplazar el asset. El NRT operativo se refresca en cada corrida. El sitio publicado queda en
+<https://juliopradenas.github.io/fan-salmonicultura-chile/>.
 
 ## Programación local (opcional)
 
