@@ -355,3 +355,11 @@ nombre `alerta`.
 | `wind_z`, `ssrd_z`, `tp7d_z`, `stratification_z` | Contexto as-of; quedan `NaN` si no hay ventana o historia. |
 
 El dashboard (`reports/dashboard/index.html`) y el boletín (`reports/monitor_semanal.md`) se generan con el mismo script. El resultado negativo de factibilidad está en `reports/backtest.md` y la decisión de pivote en `reports/s4_decision.md`.
+
+## `monitor_weekly_manifest.json` — manifiesto de ejecución semanal (S6)
+
+Lo escribe `scripts/update_monitor_weekly.py` después de regenerar y validar el monitor.
+Incluye `generated_at`, `emision`, `protocol_version`, `protocol_sha256`, el diccionario
+`checks` (hash/disclaimer/metodología/ACS) y `artifacts` con ruta y SHA-256 del dashboard,
+boletín y último corte. El manifiesto es evidencia de qué protocolo y qué artefactos se
+publicaron juntos; no demuestra por sí solo que los datos subyacentes sean recientes.

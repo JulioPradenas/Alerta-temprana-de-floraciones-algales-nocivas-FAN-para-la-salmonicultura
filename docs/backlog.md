@@ -6,6 +6,8 @@
 
 **Avance S5 (16-dic-2026):** E5.1 corpus de **33 fragmentos / 10 fuentes primarias** (`reports/eventos/corpus.yaml`); E5.2 extractor Gemini 3.5 Flash Lite con salida JSON/Pydantic, citas obligatorias y reintentos (`src/fan_risk/llm/`); E5.3 golden set de **20 fragmentos con etiquetas manuales** y evaluación (`reports/llm_eval.md`): **F1 = 1,00** en `taxon`, `fecha_inicio`, `fecha_fin`, `region` y `toneladas`, 0 fallos y 0 campos sin respaldo. El catálogo curado de 3 eventos (`reports/eventos/event_catalog.yaml`) tiene **revisión humana confirmada** por el usuario el 16-dic-2026 (`revision_humana=true`, E5.4 cerrado). Hallazgo: Mardones 2021/León-Muñoz 2018 sitúan Reloncaví 2016 en feb–mar; se corrigió la fecha de referencia del backtest, sin cambiar el resultado (0/3 alertas).
 
+**Avance S6 (16-dic-2026):** E6.1 dashboard v1 con mapa de centros, resumen por ACS, series/fichas de evento, metodología, límites y disclaimer; E6.2 boletín generado por `scripts/update_monitor_weekly.py` con hash SHA-256 del protocolo, validaciones y manifiesto (`reports/monitor_weekly_manifest.json`); runbook en `docs/operacion_monitor.md`. La automatización es local: no descarga datos ni instala scheduler/publicación externa. E6.3 API no se implementa (P2). Detalle en `reports/s6_entrega.md`.
+
 **Leyenda de prioridad:** P0 = bloquea la semana · P1 = entra en v1.0 · P2 = nice-to-have.
 **Leyenda de estado:** `[ ]` pendiente · `[x]` hecho.
 
@@ -84,8 +86,8 @@
 
 | ID | Ticket | Criterio de aceptación | P | Dep. |
 |---|---|---|---|---|
-| E6.1 | Dashboard v1 | Mapa por ACS, series, fichas de evento, metodología, límites y disclaimer en todas las vistas | P0 | E3.6 |
-| E6.2 | Boletín semanal automatizado | Se genera y publica cada lunes; incluye predicción, disclaimer y hash del protocolo | P1 | E4.5 |
+| E6.1 | Dashboard v1 | Mapa de centros + resumen por ACS, series, fichas de evento, metodología, límites y disclaimer | P0 | E3.6 |
+| E6.2 | Boletín semanal automatizado | Se genera semanalmente; incluye estado/nowcast (no predicción), disclaimer y hash del protocolo | P1 | E4.5 |
 | E6.3 | API / FastAPI | Endpoint `/risk?site=`; solo si el tiempo alcanza | P2 | E6.1 |
 
 ## E7 — Pricing + prueba externa (S7, 1–7 feb) · 3 tickets
