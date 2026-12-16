@@ -26,7 +26,7 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `phy_anfc` | Superficie y 20 m completos: 24 meses (S2/S3, E2.3) | `data/processed/phy_anfc/`, `phy_anfc_20m/`; `scripts/ingest_fisica.py` |
 | `era5_diario` | Backfill 2016–2026: respaldo Open-Meteo + piloto CDS 2021-04 (S2/S3) | `data/processed/era5/`; `scripts/ingest_era5.py`, `scripts/ingest_era5_openmeteo.py` |
 | `fact_evento` | Definida; se implementa en S5 | — |
-| `event_catalog` | Borrador S5: 3 eventos curados con citas; LLM/revisión humana pendientes | `data/processed/event_catalog.parquet`; `reports/eventos/event_catalog.yaml`; `scripts/build_event_catalog.py` |
+| `event_catalog` | S5: 3 eventos curados con citas y revisión humana (`revision_humana=true`) | `data/processed/event_catalog.parquet`; `reports/eventos/event_catalog.yaml`; `scripts/build_event_catalog.py` |
 | `fact_atmosfera_site_day` | ERA5 diaria por sitio con `tp7d` y anomalías (S3, E3.2) | `data/processed/fact_atmosfera_site_day.parquet`; `scripts/build_atmosfera.py` |
 | `fact_atmosfera_site_week` | Agregado semanal de ERA5 por sitio (S3, E3.2) | `data/processed/fact_atmosfera_site_week.parquet`; `scripts/build_atmosfera.py` |
 | `fact_ambient_site_week` | CHL + física 20 m + ERA5 (S3, E3.2) | `data/processed/fact_ambient_site_week.parquet`; `scripts/build_ambient.py` |
@@ -257,7 +257,7 @@ Columnas definidas en ADR-06 y PLAN.md §7.5.
 | `confianza` | string | no | `alta`, `media` o `baja`. |
 | `revision_humana` | bool | no | `true` en todo el catálogo publicado. |
 
-## `event_catalog` — catálogo de eventos curado y auditable (S5, borrador)
+## `event_catalog` — catálogo de eventos curado y auditable (S5)
 
 Implementación S5 del catálogo con evidencia. `reports/eventos/corpus.yaml`
 contiene 33 fragmentos de 10 fuentes primarias; `reports/eventos/event_catalog.yaml`
@@ -266,9 +266,9 @@ texto citado), `fuente_url` como lista y `precision_fecha`. El Parquet tiene los
 campos escalares y las listas/diccionarios como JSON (`acs_json`,
 `centros_json`, `fuente_url_json`, `citas_json`) más `fragment_ids`.
 
-- **Estado:** borrador; `revision_humana=false` en las 3 filas. La extracción
-  LLM se ejecutó sobre un golden set de 20 fragmentos (F1=1,00 por campo, 0 campos
-  sin respaldo); ver `reports/llm_eval.md`. La revisión humana de las filas sigue pendiente.
+- **Estado:** revisión humana confirmada el 16-dic-2026 (`revision_humana=true` en las
+  3 filas). La extracción LLM se ejecutó sobre un golden set de 20 fragmentos
+  (F1=1,00 por campo, 0 campos sin respaldo); ver `reports/llm_eval.md`.
 - **Validación:** `scripts/build_event_catalog.py` y
   `tests/test_event_catalog.py` exigen ≥20 fragmentos, una cita para cada campo
   con valor y que la cita sea un subtexto del fragmento.

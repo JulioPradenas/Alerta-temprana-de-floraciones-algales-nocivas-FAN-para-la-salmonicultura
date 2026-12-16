@@ -203,8 +203,8 @@ def _escribir_md(resultado: dict, path: Path) -> None:
         "- El golden set usa etiquetas manuales (no revisadas por una persona) de 20 fragmentos; los campos sin respaldo "
         "explícito se etiquetan `null`. No es una evaluación de catálogo completo ni de "
         "eventos completos.",
-        "- El catálogo `reports/eventos/event_catalog.yaml` sigue en **borrador** "
-        "(`revision_humana=false`); esta evaluación no constituye revisión humana.",
+        "- El catálogo `reports/eventos/event_catalog.yaml` tiene revisión humana confirmada "
+        "(`revision_humana=true`, 16-dic-2026); el golden set usa etiquetas manuales no revisadas por una persona aparte.",
         "- Las citas se validan como subcadena literal del fragmento; la corrección semántica "
         "de la cita respecto del valor se evalúa indirectamente vía F1 y requiere revisión humana.",
         "- El prompt pide no extraer fechas de procesos accesorios ni la región de destino de "

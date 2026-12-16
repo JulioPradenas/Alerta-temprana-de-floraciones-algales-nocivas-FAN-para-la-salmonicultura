@@ -1,6 +1,6 @@
-# Catálogo de eventos FAN — borrador curado con citas verificables (S5, ADR-06).
-# revision_humana=false: queda pendiente la revisión humana antes de publicar.
-# La extracción con LLM/golden set no se ejecutó porque GEMINI_API_KEY está vacía.
+# Catálogo de eventos FAN curado con citas verificables (S5, ADR-06).
+# revision_humana=true: revisión humana confirmada por el usuario el 16-dic-2026.
+# La extracción LLM se evaluó aparte (reports/llm_eval.md); el catálogo es curaduría manual.
 events:
   - event_id: reloncavi_2016
     taxon: Pseudochattonella verruculosa
@@ -26,7 +26,7 @@ events:
       mortality ever recorded in the world, with losses for the Chilean salmon industry amounting to US$ 800 M in
       austral summer 2016.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F24
@@ -89,7 +89,7 @@ events:
       ubicados en la Agrupación de Concesiones (ACS) 17A de la región de Los Lagos, han activado sus planes de
       contingencias debido a la presencia de la microalga Heterosigma akashiwo.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F01
@@ -142,7 +142,7 @@ events:
     cita_verbatim: >-
       El evento generó un total de 917,79 toneladas de peces muertos, los que fueron cosechados en su totalidad.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F12

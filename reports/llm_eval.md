@@ -1,6 +1,6 @@
 # Evaluación del extractor LLM — S5 (E5.3)
 
-**Fecha:** 2026-12-16T13:58:26 · **Modelo:** `gemini-3.5-flash-lite` · **Golden set:** 20 fragmentos con etiquetas manuales (revisión humana pendiente) (`reports/eventos/golden_set.yaml`)
+**Fecha:** 2026-12-16T13:58:26 · **Modelo:** `gemini-3.5-flash-lite` · **Golden set:** 20 fragmentos con etiquetas manuales (sin revisión humana separada) (`reports/eventos/golden_set.yaml`)
 
 ## Resumen
 
@@ -77,7 +77,7 @@ El valor de F1 se calcula sobre slots (fragmento, campo): un valor ausente o dis
 ## Límites
 
 - El golden set tiene etiquetas manuales (no revisadas por una persona) de 20 fragmentos; los campos sin respaldo explícito se etiquetan `null`. No es una evaluación de catálogo completo ni de eventos completos.
-- El catálogo `reports/eventos/event_catalog.yaml` sigue en **borrador** (`revision_humana=false`); esta evaluación no constituye revisión humana.
+- El catálogo `reports/eventos/event_catalog.yaml` tiene revisión humana confirmada (`revision_humana=true`, 16-dic-2026); el golden set usa etiquetas manuales no revisadas por una persona aparte.
 - Las citas se validan como subcadena literal del fragmento; la corrección semántica de la cita respecto del valor se evalúa indirectamente vía F1 y requiere revisión humana.
 - El prompt pide no extraer fechas de procesos accesorios ni la región de destino de residuos; los resultados muestran cuánto se cumple.
 

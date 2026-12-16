@@ -1,4 +1,4 @@
-# Golden set S5 (E5.3): 20 fragmentos con etiquetas manuales (revisión humana pendiente).
+# Golden set S5 (E5.3): 20 fragmentos con etiquetas manuales (no consta revisión humana separada).
 # Campos evaluados: taxon, fecha_inicio, fecha_fin, region, toneladas.
 # Los campos sin respaldo explícito en el fragmento se etiquetan null.
 # Fechas en ISO; si la fuente da un rango de meses, se usan primer/último día.
