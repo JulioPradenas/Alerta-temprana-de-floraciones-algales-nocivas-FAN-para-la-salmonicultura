@@ -9,8 +9,8 @@
 | MY 4 km diario (`..._P1D_202611`) | 40–56°S / 66–78°O | `year=/month=/day=/` | **2016-01-01…2026-12-06 completo** (3.993 particiones) |
 | MY 300 m mensual (`..._P1M_202211`) | buffers ±0,05° de los 21 centros C4 | `year=/month=/centro=/` | **2016-04…2026-10 completo** (21 sitios × 127 meses) |
 | NRT 4 km diario (`..._P1D_202311`) | 40–56°S / 66–78°O | `year=/month=/day=/` | **2026-12-13** |
-| GLORYS12V1 (`..._my_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2021-04** |
-| PHY operacional (`...anfc_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2026-10** |
+| GLORYS12V1 (`..._my_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2016-01…2026-10 completo** (130 meses) |
+| PHY operacional (`...anfc_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2024-11…2026-10 completo** (24 meses) |
 | ERA5 diaria (`derived-...-daily-statistics`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2021-04 en cola CDS** |
 
 Comandos:
@@ -79,16 +79,20 @@ Todas pasan `validar_tabla_chl`.
 actualizando y que los datos posteriores al 2026-06-18 pueden no estar al día.
 Para esos meses hay que re-descargar la versión cuando termine la actualización.
 
-## E2.3 — GLORYS12V1 y PHY (piloto)
+## E2.3 — GLORYS12V1 y PHY (superficie completa)
 
-- **GLORYS12V1** `cmems_mod_glo_phy_my_0.083deg_P1D-m` versión `202311`,
-  muestra 2021-04: **839.550 filas**, 3,2 MB; variables `thetao`, `so`, `uo`,
-  `vo`, `mlotst` a 0,49 m; excluye `depth`.
+- **GLORYS12V1** `cmems_mod_glo_phy_my_0.083deg_P1D-m` versión `202311`:
+  **130 meses** (2016-01 → 2026-10), variables `thetao`, `so`, `uo`, `vo`,
+  `mlotst` a ~0,49 m; `depth` excluido.
 - **PHY operacional** `cmems_mod_glo_phy_*_anfc_0.083deg_P1D-m` versión
-  `202406`, muestra 2026-10: **867.535 filas**, 9,9 MB; requiere 4 descargas
-  (`thetao`, `so`, `cur`, `mlotst`) porque los archivos están separados.
-- Ambos scripts usan recorte 40–56°S / 66–78°O y Parquet mensual. El backfill
-  completo queda para ejecutar en bloque.
+  `202406`: **24 meses** (2024-11 → 2026-10), con 4 descargas separadas
+  (`thetao`, `so`, `cur`, `mlotst`).
+- Ambos usan recorte 40–56°S / 66–78°O y Parquet mensual. La extracción por
+  sitio (`scripts/build_physical.py`) usa el píxel oceánico válido más cercano
+  dentro de 0,5°: 83.097 sitio-días GLORYS, 90,5 % con dato; 19/21 sitios
+  (120008 y 120054 sin píxel dentro del radio).
+- **Pendiente:** la ingesta es solo 0,5 m; falta descargar 20 m para la
+  estratificación ΔT 0–20 m de E3.2.
 
 ## E2.4 — ERA5 diaria (script y arranque)
 
@@ -117,7 +121,7 @@ tienen `chl` finito en tierra ni infinitos.
 - **300 m completo:** 2.667 particiones (21 sitios × 127 meses). Se guarda en buffers C4, no el recorte regional completo (40× más denso).
 - **4 km completo:** 3.993 particiones (2016-01-01 → 2026-12-06). CMEMS avisó que la versión `202611` se está actualizando: los datos posteriores al 2026-06-18 pueden no estar al día y habrá que re-descargarlos cuando termine. La muestra NRT 4 km es de 1 día.
 - **NRT 300 m** no está ingestado.
-- **GLORYS12V1/PHY:** solo muestras de un mes (2021-04 y 2026-10); backfill completo pendiente. PHY operacional requiere 4 descargas separadas por variable.
+- **GLORYS12V1/PHY:** superficie completa (130 y 24 meses). Falta 20 m para estratificación; el píxel más cercano deja sin física a 2 controles de Magallanes.
 - **ERA5:** petición piloto de 2021-04 aceptada y en cola del CDS; no hay Parquet aún.
 - **Climatología (E2.6) y assets Dagster reales** pendientes.
 - `data/` no se versiona. Las particiones se regeneran con los comandos de arriba.

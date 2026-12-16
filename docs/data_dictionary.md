@@ -12,18 +12,18 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_chl_4km_diario` | Completa: 3.993 particiones, 2016–2026 (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_chl_api.py` / `ingest_my.py` |
 | `fact_chl_nrt_4km` | Implementada (S2, E2.2, piloto) | `data/processed/chl_nrt_4km/`; `scripts/ingest_nrt.py` |
 | `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
-| `fact_physical_site_day` | Parcial: física GLORYS/PHY disponible (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
-| `risk_site_week` | Definida; E3.3 la genera cuando exista `fact_ambient_site_week` | `config/index_v0.yaml`; `src/fan_risk/index.py` |
+| `fact_physical_site_day` | Física GLORYS superficie completa (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
+| `risk_site_week` | Corrida preliminar sin ERA5/estratificación (S3, E3.3) | `data/processed/risk_site_week.parquet`; `scripts/build_index.py` |
 | `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_month` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_month.parquet`; `scripts/build_signal.py` |
 | `climatology_site_4km_daily` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_4km_daily.parquet`; `scripts/build_signal.py` |
 | `climatology_site_300m_month` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_300m_month.parquet`; `scripts/build_signal.py` |
-| `phy_glorys` | Piloto 2021-04 (S2, E2.3) | `data/processed/phy_glorys/`; `scripts/ingest_fisica.py` |
-| `phy_anfc` | Piloto 2026-10 (S2, E2.3) | `data/processed/phy_anfc/`; `scripts/ingest_fisica.py` |
+| `phy_glorys` | Superficie completa: 130 meses (S2, E2.3) | `data/processed/phy_glorys/`; `scripts/ingest_fisica.py` |
+| `phy_anfc` | Superficie completa: 24 meses (S2, E2.3) | `data/processed/phy_anfc/`; `scripts/ingest_fisica.py` |
 | `era5_diario` | Script listo; muestra en cola (S2, E2.4) | `data/processed/era5/`; `scripts/ingest_era5.py` |
 | `fact_evento` | Definida; se implementa en S5 | — |
-| `fact_ambient_site_week` | Definida; se implementa en S3 | — |
+| `fact_ambient_site_week` | Parcial: CHL+física; ERA5/estratificación NaN (S3, E3.2) | `data/processed/fact_ambient_site_week.parquet`; `scripts/build_ambient.py` |
 
 ## `dim_centro` — centros de cultivo
 
@@ -236,15 +236,19 @@ Columnas definidas en ADR-06 y PLAN.md §7.5.
 | `confianza` | string | no | `alta`, `media` o `baja`. |
 | `revision_humana` | bool | no | `true` en todo el catálogo publicado. |
 
-## `fact_ambient_site_week` — tabla semanal (se crea en S3)
+## `fact_ambient_site_week` — tabla semanal (S3, E3.2 parcial)
+
+Una fila por sitio × semana. Se genera con `scripts/build_ambient.py`.
 
 | Columna | Descripción |
 |---|---|
-| `site_key` | `codigo_centro` o celda, según la unidad de análisis. |
-| `week_start` | Lunes de la semana de emisión. |
-| `available_at` | Timestamp a partir del cual el dato era visible (ver ADR-04). |
-| `chl_300m`, `chl_4km` | Clorofila y su anomalía z. |
-| `sst`, `sal`, `mld` | Variables físicas de GLORYS12V1. |
-| `wind`, `ssrd`, `tp7d` | Variables de ERA5. |
-| `risk_level` | `normal`, `vigilancia` o `alerta`. |
-| `explicacion` | Contribución de cada variable al nivel. |
+| `site_key`, `evento`, `rol`, `acs` | Identidad y metadatos del catálogo C4. |
+| `week_start`, `month_start` | Lunes de la semana y mes calendario. |
+| `z_chl`, `chl_4km`, `coverage_frac`, `z_p90`, `frac_z_gt2` | Anomalía y estadísticos semanales de CHL 4 km. |
+| `z_chl_300m`, `chl_300m`, `coverage_300m`, `anom_ratio_300m` | Anomalía mensual 300 m asignada al mes de la semana. |
+| `sst`, `sal`, `mld`, `uo`, `vo`, `current_speed` | Mediana semanal de física GLORYS (píxel oceánico más cercano). |
+| `physics_distance_deg`, `physics_available`, `physics_n_days` | Distancia al píxel, fracción de días con dato y días de la semana. |
+| `wind`, `ssrd`, `tp7d`, `wind_z`, `ssrd_z`, `tp7d_z`, `stratification_z` | **Columnas reservadas**: `NaN` hasta completar ERA5 y 20 m/estratificación. |
+| `available_at` | Cierre de semana (`week_start + 7 d`); E4 lo reemplaza por la latencia real. |
+
+`risk_level` y `explicacion` no viven en esta tabla: se agregaron en `risk_site_week` por `scripts/build_index.py`. La versión actual de `risk_site_week` es preliminar porque esos precursores están vacíos.
