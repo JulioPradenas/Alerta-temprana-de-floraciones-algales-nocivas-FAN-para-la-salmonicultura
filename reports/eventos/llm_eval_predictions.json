@@ -1,0 +1,352 @@
+[
+  {
+    "fragment_id": "F01",
+    "event_id": "comau_2021",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": {
+        "valor": "Heterosigma akashiwo",
+        "cita": "presencia de la microalga Heterosigma akashiwo."
+      },
+      "fecha_inicio": {
+        "valor": "2021-03-27",
+        "cita": "entre el 27 de marzo y el 1 de abril de 2021"
+      },
+      "fecha_fin": null,
+      "region": {
+        "valor": "Los Lagos",
+        "cita": "región de Los Lagos"
+      },
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F02",
+    "event_id": "comau_2021",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F05",
+    "event_id": "comau_2021",
+    "intentos": 2,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": {
+        "valor": "Los Lagos",
+        "cita": "región de Los Lagos"
+      },
+      "toneladas": null
+    },
+    "errores": [
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ]
+  },
+  {
+    "fragment_id": "F06",
+    "event_id": "comau_2021",
+    "intentos": 2,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": {
+        "valor": "Los Lagos",
+        "cita": "región de Los Lagos"
+      },
+      "toneladas": {
+        "valor": 4312.0,
+        "cita": "4.312 toneladas"
+      }
+    },
+    "errores": [
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ]
+  },
+  {
+    "fragment_id": "F07",
+    "event_id": "comau_2021",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F08",
+    "event_id": "comau_2021",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": {
+        "valor": "Los Lagos",
+        "cita": "la región de Los Lagos"
+      },
+      "toneladas": {
+        "valor": 4756.0,
+        "cita": "4.756 toneladas"
+      }
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F09",
+    "event_id": "comau_2021",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": {
+        "valor": "Los Lagos",
+        "cita": "región de Los Lagos"
+      },
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F10",
+    "event_id": "magallanes_2026",
+    "intentos": 2,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": {
+        "valor": "Magallanes y Antártica Chilena",
+        "cita": "región de Magallanes y Antártica Chilena"
+      },
+      "toneladas": null
+    },
+    "errores": [
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ]
+  },
+  {
+    "fragment_id": "F11",
+    "event_id": "magallanes_2026",
+    "intentos": 5,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": {
+        "valor": "2026-10-08",
+        "cita": "hoy 08 de octubre desde las 13:00 horas, dos de los centros activaron contingencia por mortalidad masiva."
+      },
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": [
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ]
+  },
+  {
+    "fragment_id": "F12",
+    "event_id": "magallanes_2026",
+    "intentos": 2,
+    "extraccion": {
+      "taxon": {
+        "valor": "Leptocylindrus minimus",
+        "cita": "Leptocylindrus minimus"
+      },
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": {
+        "valor": 300.0,
+        "cita": "300 toneladas de salmones aproximadamente."
+      }
+    },
+    "errores": [
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ]
+  },
+  {
+    "fragment_id": "F14",
+    "event_id": "magallanes_2026",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": {
+        "valor": "Magallanes",
+        "cita": "en la región de Magallanes."
+      },
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F15",
+    "event_id": "magallanes_2026",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": {
+        "valor": "2026-10-08",
+        "cita": "El 8 de octubre"
+      },
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F17",
+    "event_id": "magallanes_2026",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F18",
+    "event_id": "magallanes_2026",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": {
+        "valor": "2026-10-14",
+        "cita": "Miércoles 14 de Octubre, 2026. El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informó el término de la contingencia"
+      },
+      "region": {
+        "valor": "Magallanes",
+        "cita": "región de Magallanes."
+      },
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F19",
+    "event_id": "magallanes_2026",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": {
+        "valor": 917.79,
+        "cita": "El evento generó un total de 917,79 toneladas de peces muertos, los que fueron cosechados en su totalidad."
+      }
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F24",
+    "event_id": "reloncavi_2016",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": {
+        "valor": "Pseudochattonella verruculosa",
+        "cita": "The dictyochophyte microalga Pseudochattonella verruculosa"
+      },
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F26",
+    "event_id": "reloncavi_2016",
+    "intentos": 2,
+    "extraccion": {
+      "taxon": null,
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": [
+      "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ]
+  },
+  {
+    "fragment_id": "F28",
+    "event_id": "reloncavi_2016",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": {
+        "valor": "Pseudochattonella cf. verruculosa",
+        "cita": "Pseudochattonella cf. verruculosa"
+      },
+      "fecha_inicio": {
+        "valor": "2016-02-01",
+        "cita": "February-March"
+      },
+      "fecha_fin": {
+        "valor": "2016-03-31",
+        "cita": "February-March"
+      },
+      "region": null,
+      "toneladas": null
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F29",
+    "event_id": "reloncavi_2016",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": {
+        "valor": "Pseudochattonella cf. verruculosa",
+        "cita": "Pseudochattonella cf. verruculosa"
+      },
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": {
+        "valor": 40000.0,
+        "cita": ">40,000 tons of biomass lost"
+      }
+    },
+    "errores": []
+  },
+  {
+    "fragment_id": "F30",
+    "event_id": "reloncavi_2016",
+    "intentos": 1,
+    "extraccion": {
+      "taxon": {
+        "valor": "Pseudochattonella cf. verruculosa",
+        "cita": "Pseudochattonella cf. verruculosa"
+      },
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "region": null,
+      "toneladas": null
+    },
+    "errores": []
+  }
+]

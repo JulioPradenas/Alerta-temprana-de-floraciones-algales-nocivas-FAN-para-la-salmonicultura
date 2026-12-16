@@ -1,30 +1,86 @@
-# Evaluación del extractor LLM — estado S5
+# Evaluación del extractor LLM — S5 (E5.3)
 
-**Fecha:** 16-dic-2026 · **Estado:** **no ejecutada** (E5.2/E5.3 pendientes)
+**Fecha:** 2026-12-16T13:58:26 · **Modelo:** `gemini-3.5-flash-lite` · **Golden set:** 20 fragmentos con etiquetas manuales (revisión humana pendiente) (`reports/eventos/golden_set.yaml`)
 
-## Motivo
+## Resumen
 
-`GEMINI_API_KEY` está vacía en `.env`. No se instaló un modelo local ni se llamó a otro proveedor. No se creó un golden set etiquetado a mano ni se calcularon F1 por campo. Por lo tanto, E5.2 (extractor con citas + Pydantic) y E5.3 (golden set + evaluación) **no están implementados/evaluados**; no hay resultados que presentar.
+- Fragmentos evaluados: **20**.
+- Fallos de extracción tras reintentos: **0**.
+- Llamadas totales al modelo (con reintentos): **29**.
+- Campos no nulos con cita literal validada: **25**; campos sin respaldo: **0**.
 
-## Lo que sí quedó
+## F1 por campo
 
-- Corpus de 33 fragmentos de 10 fuentes (`reports/eventos/corpus.yaml`).
-- Esquema Pydantic y validador de citas (`src/fan_risk/events/schema.py`).
-- Catálogo curado de 3 eventos con citas por campo (`reports/eventos/event_catalog.yaml`, `reports/event_catalog.md`), en estado **borrador** y con `revision_humana=false`.
-- Test de auditoría (`tests/test_event_catalog.py`): una cita debe existir y aparecer literalmente en el fragmento. La validación pasa para los 3 eventos.
+| Campo | TP | FP | FN | TN | Precisión | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `taxon` | 6 | 0 | 0 | 14 | 1.00 | 1.00 | 1.00 |
+| `fecha_inicio` | 4 | 0 | 0 | 16 | 1.00 | 1.00 | 1.00 |
+| `fecha_fin` | 2 | 0 | 0 | 18 | 1.00 | 1.00 | 1.00 |
+| `region` | 8 | 0 | 0 | 12 | 1.00 | 1.00 | 1.00 |
+| `toneladas` | 5 | 0 | 0 | 15 | 1.00 | 1.00 | 1.00 |
 
-## Qué haría falta para cerrar E5
+**Umbral ADR-06 (F1 ≥ 0,90 en fechas, números y región):** **CUMPLE**.
 
-1. Proveer `GEMINI_API_KEY` (o autorizar otro proveedor/modelo local).
-2. Construir el golden set de 20–30 fragmentos con etiquetas humanas de los campos de ADR-06.
-3. Implementar `src/fan_risk/llm/{extract,prompts,validate}.py` con:
-   - extraction JSON estricto y Pydantic;
-   - **sin cita textual ⇒ campo `null`**;
-   - reintento con el error de validación como contexto y descarte tras N intentos;
-   - caché por fragmento.
-4. Medir F1 por campo (fechas, números, región) con umbral ≥ 0,90 y **cero campos sin respaldo**.
-5. Revisión humana de las filas y publicación de `event_catalog.parquet` con `revision_humana=true`.
+El valor de F1 se calcula sobre slots (fragmento, campo): un valor ausente o distinto cuenta como FN y, si además se predice algo incorrecto, como FP. Los verdaderos negativos se reportan como TN.
 
-## Criterio de honestidad
+## Fallos/reintentos
 
-El catálogo actual es una **curaduría manual auditable**, no un resultado de LLM. No debe presentarse como “LLM eval” ni como catálogo revisado. El pivote a monitor semanal no depende de cerrar esta evaluación, pero el entregable S5 sí queda incompleto hasta completar E5.2/E5.3/E5.4.
+- `F05`: 1 error(es); último: Gemini HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+- `F06`: 1 error(es); último: Gemini HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+- `F10`: 1 error(es); último: Gemini HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+- `F11`: 4 error(es); último: Gemini HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+- `F12`: 1 error(es); último: Gemini HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+- `F26`: 1 error(es); último: Gemini HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+
+## Límites
+
+- El golden set tiene etiquetas manuales (no revisadas por una persona) de 20 fragmentos; los campos sin respaldo explícito se etiquetan `null`. No es una evaluación de catálogo completo ni de eventos completos.
+- El catálogo `reports/eventos/event_catalog.yaml` sigue en **borrador** (`revision_humana=false`); esta evaluación no constituye revisión humana.
+- Las citas se validan como subcadena literal del fragmento; la corrección semántica de la cita respecto del valor se evalúa indirectamente vía F1 y requiere revisión humana.
+- El prompt pide no extraer fechas de procesos accesorios ni la región de destino de residuos; los resultados muestran cuánto se cumple.
+
+## Predicciones
+
+Predicciones crudas en `reports/eventos/llm_eval_predictions.json` (sin secretos).

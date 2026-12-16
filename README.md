@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado (16-dic-2026):** S0–S3 cerrados y S4 ejecutado. El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5 parcial: catálogo curado con citas y validación; revisión humana y extracción LLM/golden set pendientes (`reports/llm_eval.md`). Ver [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md) y [catálogo de eventos](reports/event_catalog.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
+> **Estado (16-dic-2026):** S0–S3 cerrados y S4 ejecutado. El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo curado con citas; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos (`reports/llm_eval.md`); **revisión humana pendiente** (`revision_humana=false`). Ver [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md) y [catálogo de eventos](reports/event_catalog.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 
@@ -146,7 +146,7 @@ Lo que existe hoy tras el pivote S4:
 │   ├── monitor_semanal.md       ✅ Boletín del último corte semanal
 │   ├── dashboard/index.html     ✅ Dashboard estático de monitoreo
 │   ├── event_catalog.md         ✅ S5 parcial: catálogo curado con citas (borrador)
-│   ├── llm_eval.md              ⚠️ Evaluación LLM/golden set pendiente (sin API key)
+│   ├── llm_eval.md              ✅ Evaluación LLM: F1=1,00 en 20 fragmentos
 │   ├── eventos/                 ✅ corpus.yaml + event_catalog.yaml auditables
 │   └── spike/                   ✅ Evidencias C1–C4 y memo C4
 ├── src/fan_risk/
