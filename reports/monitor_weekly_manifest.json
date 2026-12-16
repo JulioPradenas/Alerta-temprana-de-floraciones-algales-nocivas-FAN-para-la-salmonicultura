@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-16T17:22:09+00:00",
+  "emision": "2026-12-14",
+  "generated_label": "2026-12-16 17:22 UTC",
+  "protocol_version": "1.0",
+  "protocol_sha256": "bd6dae2793a320e6e3298ae44f667eadf850781d52b6a487fd76f49024d05292",
+  "checks": {
+    "dashboard_hash": true,
+    "bulletin_hash": true,
+    "dashboard_disclaimer": true,
+    "bulletin_disclaimer": true,
+    "dashboard_method": true,
+    "dashboard_acs": true
+  },
+  "artifacts": {
+    "dashboard": {
+      "path": "reports/dashboard/index.html",
+      "sha256": "a4cfe01086726cf921c48812ffcbc57f651d813b51ae15d6ab390d563eb07621"
+    },
+    "bulletin": {
+      "path": "reports/monitor_semanal.md",
+      "sha256": "2dc81b6b89d6c7685b91f0746ae6a605a23e6a9dfce5ef652ce963d346c080e9"
+    },
+    "latest_site": {
+      "path": "data/processed/monitor_latest_site.parquet",
+      "sha256": "eb8eb0980052328562ce9466130b764e77b681b2dd077ac1133c9bc683a75625"
+    }
+  }
+}

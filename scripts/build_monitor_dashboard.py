@@ -9,6 +9,9 @@ latencias reales y genera:
 - ``reports/monitor_semanal.md`` (boletín editable)
 - ``data/processed/monitor_latest_site.parquet`` (último corte por sitio)
 
+Los artefactos incluyen el SHA-256 del protocolo vigente y el resumen por ACS.
+La entrada semanal recomendada es ``scripts/update_monitor_weekly.py``.
+
 Uso::
 
     PYTHONPATH=src .venv/bin/python scripts/build_monitor_dashboard.py
@@ -17,6 +20,7 @@ Uso::
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import math
 import sys
@@ -93,6 +97,21 @@ def _pct(value) -> str:
     return f"{float(value):.0%}"
 
 
+def _sha256_file(path: str) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _event_catalog(path: str) -> dict[str, dict]:
+    """Lee el catálogo revisado de eventos; si falta, el dashboard sigue funcionando."""
+    try:
+        if not Path(path).exists():
+            return {}
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        return {str(e["event_id"]): e for e in data.get("events", [])}
+    except Exception:  # noqa: BLE001 - metadato opcional del dashboard
+        return {}
+
+
 def _max_date(path: str, col: str = "date") -> pd.Timestamp | None:
     try:
         if not Path(path).exists():
@@ -134,6 +153,50 @@ def _latest_table(latest: pd.DataFrame) -> str:
     )
 
 
+def _acs_table(latest: pd.DataFrame) -> str:
+    """Resumen del último corte por evento/ACS (sin polígonos inventados)."""
+    data = latest.copy()
+    data["acs"] = data["acs"].fillna("—").astype(str)
+    data["_moderada_mas"] = data["estado"].isin(
+        ["anomalia_fuerte_sostenida", "anomalia_fuerte", "anomalia_moderada"]
+    )
+    grouped = (
+        data.groupby(["evento", "acs"], dropna=False)
+        .agg(
+            sitios=("site_key", "size"),
+            casos=("rol", lambda s: int((s == "caso").sum())),
+            anomalia=("_moderada_mas", "sum"),
+            sin_anomalia=("estado", lambda s: int((s == "sin_anomalia").sum())),
+            sin_dato=("estado", lambda s: int((s == "sin_dato").sum())),
+            z_max=("z_chl", "max"),
+        )
+        .reset_index()
+        .sort_values(["evento", "acs"], kind="stable")
+    )
+    rows = []
+    for row in grouped.itertuples(index=False):
+        label = EVENT_LABELS.get(str(row.evento), str(row.evento))
+        rows.append(
+            "<tr>"
+            f"<td>{html.escape(label)}</td>"
+            f"<td>{html.escape(row.acs)}</td>"
+            f"<td>{int(row.sitios)}</td>"
+            f"<td>{int(row.casos)}</td>"
+            f"<td>{int(row.anomalia)}</td>"
+            f"<td>{int(row.sin_anomalia)}</td>"
+            f"<td>{int(row.sin_dato)}</td>"
+            f"<td>{_fmt(row.z_max)}</td>"
+            "</tr>"
+        )
+    return (
+        "<table><thead><tr><th>Evento / ACS</th><th>ACS</th><th>Centros</th>"
+        "<th>Casos</th><th>Anomalía moderada o mayor</th><th>Sin anomalía</th>"
+        "<th>Sin dato</th><th>z CHL máx.</th></tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table>"
+    )
+
+
 def _svg_map(latest: pd.DataFrame, width: int = 620, height: int = 390) -> str:
     d = latest.dropna(subset=["lat", "lon"]).copy()
     if d.empty:
@@ -167,7 +230,7 @@ def _svg_map(latest: pd.DataFrame, width: int = 620, height: int = 390) -> str:
         color = MONITOR_COLORS.get(row.estado, "#9ca3af")
         tip = (
             f"{row.site_key} · {row.evento} · {row.rol} · {MONITOR_LABELS[row.estado]} "
-            f"· z={_fmt(row.z_chl)} · cobertura={_pct(row.coverage_frac)}"
+            f"· ACS={row.acs} · z={_fmt(row.z_chl)} · cobertura={_pct(row.coverage_frac)}"
         )
         parts.append(
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{color}" stroke="white" '
@@ -328,7 +391,7 @@ def _freshness(latest: pd.DataFrame, args: argparse.Namespace) -> str:
     )
 
 
-def _case_section(asof: pd.DataFrame, events_cfg: dict) -> str:
+def _case_section(asof: pd.DataFrame, events_cfg: dict, catalog: dict[str, dict]) -> str:
     windows = {}
     for event_id, cfg in events_cfg.items():
         year = pd.Timestamp(cfg["date"]).year
@@ -338,23 +401,42 @@ def _case_section(asof: pd.DataFrame, events_cfg: dict) -> str:
         fecha = events_cfg[event_id]["date"]
         label = EVENT_LABELS.get(event_id, event_id)
         svg = _case_chart(asof, event_id, fecha, start, end)
+        info = catalog.get(event_id, {})
+        ficha: list[str] = []
+        if info.get("taxon"):
+            ficha.append(f"taxón: {info['taxon']}")
+        if info.get("region"):
+            ficha.append(f"región: {info['region']}")
+        if info.get("fecha_inicio") or info.get("fecha_fin"):
+            ficha.append(
+                f"período del catálogo: {info.get('fecha_inicio') or '—'} → "
+                f"{info.get('fecha_fin') or '—'}"
+            )
+        if info.get("toneladas") is not None:
+            ficha.append(
+                f"tonelaje: {_fmt(info.get('toneladas'))} t "
+                f"({info.get('definicion_toneladas') or 'sin definición'})"
+            )
+        ficha_txt = f" Ficha: {'; '.join(ficha)}." if ficha else ""
         cards.append(
             '<div class="panel chart">'
             f'<div class="charttitle">{html.escape(label)}</div>'
             f'<p class="note">z semanal de CHL 4 km por sitio (casos: líneas continuas; '
-            f"controles: discontinuas). Fecha de evento: {fecha}.</p>{svg}</div>"
+            f"controles: discontinuas). Fecha de evento: {fecha}.{html.escape(ficha_txt)}</p>"
+            f"{svg}</div>"
         )
     return "".join(cards)
 
 
 def _md_table(latest: pd.DataFrame, limit: int = 21) -> str:
     lines = [
-        "| Centro | Evento | Rol | Estado CHL | z CHL | Cobertura | Semanas z≥2 |",
-        "|---|---|---|---|---:|---:|---:|",
+        "| Centro | Evento | Rol | ACS | Estado CHL | z CHL | Cobertura | Semanas z≥2 |",
+        "|---|---|---|---|---|---:|---:|---:|",
     ]
     for row in latest.head(limit).itertuples(index=False):
         lines.append(
-            f"| {row.site_key} | {row.evento} | {row.rol} | {MONITOR_LABELS[row.estado]} | "
+            f"| {row.site_key} | {row.evento} | {row.rol} | {row.acs} | "
+            f"{MONITOR_LABELS[row.estado]} | "
             f"{_fmt(row.z_chl)} | {_pct(row.coverage_frac)} | {_fmt(row.persistencia_chl, 0)} |"
         )
     return "\n".join(lines)
@@ -366,6 +448,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--sites", default="reports/spike/C4_sites.csv")
     parser.add_argument("--backtest-events", default="reports/backtest_asof_eventos.csv")
     parser.add_argument("--config", default="config/asof_v0.yaml")
+    parser.add_argument("--event-catalog", default="reports/eventos/event_catalog.yaml")
+    parser.add_argument("--protocol", default="docs/protocolo_monitoreo.md")
     parser.add_argument("--chl-daily", default="data/processed/fact_site_day_4km.parquet")
     parser.add_argument("--era5-daily", default="data/processed/fact_atmosfera_site_day.parquet")
     parser.add_argument("--physical-daily", default="data/processed/fact_physical_site_day.parquet")
@@ -385,6 +469,8 @@ def main(argv: list[str]) -> int:
     with Path(args.config).open(encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
     events, n_eval, n_alert = _json_events(args.backtest_events)
+    catalog = _event_catalog(args.event_catalog)
+    protocol_sha = _sha256_file(args.protocol)
 
     counts = {state: int((latest["estado"] == state).sum()) for state in MONITOR_STATES}
     cards = "".join(
@@ -412,8 +498,9 @@ def main(argv: list[str]) -> int:
     )
     backtest = _backtest_card(events, n_eval, n_alert)
     fresh = _freshness(latest, args)
-    cases = _case_section(asof, cfg["events"])
+    cases = _case_section(asof, cfg["events"], catalog)
     table_html = _latest_table(latest)
+    acs_html = _acs_table(latest)
     generated = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     chl_date = _max_date(args.chl_daily)
     era_date = _max_date(args.era5_daily)
@@ -486,11 +573,37 @@ def main(argv: list[str]) -> int:
 $table_html
 <p class="note">Categorías: <code>sin_anomalia</code> (z&lt;1 o sin dato de cobertura), <code>anomalia_moderada</code> (1≤z&lt;2), <code>anomalia_fuerte</code> (z≥2 en una semana), <code>anomalia_fuerte_sostenida</code> (z≥2 dos semanas). <code>sin_dato</code> incluye cobertura &lt;0,15 o z ausente. Categorías descriptivas, no alerta.</p>
 
-<h2>Casos históricos</h2>
+<h2>Resumen por ACS — último corte</h2>
+$acs_table
+<p class="note">Agrupación por evento/ACS de los centros C4. Los polígonos de concesión no se dibujan en este mapa esquemático; el ACS de cada centro está en el tooltip y en la tabla.</p>
+
+<h2>Casos históricos — fichas de evento</h2>
 <div class="casegrid">$cases</div>
 
 <h2>Estudio de factibilidad S4 — resultado negativo</h2>
 $backtest
+
+<h2>Metodología</h2>
+<div class="panel">
+  <p>El monitor usa la anomalía robusta semanal de clorofila 4 km (<code>z_chl</code>) del
+  último corte as-of disponible y reporta la frescura de CHL, ERA5 y física. No imputa
+  huecos ni emite predicciones a 7–14 días. El estado es una lectura descriptiva del
+  dato observado, no una alerta operacional.</p>
+  <ul>
+    <li><strong>Datos:</strong> CHL 4 km MY (latencia modelada 8 días), ERA5 (5 días) y
+    GLORYS/PHY (60 días, supuesto). La emisión solo usa observaciones disponibles a la
+    fecha del corte.</li>
+    <li><strong>Estados:</strong> <code>sin_dato</code>, <code>sin_anomalia</code>,
+    <code>anomalia_moderada</code>, <code>anomalia_fuerte</code> y
+    <code>anomalia_fuerte_sostenida</code>.</li>
+    <li><strong>Resultado S4:</strong> 0/3 eventos evaluables con alerta en 7–14 días;
+    no se ajustaron umbrales para hacerlo pasar.</li>
+    <li><strong>Trazabilidad:</strong> el protocolo vigente define definiciones, latencias
+    y límites; el hash se muestra abajo.</li>
+  </ul>
+  <p class="note">Protocolo: <a href="../../docs/protocolo_monitoreo.md">docs/protocolo_monitoreo.md</a>
+  · SHA-256 <code>$protocol_sha</code> · gen. $generated.</p>
+</div>
 
 <h2>Límites y advertencia</h2>
 <ul>
@@ -499,7 +612,7 @@ $backtest
   <li>La física usa un supuesto de latencia de 60 días (ADR-04 no lo fija); ERA5 y física pueden quedar atrasados respecto de CHL.</li>
   <li>Con 3 eventos (2016, 2021, 2026) no hay base para afirmar precisión ni alerta temprana. La ausencia de anomalía no implica ausencia de riesgo.</li>
 </ul>
-<p class="footing">Generado $generated · Fuente de datos: <code>data/processed/backtest_asof_site_week.parquet</code> · Reproducible con <code>PYTHONPATH=src .venv/bin/python scripts/build_monitor_dashboard.py</code>. Tabla semanal: <a href="../monitor_semanal.md">reports/monitor_semanal.md</a>.</p>
+<p class="footing">Generado $generated · Protocolo SHA-256 <code>$protocol_sha</code> · Fuente de datos: <code>data/processed/backtest_asof_site_week.parquet</code> · Reproducible con <code>PYTHONPATH=src .venv/bin/python scripts/build_monitor_dashboard.py</code>. Tabla semanal: <a href="../monitor_semanal.md">reports/monitor_semanal.md</a>.</p>
 </main></body></html>"""
     ).substitute(
         css=CSS,
@@ -517,9 +630,11 @@ $backtest
         map_legend=map_legend,
         fresh=fresh,
         table_html=table_html,
+        acs_table=acs_html,
         cases=cases,
         backtest=backtest,
         generated=generated,
+        protocol_sha=protocol_sha,
     )
     out_html = Path(args.out_html)
     out_html.parent.mkdir(parents=True, exist_ok=True)
@@ -528,6 +643,8 @@ $backtest
     md = f"""# Monitor semanal FAN — emisión {week.strftime("%Y-%m-%d")}
 
 **Tipo:** monitoreo / nowcast semanal de condiciones observadas. **No es alerta temprana validada.** El estudio de factibilidad S4 encontró {n_alert}/{n_eval} eventos evaluables con alerta en 7–14 días; ver [reports/backtest.md](backtest.md).
+
+**Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `{protocol_sha}` · **Generado:** {generated}.
 
 **Corte:** {week.strftime("%Y-%m-%d")} · **CHL 4 km hasta:** {chl_date.strftime("%Y-%m-%d") if chl_date is not None else "—"} · **ERA5 hasta:** {era_date.strftime("%Y-%m-%d") if era_date is not None else "—"} · **Física:** último dato {phy_date.strftime("%Y-%m-%d") if phy_date is not None else "—"}, latencia supuesta 60 días.
 
@@ -545,12 +662,18 @@ $backtest
 
 {lectura} El dashboard está en [reports/dashboard/index.html](dashboard/index.html).
 
+## Metodología
+
+El monitor usa la anomalía robusta semanal de CHL 4 km (`z_chl`) del último corte as-of disponible y reporta la frescura de CHL, ERA5 y física. No imputa huecos ni emite predicciones a 7–14 días. Los estados (`sin_dato`, `sin_anomalia`, `anomalia_moderada`, `anomalia_fuerte`, `anomalia_fuerte_sostenida`) son descriptivos; no son una alerta operacional. La emisión se genera con el protocolo hasheado arriba y se regenera con `scripts/update_monitor_weekly.py`.
+
 ## Límites
 
 - 4 km diario no resuelve fiordos; 300 m mensual (latencia ~2 meses) queda fuera del barrido semanal.
 - Física con supuesto de 60 días; no medido. ERA5/física pueden estar más atrasados que CHL.
 - 2016 solo tiene línea base para CHL 4 km. La ausencia de anomalía no implica ausencia de riesgo.
 - No es alerta oficial ni reemplaza a IFOP/SERNAPESCA/monitoreo in situ.
+
+> **Disclaimer:** ejercicio independiente con datos abiertos; no es una alerta oficial ni reemplaza a IFOP, SERNAPESCA ni el monitoreo de la industria. La ausencia de anomalía no implica ausencia de riesgo. No se identifica a empresas ni centros como “en riesgo”.
 """
     Path(args.out_md).write_text(md, encoding="utf-8")
     print(f"monitor: {len(latest)} sitios; estados={counts}", flush=True)

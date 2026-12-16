@@ -1,0 +1,66 @@
+# Operación semanal del monitor FAN (S6)
+
+**Versión:** 1.0 · **Fecha:** 16-dic-2026
+
+## Objetivo
+
+Regenerar de forma reproducible el dashboard, el boletín y el último corte del monitor
+con un único comando, y comprobar que los artefactos quedan sincronizados con el
+protocolo vigente. El monitor es un **nowcast semanal**, no una alerta temprana.
+
+## Comando único
+
+```bash
+cd "/Users/julio/Documents/Proyecto algas-DeepseekHS"
+PYTHONPATH=src .venv/bin/python scripts/update_monitor_weekly.py
+```
+
+El script ejecuta `scripts/build_monitor_dashboard.py`, valida el hash del protocolo,
+el disclaimer y las secciones de metodología/ACS, y escribe un manifiesto.
+
+## Qué se actualiza
+
+- `reports/dashboard/index.html` — dashboard estático.
+- `reports/monitor_semanal.md` — boletín semanal.
+- `data/processed/monitor_latest_site.parquet` — último corte por sitio (no versionado).
+- `reports/monitor_weekly_manifest.json` — emisión, versión y SHA-256 del protocolo,
+  checks y hashes de los artefactos.
+
+## Prerrequisitos de datos
+
+El comando **no descarga datos**. Antes de ejecutarlo, la ingesta y el cálculo as-of
+deben haber actualizado, como mínimo:
+
+- `data/processed/backtest_asof_site_week.parquet`
+- `data/processed/fact_site_day_4km.parquet`
+- `data/processed/fact_atmosfera_site_day.parquet`
+- `data/processed/fact_physical_site_day.parquet`
+- `reports/backtest_asof_eventos.csv`
+- `config/asof_v0.yaml`
+- `reports/spike/C4_sites.csv` y `reports/eventos/event_catalog.yaml`
+
+Si esos archivos no se actualizaron, el monitor refleja el corte anterior. No debe
+presentarse como una lectura del día ni como alerta operacional.
+
+## Programación local (opcional)
+
+No se instala un scheduler desde el repositorio. Si se quiere ejecutar cada lunes en
+la máquina local, un ejemplo de entrada de cron es:
+
+```cron
+0 9 * * 1 cd "/Users/julio/Documents/Proyecto algas-DeepseekHS" && PYTHONPATH=src .venv/bin/python scripts/update_monitor_weekly.py >> data/processed/monitor_weekly.log 2>&1
+```
+
+Esa línea (o un `launchd` equivalente) debe crearse explícitamente en el sistema
+operativo. El comando solo actualiza archivos locales; publicar en un hosting o
+commitear los resultados es un paso aparte.
+
+## Verificación
+
+```bash
+PYTHONPATH=src /tmp/fantest/bin/python -m pytest -q -m 'not network'
+```
+
+Los tests comprueban que el boletín, el dashboard y el manifiesto contienen el mismo
+SHA-256 del protocolo y las secciones obligatorias. Si se edita el protocolo, hay que
+regenerar con el comando único antes de commitear.

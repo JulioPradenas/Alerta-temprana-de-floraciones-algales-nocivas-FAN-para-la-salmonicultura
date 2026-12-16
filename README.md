@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado (16-dic-2026):** S0–S3 cerrados y S4 ejecutado. El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo curado con citas; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos (`reports/llm_eval.md`); **revisión humana confirmada** por el usuario el 16-dic-2026 (`revision_humana=true`). Ver [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md) y [catálogo de eventos](reports/event_catalog.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
+> **Estado (16-dic-2026):** S0–S3 cerrados, S4 ejecutado y S5 cerrado. El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo curado con citas; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos (`reports/llm_eval.md`); **revisión humana confirmada** por el usuario el 16-dic-2026 (`revision_humana=true`). S6: dashboard v1, boletín con hash del protocolo y automatización local con `scripts/update_monitor_weekly.py`; API E6.3 omitida (P2). Ver [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md), [catálogo de eventos](reports/event_catalog.md) y [entrega S6](reports/s6_entrega.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 
@@ -136,6 +136,7 @@ Lo que existe hoy tras el pivote S4:
 │   ├── backlog.md               ✅ 8 épicas, 38 tickets, ruta crítica y avance S1
 │   ├── protocolo_spike.md       ✅ Criterios C1–C4 y checklist del spike (S0)
 │   ├── protocolo_monitoreo.md   ✅ Protocolo vigente del monitor semanal (pivote S4)
+│   ├── operacion_monitor.md     ✅ Runbook S6: comando semanal, datos y cron
 │   ├── protocolo_piloto.md      🗄️ Borrador histórico de alerta temprana (no ejecutado)
 │   ├── fuentes.md               ✅ Qué está verificado y qué no
 │   ├── data_dictionary.md       ✅ Diccionario de tablas; dims y catálogo C4 implementados
@@ -143,8 +144,10 @@ Lo que existe hoy tras el pivote S4:
 ├── reports/
 │   ├── memo_go_no_go.md         ✅ Decisión S0: GO con restricciones (tag spike-go)
 │   ├── s4_decision.md           ✅ Pivote S4: no-go de alerta temprana → monitor
-│   ├── monitor_semanal.md       ✅ Boletín del último corte semanal
-│   ├── dashboard/index.html     ✅ Dashboard estático de monitoreo
+│   ├── monitor_semanal.md       ✅ Boletín semanal con hash de protocolo
+│   ├── dashboard/index.html     ✅ Dashboard v1 de monitoreo
+│   ├── monitor_weekly_manifest.json ✅ Manifiesto S6 (protocolo + hashes)
+│   ├── s6_entrega.md            ✅ S6: dashboard v1 y boletín automatizado
 │   ├── event_catalog.md         ✅ S5: catálogo curado con citas y revisión humana
 │   ├── llm_eval.md              ✅ Evaluación LLM: F1=1,00 en 20 fragmentos
 │   ├── eventos/                 ✅ corpus.yaml + event_catalog.yaml auditables
@@ -159,7 +162,7 @@ Lo que existe hoy tras el pivote S4:
 │   ├── monitor.py               ✅ Clasificación del monitor semanal (pivote S4)
 │   ├── dims.py                  ✅ dim_centro / dim_acs (Parquet, 1.354 centros y 84 ACS)
 │   └── ingest/                  ✅ centros, copernicus, sitios, ingesta, calidad, ERA5 Open-Meteo
-├── scripts/                     ✅ ingesta, features, backtest as-of y build_monitor_dashboard
+├── scripts/                     ✅ ingesta, features, backtest as-of, monitor y update_monitor_weekly
 ├── reports/s2_ingesta.md        ✅ Ingesta CHL, física, ERA5 y calidad
 ├── reports/s3_senal.md          ✅ Señal CHL y anomalías iniciales (E3.1/E2.6)
 ├── reports/s3_indice.md         ✅ Índice v0 y avance de física (E3.3/E3.2)
