@@ -11,7 +11,16 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-__all__ = ["site_buffer_mask", "summarize_site_pixels"]
+from fan_risk.anomaly import log_chlorophyll
+
+__all__ = [
+    "BUFFER_DEG",
+    "build_site_daily_4km",
+    "site_buffer_mask",
+    "summarize_site_pixels",
+]
+
+BUFFER_DEG = 0.05
 
 
 def site_buffer_mask(
@@ -76,6 +85,58 @@ def summarize_site_pixels(
                 "frac_gt20": float((vals > 20.0).mean()),
             }
         )
+    return out
+
+
+def build_site_daily_4km(paths: list[str], sites: pd.DataFrame) -> pd.DataFrame:
+    """Serie diaria por sitio desde particiones regionales de 4 km."""
+    if not paths:
+        raise FileNotFoundError("no hay particiones 4 km")
+    first = pd.read_parquet(paths[0], columns=["latitude", "longitude"])
+    masks = [
+        site_buffer_mask(
+            first["latitude"].to_numpy(),
+            first["longitude"].to_numpy(),
+            lat=float(row.lat),
+            lon=float(row.lon),
+            buffer_deg=BUFFER_DEG,
+        )
+        for row in sites.itertuples(index=False)
+    ]
+    site_rows: list[dict] = []
+    for path in paths:
+        frame = pd.read_parquet(path, columns=["time", "latitude", "longitude", "chl", "flags"])
+        same_grid = len(frame) == len(first)
+        if not same_grid:
+            masks = [
+                site_buffer_mask(
+                    frame["latitude"].to_numpy(),
+                    frame["longitude"].to_numpy(),
+                    lat=float(row.lat),
+                    lon=float(row.lon),
+                    buffer_deg=BUFFER_DEG,
+                )
+                for row in sites.itertuples(index=False)
+            ]
+        date = pd.to_datetime(frame["time"].iloc[0]).normalize()
+        chl = frame["chl"].to_numpy()
+        flags = frame["flags"].to_numpy()
+        for site, mask in zip(sites.itertuples(index=False), masks, strict=True):
+            stats = summarize_site_pixels(chl[mask], flags[mask])
+            site_rows.append(
+                {
+                    "site_key": str(site.site_key),
+                    "date": date,
+                    "evento": site.evento,
+                    "rol": site.rol,
+                    "acs": site.acs,
+                    "lat": float(site.lat),
+                    "lon": float(site.lon),
+                    **stats,
+                }
+            )
+    out = pd.DataFrame(site_rows)
+    out["log_chl"] = log_chlorophyll(out["chl_median"].to_numpy())
     return out
 
 

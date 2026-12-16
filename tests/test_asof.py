@@ -131,3 +131,25 @@ def test_asof_chl_primer_ano_sin_linea_base_es_nan():
     # 2017-01-02 usa la semana que termina 2016-12-25; 2016 no tiene base previa.
     primero = out.loc[out["week_start"].eq(pd.Timestamp("2017-01-02"))]
     assert primero["z_chl"].isna().all()
+
+
+def test_chl_asof_con_historia_previa_hace_evaluable_2016():
+    fechas = pd.date_range("2011-01-01", periods=365 * 6, freq="D")
+    doy = fechas.day_of_year
+    rng = np.random.default_rng(2)
+    log_chl = np.log10(2.0 + 0.3 * np.sin(2 * np.pi * doy / 365) + rng.normal(0, 0.03, len(fechas)))
+    daily = pd.DataFrame(
+        {
+            "site_key": "A",
+            "date": fechas,
+            "log_chl": log_chl,
+            "chl_median": 10**log_chl,
+            "coverage_frac": 0.6,
+            "land_frac": 0.1,
+            "n_valid_pixels": 10,
+        }
+    )
+    issues = weekly_issue_dates("2016-01-04", "2016-12-31")
+    out = asof_chl_4km_weekly(daily, issues)
+    fila = out.loc[out["week_start"].eq(pd.Timestamp("2016-04-04"))].iloc[0]
+    assert np.isfinite(fila["z_chl"])

@@ -14,8 +14,9 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
 | `fact_physical_site_day` | Física GLORYS/PHY + estratificación 0–20 m (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
 | `risk_site_week` | Índice v0 con CHL, física 20 m y ERA5 (S3, E3.3) | `data/processed/risk_site_week.parquet`; `scripts/build_index.py` |
-| `backtest_asof_site_week` | Backtest as-of 2017–2026, climatología de años previos (S4, E4.1) | `data/processed/backtest_asof_site_week.parquet`; `scripts/backtest_asof.py` |
+| `backtest_asof_site_week` | Backtest as-of 2016–2026, climatología de años previos (S4, E4.1) | `data/processed/backtest_asof_site_week.parquet`; `scripts/backtest_asof.py` |
 | `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
+| `fact_site_day_4km_2011_2015` | Historia 4 km por sitio para as-of (S4) | `data/processed/fact_site_day_4km_2011_2015.parquet`; `scripts/build_site_day_4km.py` |
 | `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_month` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_month.parquet`; `scripts/build_signal.py` |
 | `climatology_site_4km_daily` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_4km_daily.parquet`; `scripts/build_signal.py` |
@@ -207,6 +208,8 @@ La anomalía se calcula sobre `y = log10(CHL + 0.1)` contra una climatología de
 
 Una fila por sitio × día (83.853 filas). Columnas `site_key`, `date`, `evento`, `rol`, `acs`, `lat`, `lon`, `n_total_pixels`, `n_valid_pixels`, `n_land_pixels`, `coverage_frac`, `land_frac`, `chl_median`, `chl_p90`, `chl_max`, `frac_gt10`, `frac_gt20`, `log_chl`. Es la entrada de la climatología y del resumen semanal; `log_chl` es `NaN` si no hay píxeles válidos.
 
+Para el backtest as-of se construyó aparte la historia `2011-01-01→2015-12-31` con el mismo esquema: `fact_site_day_4km_2011_2015.parquet` (38.346 filas, 21 sitios; `scripts/build_site_day_4km.py`). No sustituye la tabla de producción; solo aporta la línea base previa a 2016.
+
 ## `climatology_site_4km_daily` y `climatology_site_300m_month` — líneas base (S3/E2.6)
 
 Columnas `site_key`, `year`, `doy`/`month`, `center` (mediana), `scale` (`1.4826 * MAD`), `p90` y `n_obs`. Si `n_obs` es menor que el mínimo (10 diario / 3 mensual), `center`, `scale` y `p90` quedan en `NaN`. El producto oficial de climatología de CMEMS todavía no está integrado; estas tablas son la base propia de esta corrida.
@@ -296,7 +299,7 @@ Corrida final (16-dic-2026): 11.991 filas (21 sitios × 571 semanas); física 0�
 
 ## `backtest_asof_site_week` — emisiones semanales as-of (S4, E4.1)
 
-Una fila por sitio × emisión semanal del lunes `week_start`. Se construye con `scripts/backtest_asof.py` y `config/asof_v0.yaml`; no reutiliza los `z` retrospectivos (leave-one-year-out) de S3. Cada fuente usa una ventana móvil de 7 días que termina en `week_start − latencia`: CHL 4 km MY 8 días, ERA5T 5 días y física 60 días (supuesto conservador documentado en el YAML). La climatología usa **solo años anteriores** al año del valor; `2016` no tiene línea base y queda `NaN`. El CHL 300 m no se incluye porque el índice v0 no lo usa y su latencia mensual no permite alerta temprana.
+Una fila por sitio × emisión semanal del lunes `week_start`. Se construye con `scripts/backtest_asof.py` y `config/asof_v0.yaml`; no reutiliza los `z` retrospectivos (leave-one-year-out) de S3. Cada fuente usa una ventana móvil de 7 días que termina en `week_start − latencia`: CHL 4 km MY 8 días, ERA5T 5 días y física 60 días (supuesto conservador documentado en el YAML). La climatología usa **solo años anteriores** al año del valor. Con la historia CHL 4 km 2011–2015 (`--chl-history ...`) 2016 tiene línea base; sin esa historia, `z_chl` de 2016 queda `NaN`. ERA5 y física no tienen historia anterior a 2016, así que sus `z` de 2016 también son `NaN`. El CHL 300 m no se incluye porque el índice v0 no lo usa y su latencia mensual no permite alerta temprana.
 
 | Columna | Descripción |
 |---|---|
@@ -308,4 +311,4 @@ Una fila por sitio × emisión semanal del lunes `week_start`. Se construye con 
 | `stratification_drho`, `stratification_z`, `stratification_available`, `physics_distance_20m_deg`, `physics_n_days` | Features de física 0–20 m as-of. |
 | `persistencia_chl`, `precursores_fuertes`, `score`, `risk_level`, `explicacion` | Salida de `add_risk_index` con `config/index_v0.yaml`. |
 
-Resultados de la corrida del 16-dic-2026: 10.920 filas (21 sitios × 520 emisiones, 2017-01-02→2026-12-14); 7.860 `normal`, 1.298 `vigilancia`, 126 `alerta` y 1.636 `sin_dato`. La evaluación de eventos está en `reports/backtest.md`; los CSV de eventos, reglas y sensibilidad se generan junto con la tabla. `2016` no tiene emisiones evaluables; no se imputa línea base.
+Resultados de la corrida del 16-dic-2026 con la historia 2011–2015: 12.012 filas (21 sitios × 572 emisiones, 2016-01-04→2026-12-14); 8.607 `normal`, 1.412 `vigilancia`, 213 `alerta` y 1.780 `sin_dato`. La evaluación de eventos está en `reports/backtest.md`; los CSV de eventos, reglas y sensibilidad se generan junto con la tabla. No se imputan valores.

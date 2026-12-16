@@ -81,6 +81,14 @@ Todas pasan `validar_tabla_chl`.
 actualizando y que los datos posteriores al 2026-06-18 pueden no estar al día.
 Para esos meses hay que re-descargar la versión cuando termine la actualización.
 
+**Historia previa para el backtest as-of (S4):** para poder evaluar
+Reloncaví 2016 con una línea base que solo mire al pasado se ingirió además
+4 km MY `2011-01-01→2015-12-31` (**1.826 días**, ≈**201,9 M filas-píxel**) en
+`data/processed/chl_4km_hist/`. Se agregó a sitio-día con
+`scripts/build_site_day_4km.py`: **38.346 filas**, 21 sitios, cobertura media
+34,9 % (`fact_site_day_4km_2011_2015.parquet`). No reemplaza la serie de
+producción 2016–2026; se usa solo como historia de la climatología as-of.
+
 ## E2.3 — GLORYS12V1 y PHY (superficie y 20 m completos)
 
 - **GLORYS12V1** `cmems_mod_glo_phy_my_0.083deg_P1D-m` versión `202311`:

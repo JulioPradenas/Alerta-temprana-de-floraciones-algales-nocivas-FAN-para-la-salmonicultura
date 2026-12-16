@@ -35,3 +35,41 @@ def test_resumen_excluye_tierra_y_reporta_cobertura():
     assert out["land_frac"] == 0.25
     assert out["chl_median"] == 4.0
     assert out["frac_gt10"] == 0.0
+
+
+def test_build_site_daily_4km_agrega_buffer_y_fecha(tmp_path):
+    import pandas as pd
+
+    from fan_risk.features.site_series import build_site_daily_4km
+
+    paths = []
+    for i, fecha in enumerate(pd.to_datetime(["2011-01-01", "2011-01-02"])):
+        frame = pd.DataFrame(
+            {
+                "time": [fecha],
+                "latitude": [-42.0],
+                "longitude": [-72.0],
+                "chl": [2.0 + i],
+                "flags": [0],
+            }
+        )
+        path = tmp_path / f"day={i}.parquet"
+        frame.to_parquet(path, index=False)
+        paths.append(str(path))
+    sites = pd.DataFrame(
+        [
+            {
+                "site_key": "A",
+                "evento": "e",
+                "rol": "caso",
+                "acs": "1",
+                "lat": -42.0,
+                "lon": -72.0,
+            }
+        ]
+    )
+    out = build_site_daily_4km(paths, sites)
+    assert len(out) == 2
+    assert out["chl_median"].tolist() == [2.0, 3.0]
+    assert out["coverage_frac"].tolist() == [1.0, 1.0]
+    assert (out["log_chl"] > 0).all()
