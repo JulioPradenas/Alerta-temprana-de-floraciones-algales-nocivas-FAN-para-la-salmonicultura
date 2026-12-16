@@ -4,7 +4,7 @@
 
 **Fuente CHL:** corte operativo con NRT 4 km; la serie histórica de casos usa MY 4 km as-of. El backtest de factibilidad sigue en MY.
 
-**Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `8f1dc70497e0bdd7ddd91d18813170c0a682405e693eac2bbd498295ef1149bf` · **Generado:** 2026-12-16 18:24 UTC.
+**Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `8f1dc70497e0bdd7ddd91d18813170c0a682405e693eac2bbd498295ef1149bf` · **Generado:** 2026-12-16 18:39 UTC.
 
 **Corte:** 2026-12-14 · **CHL 4 km NRT hasta:** 2026-12-12 · **ERA5 hasta:** 2026-10-31 · **Física:** último dato 2026-10-31, latencia supuesta 60 días.
 
@@ -43,6 +43,8 @@
 ## Lectura
 
 Sitios con anomalía moderada o mayor: 120155 (magallanes_2026, caso, z=3.48); 120172 (magallanes_2026, caso, z=3.48); 120151 (magallanes_2026, caso, z=3.27); 120173 (magallanes_2026, caso, z=3.19); 120171 (magallanes_2026, caso, z=3.11); 120153 (magallanes_2026, caso, z=3.04); 120181 (magallanes_2026, caso, z=2.66). Las categorías son descriptivas y no constituyen una alerta temprana validada; el backtest as-of no cumplió el criterio de 7–14 días. El dashboard está en [reports/dashboard/index.html](dashboard/index.html).
+
+**Registro prospectivo 2026–27:** [estado.md](prospective/estado.md).
 
 ## Metodología
 

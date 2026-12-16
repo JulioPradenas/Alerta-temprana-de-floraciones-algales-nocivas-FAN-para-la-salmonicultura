@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,6 +22,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Descargar log prospectivo 2026–27
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p reports/prospective
+          gh release download monitor-data-v1 \
+            --pattern prospective-log-2026-27.csv \
+            --dir reports/prospective --clobber
 
       - name: Instalar Python 3.12
         uses: actions/setup-python@v5
@@ -50,6 +59,23 @@ jobs:
         env:
           PYTHONPATH: src
         run: pytest -q -m 'not network'
+
+      - name: Registrar emisión prospectiva
+        env:
+          PYTHONPATH: src
+        run: python scripts/record_prospective_log.py
+
+      - name: Renderizar reporte prospectivo
+        env:
+          PYTHONPATH: src
+        run: python scripts/render_prospective_report.py
+
+      - name: Actualizar log prospectivo en release de datos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload monitor-data-v1 \
+            reports/prospective/prospective-log-2026-27.csv --clobber
 
       - name: Ensamblar sitio de Pages
         run: python scripts/assemble_pages_site.py

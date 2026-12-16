@@ -662,7 +662,7 @@ $backtest
   <li>La física usa un supuesto de latencia de 60 días (ADR-04 no lo fija); ERA5 y física pueden quedar atrasados respecto de CHL.</li>
   <li>Con 3 eventos (2016, 2021, 2026) no hay base para afirmar precisión ni alerta temprana. La ausencia de anomalía no implica ausencia de riesgo.</li>
 </ul>
-<p class="footing">Generado $generated · Protocolo SHA-256 <code>$protocol_sha</code> · Fuente de datos: <code>data/processed/backtest_asof_site_week.parquet</code> · Reproducible con <code>PYTHONPATH=src .venv/bin/python scripts/build_monitor_dashboard.py</code>. Tabla semanal: <a href="../monitor_semanal.md">reports/monitor_semanal.md</a>.</p>
+<p class="footing">Generado $generated · Protocolo SHA-256 <code>$protocol_sha</code> · Fuente de datos: <code>data/processed/backtest_asof_site_week.parquet</code> · Reproducible con <code>PYTHONPATH=src .venv/bin/python scripts/build_monitor_dashboard.py</code>. Tabla semanal: <a href="../monitor_semanal.md">reports/monitor_semanal.md</a> · <a href="../prospective/estado.md">Registro prospectivo 2026–27</a>.</p>
 </main></body></html>"""
     ).substitute(
         css=CSS,
@@ -717,6 +717,8 @@ $backtest
 ## Lectura
 
 {lectura} El dashboard está en [reports/dashboard/index.html](dashboard/index.html).
+
+**Registro prospectivo 2026–27:** [estado.md](prospective/estado.md).
 
 ## Metodología
 

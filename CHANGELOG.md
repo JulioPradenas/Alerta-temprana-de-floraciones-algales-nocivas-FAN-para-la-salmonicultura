@@ -6,6 +6,7 @@
 - Corte 2026-12-14: 7 anomalías fuertes en Magallanes, 11 sin anomalía y 3 sin dato; `anomalia_fuerte` no es alerta.
 - Protocolo 1.1; ingestión NRT de 28 días y scripts `build_nrt_live_monitor.py`/`update_monitor_weekly.py`.
 - Ver `reports/operacion_nrt.md`. La ingesta NRT, el chequeo de frescura y la publicación en GitHub Pages se automatizan en `.github/workflows/monitor-weekly.yml` (lunes 12:30 UTC).
+- Seguimiento prospectivo 2026–27 pre-registrado (`docs/protocolo_prospectivo.md`), con log semanal en release y reporte público; la primera emisión prospectiva es 2026-12-21.
 
 ## v1.0.0 — 2026-12-16
 

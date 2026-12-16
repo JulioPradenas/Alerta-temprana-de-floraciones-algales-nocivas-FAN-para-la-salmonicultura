@@ -34,3 +34,6 @@ credentials*.json
 # Sitio estático generado por scripts/assemble_pages_site.py
 site/
 .data-release/
+
+# Log prospectivo operativo (se guarda en el release monitor-data-v1)
+reports/prospective/prospective-log-2026-27.csv

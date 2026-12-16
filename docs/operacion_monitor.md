@@ -83,6 +83,13 @@ La ejecución programada está en `.github/workflows/monitor-weekly.yml`:
   reemplazar el asset. El NRT operativo se refresca en cada corrida. El sitio publicado queda en
 <https://juliopradenas.github.io/fan-salmonicultura-chile/>.
 
+El workflow también descarga el log prospectivo del release `monitor-data-v1`,
+registra la emisión con `scripts/record_prospective_log.py` (solo desde
+2026-12-21), regenera el reporte con `scripts/render_prospective_report.py` y
+actualiza el asset `prospective-log-2026-27.csv`. El protocolo está en
+`docs/protocolo_prospectivo.md`; el reporte público, en
+`https://juliopradenas.github.io/fan-salmonicultura-chile/reports/prospective/estado.md`.
+
 ## Programación local (opcional)
 
 GitHub Actions es el scheduler principal. Si además se quiere ejecutar cada lunes en
