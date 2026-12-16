@@ -18,14 +18,14 @@ No se estima pérdida esperada, no se clasifica especie ni toxicidad.
 
 ## 3. Variables
 
-CHL 300 m mensual (MY/NRT) · CHL 4 km diario (MY/NRT) · SST y anomalía · salinidad superficial · estratificación (Δdensidad 0–20 m) · viento (intensidad y rachas) · radiación (`ssrd`) · precipitación acumulada 7–14 d · MLD/corrientes como contexto. Fuentes: Copernicus Marine, ERA5/ERA5T, SERNAPESCA, IFOP.
+CHL 300 m mensual (MY/NRT) · CHL 4 km diario (MY/NRT) · SST y anomalía · salinidad superficial · estratificación (Δdensidad 0–20 m) · viento (intensidad media diaria; ERA5 diario no trae rachas) · radiación (`ssrd`) · precipitación acumulada 7–14 d · MLD/corrientes como contexto. Fuentes: Copernicus Marine, ERA5/ERA5T, SERNAPESCA, IFOP.
 
 ## 4. Frecuencia y definición de alerta
 
 - **Actualización:** semanal; corte los lunes.
 - **Definición de alerta:** nivel **Alerta** del `risk_index` en el sitio. Solo ese nivel se registra como evento en el scoreboard.
 - **Ventana de lead:** 1–14 días.
-- **Umbrales:** valores numéricos de z, persistencia y pesos en YAML versionado (`config/risk_v0.yaml`), fijados **ex ante** y citados por hash.
+- **Umbrales:** valores numéricos de z, persistencia y pesos en YAML versionado (`config/index_v0.yaml`), fijados **ex ante** y citados por hash.
 
 ## 5. Métricas
 

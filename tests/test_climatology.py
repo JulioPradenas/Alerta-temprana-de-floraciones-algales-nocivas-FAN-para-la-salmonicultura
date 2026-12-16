@@ -124,3 +124,18 @@ def test_add_doy_z_usa_mediana_mad_y_no_imputa_sin_base():
     sin = out.iloc[[0]].copy()
     sin["chl_median"] = np.nan
     assert np.isnan(add_doy_z(sin, clim, value_col="chl_median", z_col="z_test")["z_test"].iloc[0])
+
+
+def test_climatologia_solo_anios_previos_ignora_mismo_ano_y_futuro():
+    df = _serie_diaria(anios=4, evento="2019-04")
+    base = climatology_doy(df, min_obs=10, only_prior_years=True)
+    objetivo = base[(base["year"] == 2019) & (base["doy"] == 105)]["center"].iloc[0]
+    # 2017 no tiene años anteriores: no se estima línea base.
+    assert base.loc[base["year"] == 2017, ["center", "scale", "p90"]].isna().all().all()
+
+    df2 = df.copy()
+    df2.loc[df2["date"].dt.year >= 2019, "chl_median"] = 50.0
+    df2["log_chl"] = np.log10(df2["chl_median"] + 0.1)
+    base2 = climatology_doy(df2, min_obs=10, only_prior_years=True)
+    objetivo2 = base2[(base2["year"] == 2019) & (base2["doy"] == 105)]["center"].iloc[0]
+    assert objetivo2 == objetivo

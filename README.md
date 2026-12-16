@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m/4 km completos; GLORYS/PHY 0–20 m completos; S3: CHL, estratificación y ERA5 2016–2026 integrados en `fact_ambient_site_week` y el índice v0 (corrida de integración, sin backtest as-of).** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
+> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m/4 km completos; GLORYS/PHY 0–20 m completos; S3: CHL, estratificación y ERA5 2016–2026 integrados en `fact_ambient_site_week` y el índice v0; S4: backtest as-of ejecutado; 0/2 eventos evaluables con alerta en 7–14 días y 2016 no evaluable; go/no-go de señal pendiente (`reports/backtest.md`).** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 
@@ -143,6 +143,7 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 │   └── spike/                   ✅ Evidencias C1–C4 y memo C4
 ├── src/fan_risk/
 │   ├── anomaly.py               ✅ Anomalía robusta (mediana + MAD sobre log-clorofila)
+│   ├── eval/                     ✅ Features as-of y métricas del backtest (S4)
 │   ├── features/                ✅ Climatología, anomalía por sitio y series CHL (E3.1/E2.6)
 │   ├── features/physical.py     ✅ Física GLORYS/PHY 0–20 m y estratificación (E3.2)
 │   ├── features/era5.py         ✅ ERA5 diaria por sitio y features atmosféricas (E3.2)
@@ -153,6 +154,7 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 ├── reports/s2_ingesta.md        ✅ Ingesta CHL, física, ERA5 y calidad
 ├── reports/s3_senal.md          ✅ Señal CHL y anomalías iniciales (E3.1/E2.6)
 ├── reports/s3_indice.md         ✅ Índice v0 y avance de física (E3.3/E3.2)
+├── reports/backtest.md          ✅ Backtest as-of y decisión de señal (S4)
 ├── config/index_v0.yaml         ✅ Pesos y umbrales versionados del índice
 ├── notebooks/s3_casos.ipynb     ✅ Figuras reproducibles de Comau 2021 y Reloncaví 2016 (E3.4/E3.5)
 ├── dagster_project/             ✅ Esqueleto Dagster con asset dummy

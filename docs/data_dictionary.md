@@ -14,6 +14,7 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
 | `fact_physical_site_day` | Física GLORYS/PHY + estratificación 0–20 m (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
 | `risk_site_week` | Índice v0 con CHL, física 20 m y ERA5 (S3, E3.3) | `data/processed/risk_site_week.parquet`; `scripts/build_index.py` |
+| `backtest_asof_site_week` | Backtest as-of 2017–2026, climatología de años previos (S4, E4.1) | `data/processed/backtest_asof_site_week.parquet`; `scripts/backtest_asof.py` |
 | `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_month` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_month.parquet`; `scripts/build_signal.py` |
@@ -287,8 +288,24 @@ Una fila por sitio × semana. Se genera con `scripts/build_ambient.py`.
 | `wind`, `ssrd`, `tp7d`, `wind_z`, `ssrd_z`, `tp7d_z` | ERA5 semanal (viento m/s, radiación W/m², lluvia 7 d en m) y sus anomalías. |
 | `era5_distance_deg`, `era5_available`, `era5_n_days` | Distancia media a la celda ERA5, fracción de días con dato y días de la semana. |
 | `physics_distance_deg`, `physics_available`, `physics_n_days` | Distancia al píxel superficial, fracción de días con dato y días de la semana. |
-| `available_at` | Cierre de semana (`week_start + 7 d`); E4 lo reemplaza por la latencia real. |
+| `available_at` | Cierre de semana (`week_start + 7 d`); sigue siendo provisional en esta tabla de producción. El backtest as-of usa su propia tabla con cortes por fuente (`backtest_asof_site_week`). |
 
 `risk_level` y `explicacion` no viven en esta tabla: se agregaron en `risk_site_week` por `scripts/build_index.py`. Los valores ausentes de ERA5, estratificación o CHL se conservan en `NaN`; no se imputan.
 
 Corrida final (16-dic-2026): 11.991 filas (21 sitios × 571 semanas); física 0–20 m en 10.754 filas (566 semanas × 19 sitios) y ERA5 en 11.886 (566 × 21).
+
+## `backtest_asof_site_week` — emisiones semanales as-of (S4, E4.1)
+
+Una fila por sitio × emisión semanal del lunes `week_start`. Se construye con `scripts/backtest_asof.py` y `config/asof_v0.yaml`; no reutiliza los `z` retrospectivos (leave-one-year-out) de S3. Cada fuente usa una ventana móvil de 7 días que termina en `week_start − latencia`: CHL 4 km MY 8 días, ERA5T 5 días y física 60 días (supuesto conservador documentado en el YAML). La climatología usa **solo años anteriores** al año del valor; `2016` no tiene línea base y queda `NaN`. El CHL 300 m no se incluye porque el índice v0 no lo usa y su latencia mensual no permite alerta temprana.
+
+| Columna | Descripción |
+|---|---|
+| `site_key`, `evento`, `rol`, `acs` | Identidad y metadatos del catálogo C4. |
+| `week_start` | Fecha de emisión (lunes); `available_at = week_start`. |
+| `cutoff_chl_4km`, `cutoff_era5`, `cutoff_physical` | Último día válido usado por cada fuente (`week_start − latencia`). |
+| `z_chl`, `z_p90`, `frac_z_gt2`, `chl_median`, `coverage_frac`, `n_days`, `n_valid_days` | Features semanales de CHL 4 km (misma definición que S3 pero ventana as-of). |
+| `wind`, `ssrd`, `tp7d`, `t2m`, `wind_z`, `ssrd_z`, `tp7d_z`, `era5_available`, `era5_n_days`, `era5_distance_deg` | Features ERA5 as-of; `ssrd` en W/m² y `tp7d` en m. |
+| `stratification_drho`, `stratification_z`, `stratification_available`, `physics_distance_20m_deg`, `physics_n_days` | Features de física 0–20 m as-of. |
+| `persistencia_chl`, `precursores_fuertes`, `score`, `risk_level`, `explicacion` | Salida de `add_risk_index` con `config/index_v0.yaml`. |
+
+Resultados de la corrida del 16-dic-2026: 10.920 filas (21 sitios × 520 emisiones, 2017-01-02→2026-12-14); 7.860 `normal`, 1.298 `vigilancia`, 126 `alerta` y 1.636 `sin_dato`. La evaluación de eventos está en `reports/backtest.md`; los CSV de eventos, reglas y sensibilidad se generan junto con la tabla. `2016` no tiene emisiones evaluables; no se imputa línea base.
