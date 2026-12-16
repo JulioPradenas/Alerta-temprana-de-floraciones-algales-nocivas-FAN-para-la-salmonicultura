@@ -12,18 +12,20 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_chl_4km_diario` | Completa: 3.993 particiones, 2016–2026 (S2, E2.1) | `data/processed/chl_4km/`; `scripts/ingest_chl_api.py` / `ingest_my.py` |
 | `fact_chl_nrt_4km` | Implementada (S2, E2.2, piloto) | `data/processed/chl_nrt_4km/`; `scripts/ingest_nrt.py` |
 | `fact_chl_300m_sitio` | Completa: 2.667 particiones, 127 meses (S2, E2.1) | `data/processed/chl_300m/`; `scripts/ingest_my.py` |
-| `fact_physical_site_day` | Física GLORYS superficie completa (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
-| `risk_site_week` | Corrida preliminar sin ERA5/estratificación (S3, E3.3) | `data/processed/risk_site_week.parquet`; `scripts/build_index.py` |
+| `fact_physical_site_day` | Física GLORYS/PHY + estratificación 0–20 m (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
+| `risk_site_week` | Índice v0 con CHL, física 20 m y ERA5 (S3, E3.3) | `data/processed/risk_site_week.parquet`; `scripts/build_index.py` |
 | `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
 | `fact_anomaly_site_month` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_month.parquet`; `scripts/build_signal.py` |
 | `climatology_site_4km_daily` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_4km_daily.parquet`; `scripts/build_signal.py` |
 | `climatology_site_300m_month` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_300m_month.parquet`; `scripts/build_signal.py` |
-| `phy_glorys` | Superficie completa: 130 meses (S2, E2.3) | `data/processed/phy_glorys/`; `scripts/ingest_fisica.py` |
-| `phy_anfc` | Superficie completa: 24 meses (S2, E2.3) | `data/processed/phy_anfc/`; `scripts/ingest_fisica.py` |
-| `era5_diario` | Piloto 2021-04 completo (S2, E2.4) | `data/processed/era5/`; `scripts/ingest_era5.py` |
+| `phy_glorys` | Superficie y 20 m completos: 130 meses (S2/S3, E2.3) | `data/processed/phy_glorys/`, `phy_glorys_20m/`; `scripts/ingest_fisica.py` |
+| `phy_anfc` | Superficie y 20 m completos: 24 meses (S2/S3, E2.3) | `data/processed/phy_anfc/`, `phy_anfc_20m/`; `scripts/ingest_fisica.py` |
+| `era5_diario` | Backfill 2016–2026: respaldo Open-Meteo + piloto CDS 2021-04 (S2/S3) | `data/processed/era5/`; `scripts/ingest_era5.py`, `scripts/ingest_era5_openmeteo.py` |
 | `fact_evento` | Definida; se implementa en S5 | — |
-| `fact_ambient_site_week` | Parcial: CHL+física; ERA5/estratificación NaN (S3, E3.2) | `data/processed/fact_ambient_site_week.parquet`; `scripts/build_ambient.py` |
+| `fact_atmosfera_site_day` | ERA5 diaria por sitio con `tp7d` y anomalías (S3, E3.2) | `data/processed/fact_atmosfera_site_day.parquet`; `scripts/build_atmosfera.py` |
+| `fact_atmosfera_site_week` | Agregado semanal de ERA5 por sitio (S3, E3.2) | `data/processed/fact_atmosfera_site_week.parquet`; `scripts/build_atmosfera.py` |
+| `fact_ambient_site_week` | CHL + física 20 m + ERA5 (S3, E3.2) | `data/processed/fact_ambient_site_week.parquet`; `scripts/build_ambient.py` |
 
 ## `dim_centro` — centros de cultivo
 
@@ -208,9 +210,22 @@ Una fila por sitio × día (83.853 filas). Columnas `site_key`, `date`, `evento`
 
 Columnas `site_key`, `year`, `doy`/`month`, `center` (mediana), `scale` (`1.4826 * MAD`), `p90` y `n_obs`. Si `n_obs` es menor que el mínimo (10 diario / 3 mensual), `center`, `scale` y `p90` quedan en `NaN`. El producto oficial de climatología de CMEMS todavía no está integrado; estas tablas son la base propia de esta corrida.
 
-## `fact_physical_site_day` — física por sitio (S3, E3.2 parcial)
+## `fact_physical_site_day` — física por sitio (S3, E3.2)
 
-Una fila por sitio × día. Columnas `site_key`, `date`, `sst`, `sal`, `mld`, `uo`, `vo`, `current_speed`, `physics_distance_deg`, `available`, `source`. Se usa el píxel oceánico válido más cercano dentro de 0,5°; si no existe, los valores quedan `NaN` y `available=False`. `physics_distance_deg` permite auditar el desajuste espacial. No hay todavía columna de estratificación: la ingesta física actual trae solo 0,5 m.
+Una fila por sitio × día. Se usa el píxel oceánico válido más cercano dentro de 0,5° en cada nivel; si no existe, los valores quedan `NaN` y las banderas de disponibilidad en `False`. GLORYS es la base histórica; PHY solo cubre fechas que GLORYS no tiene para el sitio (se deduplica por `site_key`/`date` con prioridad GLORYS).
+
+| Columna | Descripción |
+|---|---|
+| `site_key`, `date`, `source` | Identidad, fecha y producto (`glorys` o `phy`). |
+| `sst`, `sal`, `mld`, `uo`, `vo`, `current_speed` | Superficie (nivel 0,5 m): temperatura, salinidad, MLD, corrientes y rapidez. |
+| `thetao_20m`, `so_20m` | Temperatura y salinidad al nivel más cercano a 20 m (≈21,6 m en GLORYS/PHY). |
+| `stratification_dt` | `sst - thetao_20m`, diferencia de temperatura 0–20 m (°C). |
+| `stratification_drho` | Densidad potencial al 20 m menos densidad superficial, EOS-80 (kg/m³); positivo = columna estable. |
+| `stratification_available` | `True` si hay ambas capas finitas en la fecha. |
+| `physics_distance_deg`, `physics_distance_20m_deg` | Distancia al píxel de superficie y al de 20 m, para auditar el desajuste espacial. |
+| `available` | `True` si hay SST superficial finita. |
+
+Las columnas de estratificación no se imputan: si falta una capa, quedan `NaN` y `stratification_available=False`. `add_stratification_z` añade `stratification_z` (z diario de `stratification_drho` con mediana/MAD por día del año, ventana ±15 d, leave-one-year-out, mínimo 30 observaciones, sin log). Corrida final (16-dic-2026): **83.097 filas** (21 sitios × 3.957 días), **75.183 con física y estratificación (90,5 %)** y 19/21 sitios con píxel dentro de 0,5° (120008 y 120054 sin física).
 
 ## `risk_site_week` — índice v0 (S3, E3.3)
 
@@ -236,7 +251,27 @@ Columnas definidas en ADR-06 y PLAN.md §7.5.
 | `confianza` | string | no | `alta`, `media` o `baja`. |
 | `revision_humana` | bool | no | `true` en todo el catálogo publicado. |
 
-## `fact_ambient_site_week` — tabla semanal (S3, E3.2 parcial)
+## `fact_atmosfera_site_day` y `fact_atmosfera_site_week` — ERA5 por sitio (S3, E3.2)
+
+Se generan con `scripts/build_atmosfera.py` a partir de los Parquet mensuales de ERA5 (`derived-era5-single-levels-daily-statistics`, 0,25°). Para cada centro C4 se toma la celda de rejilla más cercana (distancia local corregida por `cos(lat)`), se reporta `era5_distance_deg` y se acepta si queda dentro de 0,5°; si no, las variables quedan `NaN` y `available=False`. **No se imputa.**
+
+ERA5 aquí es **media diaria**, no máxima: `wind` es `hypot(u10, v10)` y **no se calculan rachas** (limitación respecto a `PLAN.md` §7.2).
+
+**Procedencia del backfill 2016–2026:** la cola del CDS aceptaba las peticiones pero tardaba horas en procesarlas (66 peticiones para 2016–2026), por lo que el backfill se completó con el espejo ERA5 de la API de archivo histórico de Open-Meteo (`models=era5`, `version=open-meteo-era5`). Se conservó el piloto oficial CDS de 2021-04. La equivalencia se validó contra ese piloto en los 21 sitios: viento con correlación 0,999997 y diferencia máxima de 0,020 m/s; radiación y lluvia casi idénticas (máximas diferencias diarias ~0,13 W/m² y ~5 mm). **T2m puede diferir hasta ~3,6 K** por el ajuste de elevación de Open-Meteo; se conserva solo como contexto y no se usa en el índice. Los meses de Open-Meteo guardan solo las **12 celdas ERA5 0,25°** únicas de los 21 centros, no la rejilla regional completa (65×49 celdas). `scripts/ingest_era5.py --force` permite reemplazarlos por el producto oficial cuando la cola del CDS esté disponible.
+
+| Columna | Descripción |
+|---|---|
+| `site_key`, `date` | Identidad del sitio y fecha diaria. |
+| `wind` | Intensidad del viento a 10 m (m/s), media diaria. |
+| `ssrd` | Radiación solar superficial diaria (J/m²/día); en la tabla semanal se convierte a W/m². |
+| `tp`, `tp7d` | Precipitación diaria (m) y suma móvil de 7 días (`NaN` si falta algún día; no puentea huecos). |
+| `t2m` | Temperatura a 2 m (K), contexto. |
+| `available`, `era5_distance_deg` | Celda aceptada y distancia al centro. |
+| `wind_z`, `ssrd_z`, `tp7d_z` | Anomalías robustas por día del año (mismo estimador que CHL, sin log, ventana ±15 d, leave-one-year-out, mínimo 30 observaciones). |
+
+La tabla semanal agrega por semana lunes–domingo: `wind`, `ssrd` (W/m²) y `t2m` por mediana de días finitos; `tp7d` por suma de los 7 días (solo con 7 días); `era5_available` (fracción de días con dato), `era5_n_days`, `era5_distance_deg` (media) y las `*_z` como mediana de los z diarios. El backfill ERA5 se hace en bloques de hasta 4 meses por petición CDS (límite de la cola del usuario); cada mes se escribe como `year=/month=/part-0.parquet` y el script salta meses ya presentes.
+
+## `fact_ambient_site_week` — tabla semanal (S3, E3.2)
 
 Una fila por sitio × semana. Se genera con `scripts/build_ambient.py`.
 
@@ -247,8 +282,13 @@ Una fila por sitio × semana. Se genera con `scripts/build_ambient.py`.
 | `z_chl`, `chl_4km`, `coverage_frac`, `z_p90`, `frac_z_gt2` | Anomalía y estadísticos semanales de CHL 4 km. |
 | `z_chl_300m`, `chl_300m`, `coverage_300m`, `anom_ratio_300m` | Anomalía mensual 300 m asignada al mes de la semana. |
 | `sst`, `sal`, `mld`, `uo`, `vo`, `current_speed` | Mediana semanal de física GLORYS (píxel oceánico más cercano). |
-| `physics_distance_deg`, `physics_available`, `physics_n_days` | Distancia al píxel, fracción de días con dato y días de la semana. |
-| `wind`, `ssrd`, `tp7d`, `wind_z`, `ssrd_z`, `tp7d_z`, `stratification_z` | **Columnas reservadas**: `NaN` hasta completar ERA5 y 20 m/estratificación. |
+| `thetao_20m`, `so_20m`, `stratification_dt`, `stratification_drho`, `stratification_available`, `physics_distance_20m_deg` | Mediana semanal de la física 0–20 m y bandera/fracción de disponibilidad. |
+| `stratification_z` | Mediana semanal del z diario de `stratification_drho` (Δdensidad EOS-80 0–20 m). |
+| `wind`, `ssrd`, `tp7d`, `wind_z`, `ssrd_z`, `tp7d_z` | ERA5 semanal (viento m/s, radiación W/m², lluvia 7 d en m) y sus anomalías. |
+| `era5_distance_deg`, `era5_available`, `era5_n_days` | Distancia media a la celda ERA5, fracción de días con dato y días de la semana. |
+| `physics_distance_deg`, `physics_available`, `physics_n_days` | Distancia al píxel superficial, fracción de días con dato y días de la semana. |
 | `available_at` | Cierre de semana (`week_start + 7 d`); E4 lo reemplaza por la latencia real. |
 
-`risk_level` y `explicacion` no viven en esta tabla: se agregaron en `risk_site_week` por `scripts/build_index.py`. La versión actual de `risk_site_week` es preliminar porque esos precursores están vacíos.
+`risk_level` y `explicacion` no viven en esta tabla: se agregaron en `risk_site_week` por `scripts/build_index.py`. Los valores ausentes de ERA5, estratificación o CHL se conservan en `NaN`; no se imputan.
+
+Corrida final (16-dic-2026): 11.991 filas (21 sitios × 571 semanas); física 0–20 m en 10.754 filas (566 semanas × 19 sitios) y ERA5 en 11.886 (566 × 21).

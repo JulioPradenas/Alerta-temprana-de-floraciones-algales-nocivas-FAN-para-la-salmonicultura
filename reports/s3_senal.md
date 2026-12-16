@@ -70,12 +70,12 @@ Se generó una **climatología propia** sobre los años 2016–2026 con la base 
 - 4 km: producto gap-free; se retienen píxeles con `chl` finito (incluye interpolados `flags & 2`) y se excluye tierra (`flags & 1`). En la siguiente iteración conviene reportar la fracción interpolada y hacer sensibilidad.
 - 300 m: 252 de 2.667 meses sin `z` por falta de línea base o de píxeles válidos. La cobertura mediana de los casos es ~32–35 %; hay meses con cobertura <10 %.
 - Leave-one-year-out usa años posteriores para 2016/2021 (análisis retrospectivo). El backtest as-of de S4 usará solo años anteriores y modelará la latencia de cada producto.
-- No se usó ERA5 ni física en esta corrida; E3.2/E3.3 siguen pendientes.
+- Este informe cubre la señal de clorofila (E3.1/E2.6) y no rehace el análisis de casos con física o ERA5. La física 0–20 m y ERA5 ya están integradas en `fact_ambient_site_week`, y el índice v0 se reporta en `reports/s3_indice.md`.
 - Tests unitarios nuevos: `tests/test_climatology.py` (climatología circular, exclusión del año, ventana semanal, `NaN` sin base) y `tests/test_site_series.py` (buffer y no imputación). La suite pura queda en verde.
 
 ## Siguiente
 
 1. **E3.4/E3.5**: revisar cobertura y los casos con `z` negativa; las figuras y el notebook ya están.
-2. **E3.2**: terminar backfill GLORYS/PHY y, cuando salga, incorporar ERA5; construir `fact_ambient_site_week`.
-3. **E3.3**: índice v0 con pesos YAML y contribución por variable.
+2. **E3.2**: backfill GLORYS/PHY (superficie y 20 m) y ERA5 completado; la tabla semanal está en `reports/s3_indice.md`.
+3. **E3.3**: índice v0 con pesos YAML y contribución por variable implementado; próximo paso, backtest as-of (E4).
 4. E2.6: integrar el producto oficial de climatología o documentar formalmente la climatología propia como baseline.

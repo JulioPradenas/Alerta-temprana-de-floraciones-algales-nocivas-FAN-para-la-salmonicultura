@@ -1,6 +1,6 @@
 # S2 — Ingesta CHL, física y ERA5 (E2.1–E2.5)
 
-**Fecha:** 15-dic-2026 · **Estado:** 300 m y 4 km completos; GLORYS/PHY piloto; ERA5 en cola · **Datos:** `data/processed/` (no versionados)
+**Fecha:** 16-dic-2026 · **Estado:** 300 m y 4 km completos; GLORYS/PHY superficie + 20 m completos; ERA5 2016–2026 (respaldo Open-Meteo) · **Datos:** `data/processed/` (no versionados)
 
 ## Qué se ingirió
 
@@ -11,7 +11,7 @@
 | NRT 4 km diario (`..._P1D_202311`) | 40–56°S / 66–78°O | `year=/month=/day=/` | **2026-12-13** |
 | GLORYS12V1 (`..._my_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2016-01…2026-10 completo** (130 meses) |
 | PHY operacional (`...anfc_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2024-11…2026-10 completo** (24 meses) |
-| ERA5 diaria (`derived-...-daily-statistics`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2021-04 completo** (95.550 filas, 30 días) |
+| ERA5 diaria (`derived-...-daily-statistics`) y respaldo Open-Meteo (`models=era5`) | 40–56°S / 66–78°O y celdas C4 | `year=/month=/part-0.parquet` | **2016-01→2026-10: 130 meses** (129 Open-Meteo + piloto CDS 2021-04) |
 
 Comandos:
 
@@ -23,6 +23,8 @@ PYTHONPATH=src .venv/bin/python scripts/ingest_chl_api.py --start 2016-01-01 --e
 PYTHONPATH=src .venv/bin/python scripts/ingest_fisica.py glorys --months 2021-04
 PYTHONPATH=src .venv/bin/python scripts/ingest_fisica.py phy --months 2026-10
 PYTHONPATH=src .venv/bin/python scripts/ingest_era5.py --months 2021-04
+PYTHONPATH=src .venv/bin/python scripts/ingest_fisica.py glorys --months 2021-04 --depth 20m
+PYTHONPATH=src .venv/bin/python scripts/ingest_era5_openmeteo.py
 ```
 
 ## Muestra 4 km diario (2021-04-01)
@@ -79,7 +81,7 @@ Todas pasan `validar_tabla_chl`.
 actualizando y que los datos posteriores al 2026-06-18 pueden no estar al día.
 Para esos meses hay que re-descargar la versión cuando termine la actualización.
 
-## E2.3 — GLORYS12V1 y PHY (superficie completa)
+## E2.3 — GLORYS12V1 y PHY (superficie y 20 m completos)
 
 - **GLORYS12V1** `cmems_mod_glo_phy_my_0.083deg_P1D-m` versión `202311`:
   **130 meses** (2016-01 → 2026-10), variables `thetao`, `so`, `uo`, `vo`,
@@ -87,22 +89,59 @@ Para esos meses hay que re-descargar la versión cuando termine la actualizació
 - **PHY operacional** `cmems_mod_glo_phy_*_anfc_0.083deg_P1D-m` versión
   `202406`: **24 meses** (2024-11 → 2026-10), con 4 descargas separadas
   (`thetao`, `so`, `cur`, `mlotst`).
+- **Nivel 20 m:** se ingestó el nivel más cercano a 20 m (`--depth 20m`,
+  subconjunto 21,5–21,7 m; nivel verificado 21,59882 m e idéntico en GLORYS y
+  PHY) para los mismos meses: GLORYS 130 y PHY 24, en
+  `phy_glorys_20m/` y `phy_anfc_20m/`.
 - Ambos usan recorte 40–56°S / 66–78°O y Parquet mensual. La extracción por
   sitio (`scripts/build_physical.py`) usa el píxel oceánico válido más cercano
-  dentro de 0,5°: 83.097 sitio-días GLORYS, 90,5 % con dato; 19/21 sitios
-  (120008 y 120054 sin píxel dentro del radio).
-- **Pendiente:** la ingesta es solo 0,5 m; falta descargar 20 m para la
-  estratificación ΔT 0–20 m de E3.2.
+  dentro de 0,5° y calcula `thetao_20m`, `so_20m`, `stratification_dt` (ΔT
+  0–20 m) y `stratification_drho` (Δdensidad potencial EOS-80) sin imputar.
+  Resultado: **83.097 filas** (21 sitios × 3.957 días,
+  2016-01-01→2026-10-31), **75.183 con física y estratificación (90,5 %)**;
+  19/21 sitios con píxel dentro del radio. Los controles de Magallanes
+  120008 y 120054 quedan sin física (píxel más cercano a ~0,78°, reportado en
+  `physics_distance_deg`). La tabla final usa `source=glorys`; PHY operacional
+  quedó como respaldo de fechas que GLORYS no cubriera.
 
-## E2.4 — ERA5 diaria (piloto 2021-04 completo)
+## E2.4 — ERA5 diaria (2016-01 → 2026-10)
 
 `scripts/ingest_era5.py` usa `derived-era5-single-levels-daily-statistics`:
 `daily_mean` para `u10`/`v10`/`t2m` y `daily_sum` para `ssrd`/`tp`, con recorte
-40–56°S / 66–78°O. Las dos peticiones de 2021-04 terminaron en CDS; CDS devolvió
-un ZIP con un NetCDF por variable (el script ya lo soporta) y se escribió
+40–56°S / 66–78°O. El piloto oficial 2021-04 quedó completo: CDS devolvió un
+ZIP con un NetCDF por variable y se escribió
 `data/processed/era5/year=2021/month=04/part-0.parquet`: **95.550 filas**,
-30 días, sin nulos en las cinco variables. El piloto queda completo; falta el
-backfill de los demás meses y su unión al índice.
+30 días, sin nulos en las cinco variables.
+
+La cola del CDS aceptaba las peticiones pero tardaba horas en procesarlas
+(el piloto esperó ~4 h para procesarse en 2 min); el backfill completo
+2016–2026 son 66 peticiones y se habría ido a días. El script ya está
+preparado para hacerlo en bloques de hasta 4 meses (límite de 2 peticiones en
+cola por usuario/dataset y 400 unidades de coste; 4 meses de `daily_mean` =
+363; un año completo se rechaza) y `--force` permite reemplazar meses.
+
+Para no bloquear el índice, el resto de 2016-01→2026-10 se descargó del
+espejo ERA5 de Open-Meteo (`models=era5`,
+`scripts/ingest_era5_openmeteo.py`), que sirve el reanálisis ERA5 horario.
+Se agregaron las **12 celdas ERA5 0,25°** únicas de los 21 centros a días UTC
+completos: `u10`/`v10` medios, `t2m` medio, `ssrd` suma diaria (J/m²/día) y
+`tp` suma diaria (m). Salida: **129 meses, 47.124 filas** (12 celdas × días;
+0 días incompletos). Cada Parquet lleva `version=open-meteo-era5`; el piloto
+2021-04 conserva `version=cds`.
+
+Validación contra el piloto oficial en los 21 sitios (630 sitio-día):
+viento corr 0,999997 (dif. máx. 0,020 m/s); `ssrd` corr 1,000000 (dif. máx.
+11.104 J/m²/día ≈ 0,13 W/m² en la media); `tp` corr 0,996 (dif. máx.
+5,2 mm/día); `t2m` corr 0,892 y dif. máx. **3,6 K** por el ajuste de elevación
+de Open-Meteo, que se conserva solo como contexto (no es precursor).
+
+Tablas derivadas (`scripts/build_atmosfera.py`): `fact_atmosfera_site_day`
+con **83.097 filas** (21 sitios × 3.957 días, 2016-01-01→2026-10-31, 100 %
+`available`, distancia máxima a la celda 0,131°) y
+`fact_atmosfera_site_week` con **11.886 filas** (21 × 566 semanas). Las
+anomalías `wind_z`, `ssrd_z`, `tp7d_z` se calculan con mediana/MAD por día del
+año (ventana ±15 d, leave-one-year-out, `MIN_OBS_DOY=30`, sin log); no se
+imputa.
 
 ## Calidad (E2.5)
 
@@ -123,13 +162,13 @@ tienen `chl` finito en tierra ni infinitos.
 - **300 m completo:** 2.667 particiones (21 sitios × 127 meses). Se guarda en buffers C4, no el recorte regional completo (40× más denso).
 - **4 km completo:** 3.993 particiones (2016-01-01 → 2026-12-06). CMEMS avisó que la versión `202611` se está actualizando: los datos posteriores al 2026-06-18 pueden no estar al día y habrá que re-descargarlos cuando termine. La muestra NRT 4 km es de 1 día.
 - **NRT 300 m** no está ingestado.
-- **GLORYS12V1/PHY:** superficie completa (130 y 24 meses). Falta 20 m para estratificación; el píxel más cercano deja sin física a 2 controles de Magallanes.
-- **ERA5:** piloto 2021-04 completo (95.550 filas); falta backfill del resto de meses. La cola de CDS puede tardar horas; no bloquea CHL/física.
+- **GLORYS12V1/PHY:** superficie y 20 m completos (130 y 24 meses). El píxel más cercano deja sin física a 2 controles de Magallanes.
+- **ERA5:** backfill 2016-01→2026-10 completo (130 particiones: 129 meses Open-Meteo + piloto CDS 2021-04) y tablas derivadas diaria/semanal. El producto oficial CDS queda pendiente de reemplazo (`scripts/ingest_era5.py --force`); no hay rachas (ERA5 diario es media) y T2m de Open-Meteo es solo contexto.
 - **Climatología (E2.6) y assets Dagster reales** pendientes.
 - `data/` no se versiona. Las particiones se regeneran con los comandos de arriba.
 
 ## Siguiente
 
-1. Backfill ERA5 de los meses restantes; re-descargar 4 km posterior al 2026-06-18 cuando CMEMS cierre la actualización.
-2. Completar backfill GLORYS12V1/PHY y NRT 300 m.
-3. E2.6 (climatología), assets Dagster reales y tests de calidad de física/ERA5.
+1. Re-descargar 4 km posterior al 2026-06-18 cuando CMEMS cierre la actualización; ingestar NRT 300 m.
+2. Reemplazar los meses Open-Meteo por CDS cuando la cola lo permita (`scripts/ingest_era5.py --force`).
+3. E2.6 (climatología oficial), assets Dagster reales y tests de calidad formales de física/ERA5.

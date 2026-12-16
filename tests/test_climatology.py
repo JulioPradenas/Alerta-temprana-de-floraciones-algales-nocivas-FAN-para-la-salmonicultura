@@ -8,6 +8,7 @@ import pandas as pd
 from fan_risk.features.climatology import (
     Z_FLOOR,
     add_daily_anomaly,
+    add_doy_z,
     add_monthly_anomaly,
     circular_doy_distance,
     climatology_doy,
@@ -110,3 +111,16 @@ def test_climatologia_sin_observaciones_suficientes_es_nan():
     clim = climatology_doy(df, min_obs=10)
     assert clim["center"].isna().all()
     assert clim["scale"].isna().all()
+
+
+def test_add_doy_z_usa_mediana_mad_y_no_imputa_sin_base():
+    df = _serie_diaria(anios=4, evento="2019-04")
+    clim = climatology_doy(df, value_col="chl_median", min_obs=10)
+    out = add_doy_z(df, clim, value_col="chl_median", z_col="z_test")
+    assert "z_test" in out.columns
+    assert "center" not in out.columns  # la climatología queda en el merge, no se arrastra
+    evento = out[out["date"].dt.strftime("%Y-%m").eq("2019-04")]["z_test"].median()
+    assert evento > 5
+    sin = out.iloc[[0]].copy()
+    sin["chl_median"] = np.nan
+    assert np.isnan(add_doy_z(sin, clim, value_col="chl_median", z_col="z_test")["z_test"].iloc[0])

@@ -5,10 +5,15 @@ Uso::
 
     python scripts/ingest_fisica.py glorys --months 2021-04
     python scripts/ingest_fisica.py phy --months 2026-10
+    python scripts/ingest_fisica.py glorys --months 2021-04 --depth 20m
 
 Descarga SST, salinidad, MLD y corrientes superficiales con
 ``copernicusmarine.subset`` y convierte cada mes a Parquet. Requiere el cliente
 ``copernicusmarine`` y credenciales CMEMS.
+
+Con ``--depth 20m`` descarga toda la columna a ~21,6 m (el nivel GLORYS/PHY
+más cercano a 20 m) para calcular la estratificación; las capas se guardan en
+``<carpeta>_20m`` para no mezclar niveles en la extracción de superficie.
 """
 
 from __future__ import annotations
@@ -61,6 +66,12 @@ PRODUCTOS = {
 }
 
 
+DEPTHS = {
+    "surface": {"min": 0.5, "max": 0.5, "suffix": ""},
+    "20m": {"min": 21.5, "max": 21.7, "suffix": "_20m"},
+}
+
+
 def _rango_mes(mes: str) -> tuple[date, date]:
     anio, mes_num = (int(x) for x in mes.split("-"))
     inicio = date(anio, mes_num, 1)
@@ -72,17 +83,25 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("producto", choices=sorted(PRODUCTOS))
     parser.add_argument("--months", nargs="+", required=True, help="YYYY-MM ...")
+    parser.add_argument(
+        "--depth",
+        choices=sorted(DEPTHS),
+        default="surface",
+        help="Perfil vertical: surface (0,5 m) o 20m (~21,6 m para estratificación)",
+    )
     parser.add_argument("--out-dir", default="data/processed")
     args = parser.parse_args(argv[1:])
 
     from copernicusmarine import subset
 
     cfg = PRODUCTOS[args.producto]
+    perfil = DEPTHS[args.depth]
     ahora = datetime.now(UTC).isoformat()
     hechos = 0
     for mes in args.months:
         anio, mes_num = (int(x) for x in mes.split("-"))
-        out_dir = Path(args.out_dir) / cfg["carpeta"] / f"year={anio:04d}" / f"month={mes_num:02d}"
+        carpeta = f"{cfg['carpeta']}{perfil['suffix']}"
+        out_dir = Path(args.out_dir) / carpeta / f"year={anio:04d}" / f"month={mes_num:02d}"
         destino = out_dir / "part-0.parquet"
         if destino.exists():
             print(f"{mes}: ya existe", flush=True)
@@ -100,8 +119,8 @@ def main(argv: list[str]) -> int:
                     maximum_longitude=-66,
                     minimum_latitude=-56,
                     maximum_latitude=-40,
-                    minimum_depth=0.5,
-                    maximum_depth=0.5,
+                    minimum_depth=perfil["min"],
+                    maximum_depth=perfil["max"],
                     start_datetime=inicio.isoformat(),
                     end_datetime=fin.isoformat(),
                     output_directory=tmp,

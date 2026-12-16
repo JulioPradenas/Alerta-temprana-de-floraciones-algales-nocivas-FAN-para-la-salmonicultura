@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m/4 km y física GLORYS/PHY de superficie completos; E3.1/E3.3 iniciales; ERA5 piloto 2021-04 completo.** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
+> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m/4 km completos; GLORYS/PHY 0–20 m completos; S3: CHL, estratificación y ERA5 2016–2026 integrados en `fact_ambient_site_week` y el índice v0 (corrida de integración, sin backtest as-of).** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos los límites.
 
 ---
 
@@ -91,7 +91,7 @@ Todas abiertas. Ninguna requiere pago.
 | Climatología diaria 4 km precomputada | Baseline independiente | zarr S3 anónimo |
 | `GLOBAL_MULTIYEAR_PHY_001_030` (GLORYS12V1) | Física histórica | CMEMS (registro) |
 | `GLOBAL_ANALYSISFORECAST_PHY_001_024` | Física operacional | CMEMS (registro) |
-| ERA5 / ERA5T (CDS) | Viento, radiación, lluvia, temperatura | CDS API |
+| ERA5 / ERA5T (CDS) y respaldo Open-Meteo ERA5 | Viento, radiación, lluvia, temperatura | CDS API / Open-Meteo API |
 | Planilla FAN de SERNAPESCA | Umbrales oficiales + 1.354 centros con ACS | XLSX directo |
 | SERNAPESCA, IFOP, SIOM | Catálogo de eventos y validación in-situ | Web / PDF |
 
@@ -144,11 +144,12 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 ├── src/fan_risk/
 │   ├── anomaly.py               ✅ Anomalía robusta (mediana + MAD sobre log-clorofila)
 │   ├── features/                ✅ Climatología, anomalía por sitio y series CHL (E3.1/E2.6)
-│   ├── features/physical.py     ✅ Extracción de física GLORYS/PHY por sitio (E3.2 inicial)
-│   ├── index.py                 ✅ Índice v0 explicable con reglas YAML (E3.3 esqueleto)
+│   ├── features/physical.py     ✅ Física GLORYS/PHY 0–20 m y estratificación (E3.2)
+│   ├── features/era5.py         ✅ ERA5 diaria por sitio y features atmosféricas (E3.2)
+│   ├── index.py                 ✅ Índice v0 explicable con reglas YAML (E3.3)
 │   ├── dims.py                  ✅ dim_centro / dim_acs (Parquet, 1.354 centros y 84 ACS)
-│   └── ingest/                  ✅ centros, copernicus, sitios, ingesta, calidad
-├── scripts/                     ✅ C1–C4, dims, ingest_my/nrt/chl_api/fisica/era5
+│   └── ingest/                  ✅ centros, copernicus, sitios, ingesta, calidad, ERA5 Open-Meteo
+├── scripts/                     ✅ C1–C4, dims, ingest_my/nrt/chl_api/fisica/era5, build_atmosfera
 ├── reports/s2_ingesta.md        ✅ Ingesta CHL, física, ERA5 y calidad
 ├── reports/s3_senal.md          ✅ Señal CHL y anomalías iniciales (E3.1/E2.6)
 ├── reports/s3_indice.md         ✅ Índice v0 y avance de física (E3.3/E3.2)
