@@ -2,7 +2,7 @@
 
 Regla del proyecto: **toda cifra del README y del PLAN tiene una fila aquí con URL y fecha de consulta.** Lo que no se pudo verificar se marca explícitamente y no se usa en el discurso público.
 
-Última revisión: **14-dic-2026**.
+Última revisión: **16-dic-2026**.
 
 ## 1. Datos satelitales y climáticos
 
@@ -13,9 +13,9 @@ Regla del proyecto: **toda cifra del README y del PLAN tiene una fila aquí con 
 | Copernicus Marine — NRT 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102`, `cmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D_202311` | 2023-10-01 → 2026-12-13 (1.170 días) | ✅ Verificado — feed operativo del modo sombra (**C3 GO**, latencia observada 1,96 días; ver `reports/spike/C3_latency.md`). El dataset `multi-4km_P1M` del mismo producto es mensual, no diario |
 | Copernicus Marine — NRT 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | solo oct–nov 2026 | ⚠️ Historial insuficiente |
 | Climatología diaria 4 km | `cmems_obs-oc_glo_bgc-plankton_my_l4-multi-climatology-4km_P1D_202311` | referencia 2008 | ✅ Verificado |
-| GLORYS12V1 | `GLOBAL_MULTIYEAR_PHY_001_030` | 1993 → presente | ✅ Documentado (no descargado aún) |
-| PHY operacional | `GLOBAL_ANALYSISFORECAST_PHY_001_024` | últimos ~2 años | ✅ Documentado |
-| ERA5 / ERA5T | CDS | 1940 → presente | ✅ Documentado |
+| GLORYS12V1 | `GLOBAL_MULTIYEAR_PHY_001_030` | 1993 → presente | ✅ Ingestado 2016-01→2026-10 (130 meses; superficie y ~21,6 m) |
+| PHY operacional | `GLOBAL_ANALYSISFORECAST_PHY_001_024` | últimos ~2 años | ✅ Ingestado 2024-11→2026-10 (24 meses; superficie y ~21,6 m) |
+| ERA5 / ERA5T | CDS (`derived-era5-single-levels-daily-statistics`) y respaldo [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) (`models=era5`) | 1940 → presente | ✅ Verificado — backfill 2016–2026 por Open-Meteo tras la cola del CDS; equivalencia validada contra el piloto oficial CDS 2021-04 (viento corr 0,99999) |
 
 **Acceso:** zarr S3 anónimo, sin cuenta. Los buckets **no son estables** (`mdl-arco-time-043` para MY, `mdl-arco-time-044` para NRT) y el nombre del producto lleva un sufijo mensual. Se leen desde el `dataset.stac.json` de cada ítem; nunca se hardcodean.
 

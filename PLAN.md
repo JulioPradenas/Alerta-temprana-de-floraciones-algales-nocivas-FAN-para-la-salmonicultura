@@ -233,6 +233,8 @@ anom_ratio = CHL / p90_clim
 
 SST y su anomalía · **estratificación** (Δdensidad 0–20 m o ΔT superficie–20 m) · **viento** (intensidad y rachas; calma favorece agregación superficial) · **radiación** (`ssrd`) · **precipitación acumulada 7–14 d** (la sequía es el precursor hidroclimático de 2016 y 2021) · **salinidad superficial** (~24 en 2021) · MLD y corrientes como contexto de retención.
 
+> **Nota de implementación S3:** el viento y la radiación se extraen de ERA5 `daily-statistics` como **media diaria** y precipitación como **suma diaria**; no hay rachas en esta fuente. `wind` es `hypot(u10, v10)` y `tp7d` la suma móvil de 7 días; no se imputan huecos.
+
 ### 7.3 Índice de riesgo (v0, explicable)
 
 Reglas con pesos documentados y versionados en YAML:
