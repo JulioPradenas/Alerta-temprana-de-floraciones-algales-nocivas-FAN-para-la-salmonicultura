@@ -46,6 +46,7 @@ regla: el NRT incorpora observaciones del 7–12 de diciembre.
   el backtest as-of sigue en MY.
 - Las categorías del monitor son **descriptivas**; `anomalia_fuerte` no es una alerta
   oficial ni un pronóstico. El monitor no identifica riesgo de empresas ni pérdidas.
+- Dashboard publicado: <https://juliopradenas.github.io/fan-salmonicultura-chile/>.
 - El corte NRT es un nowcast: informa condiciones observadas recientes. La ausencia de
   anomalía no implica ausencia de riesgo.
 

@@ -441,7 +441,7 @@ def _case_section(asof: pd.DataFrame, events_cfg: dict, catalog: dict[str, dict]
         cards.append(
             '<div class="panel chart">'
             f'<div class="charttitle">{html.escape(label)}</div>'
-            f'<p class="note">z semanal de CHL 4 km por sitio (casos: líneas continuas; '
+            f'<p class="note">z semanal de CHL 4 km MY (serie histórica; casos: líneas continuas; '
             f"controles: discontinuas). Fecha de evento: {fecha}.{html.escape(ficha_txt)}</p>"
             f"{svg}</div>"
         )
@@ -495,12 +495,17 @@ def main(argv: list[str]) -> int:
             "corte operativo con NRT 4 km; la serie histórica de casos usa MY 4 km "
             "as-of. El backtest de factibilidad sigue en MY."
         )
+        chl_method = (
+            f"CHL 4 km NRT para el corte operativo (latencia medida {chl_latency:.2f} d) "
+            "y CHL 4 km MY para la serie histórica y el backtest (~8,96 d)."
+        )
     else:
         latest = latest_monitor_week(asof, sites)
         chl_label = "CHL 4 km MY"
         chl_latency = _latencia_medida(args.latency_csv, es_nrt=False)
         chl_date = _max_date(args.chl_daily)
         chl_note = "corte con MY 4 km; sin snapshot NRT disponible para el modo operativo."
+        chl_method = f"CHL 4 km MY (latencia medida {chl_latency:.2f} d; sin NRT operativo)."
     week = pd.Timestamp(latest["week_start"].iloc[0])
     Path(args.out_data).parent.mkdir(parents=True, exist_ok=True)
     latest.to_parquet(args.out_data, index=False)
@@ -635,7 +640,7 @@ $backtest
   huecos ni emite predicciones a 7–14 días. El estado es una lectura descriptiva del
   dato observado, no una alerta operacional.</p>
   <ul>
-    <li><strong>Datos:</strong> CHL 4 km MY (latencia modelada 8 días), ERA5 (5 días) y
+    <li><strong>Datos:</strong> $chl_method ERA5 (5 días) y
     GLORYS/PHY (60 días, supuesto). La emisión solo usa observaciones disponibles a la
     fecha del corte.</li>
     <li><strong>Estados:</strong> <code>sin_dato</code>, <code>sin_anomalia</code>,
@@ -669,6 +674,7 @@ $backtest
         chl_label=chl_label,
         chl_latency=f"{chl_latency:.2f}",
         chl_note=chl_note,
+        chl_method=chl_method,
         era_date=era_date.strftime("%Y-%m-%d") if era_date is not None else "—",
         count_moderate=counts["anomalia_moderada"]
         + counts["anomalia_fuerte"]
