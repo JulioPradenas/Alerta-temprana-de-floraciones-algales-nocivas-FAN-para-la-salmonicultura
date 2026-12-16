@@ -373,3 +373,13 @@ Incluye `generated_at`, `emision`, `protocol_version`, `protocol_sha256`, `chl_s
 `checks` (hash/disclaimer/metodología/ACS) y `artifacts` con ruta y SHA-256 del dashboard,
 boletín y último corte. El manifiesto es evidencia de qué protocolo y qué artefactos se
 publicaron juntos; no demuestra por sí solo que los datos subyacentes sean recientes.
+
+## `prospective-log-2026-27.csv` — registro prospectivo 2026–27
+
+Una fila por centro C4 y emisión semanal desde 2026-12-21. Columnas: `emision`,
+`cutoff_chl_4km`, `site_key`, `evento`, `rol`, `acs`, `estado`, `z_chl`,
+`coverage_frac`, `persistencia_chl`, `source_chl`, `protocol_sha256`, `recorded_at`.
+Se guarda como asset del release de datos `monitor-data-v1` y se publica en Pages; el
+reporte derivado es `reports/prospective/estado.md`. No es una serie de alerta
+temprana; las etiquetas oficiales revisadas se registran en
+`reports/prospective/eventos_oficiales.csv`.
