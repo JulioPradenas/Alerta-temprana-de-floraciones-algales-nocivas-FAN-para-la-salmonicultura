@@ -9,6 +9,8 @@ resultado es retrospectivo y debe leerse como estudio de casos.
 Uso::
 
     PYTHONPATH=src .venv/bin/python scripts/backtest_asof.py
+    PYTHONPATH=src .venv/bin/python scripts/backtest_asof.py \
+        --chl-history data/processed/fact_site_day_4km_2011_2015.parquet
 """
 
 from __future__ import annotations
@@ -39,6 +41,11 @@ def _cargar_yaml(path: str) -> dict:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chl-4km", default="data/processed/fact_site_day_4km.parquet")
+    parser.add_argument(
+        "--chl-history",
+        default=None,
+        help="serie sitio-día 4 km anterior a 2016 (p. ej. fact_site_day_4km_2011_2015.parquet)",
+    )
     parser.add_argument("--era5-daily", default="data/processed/fact_atmosfera_site_day.parquet")
     parser.add_argument("--physical-daily", default="data/processed/fact_physical_site_day.parquet")
     parser.add_argument("--sites", default="reports/spike/C4_sites.csv")
@@ -55,6 +62,19 @@ def main(argv: list[str]) -> int:
         cfg["issue_period"][0], cfg["issue_period"][1], weekday=int(cfg["issue_weekday"])
     )
     chl = pd.read_parquet(args.chl_4km)
+    if args.chl_history:
+        historia = pd.read_parquet(args.chl_history)
+        chl = (
+            pd.concat([historia, chl], ignore_index=True)
+            .drop_duplicates(["site_key", "date"])
+            .sort_values(["site_key", "date"], kind="stable")
+        )
+    elif pd.Timestamp(cfg["issue_period"][0]).year == 2016:
+        print(
+            "AVISO: sin --chl-history; 2016 no tendrá línea base as-of y Reloncaví 2016 "
+            "quedará no evaluable.",
+            flush=True,
+        )
     era5 = pd.read_parquet(args.era5_daily)
     physical = pd.read_parquet(args.physical_daily)
 
@@ -96,11 +116,11 @@ def main(argv: list[str]) -> int:
         & (scored["z_chl"] >= float(idx_cfg["chl"]["vigilancia_threshold"]))
     )
 
-    reglas: list[tuple[str, pd.Series]] = [
-        ("indice_v0_alerta", alerta_v0),
-        ("indice_v0_senal", senal_v0),
-        ("clorofila_sola_alerta", alerta_chl),
-        ("clorofila_sola_senal", senal_chl),
+    reglas: list[tuple[str, pd.Series, pd.Series]] = [
+        ("indice_v0_alerta", alerta_v0, evaluable),
+        ("indice_v0_senal", senal_v0, evaluable),
+        ("clorofila_sola_alerta", alerta_chl, evaluable),
+        ("clorofila_sola_senal", senal_chl, evaluable),
     ]
     for nombre, ind in idx_cfg["precursores"]["indicators"].items():
         variable = ind["variable"]
@@ -109,10 +129,16 @@ def main(argv: list[str]) -> int:
         else:
             cond = scored[variable] <= float(ind["threshold"])
         cond = cond.fillna(False) & evaluable
-        reglas.append((f"precursor_{nombre}", cond))
+        reglas.append(
+            (
+                f"precursor_{nombre}",
+                cond,
+                evaluable & scored[variable].notna(),
+            )
+        )
 
     filas_reglas: list[dict] = []
-    for nombre, flags in reglas:
+    for nombre, flags, evaluable_regla in reglas:
         # El alerta v0 ya se define solo con CHL; se verifica la identidad.
         if nombre == "clorofila_sola_alerta" and not alerta_v0.equals(alerta_chl):
             raise AssertionError("alerta v0 y baseline clorofila difieren")
@@ -120,7 +146,7 @@ def main(argv: list[str]) -> int:
             scored,
             events,
             flags,
-            evaluable,
+            evaluable_regla,
             load_period=load_period,
             exclusion_days=exclusion_days,
             lead_window=lead_window,

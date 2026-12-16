@@ -7,7 +7,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m/4 km completos; GLORYS/PHY 0–20 m completos; S3: CHL, estratificación y ERA5 2016–2026 integrados en `fact_ambient_site_week` y el índice v0; S4: backtest as-of ejecutado; 0/2 eventos evaluables con alerta en 7–14 días y 2016 no evaluable; go/no-go de señal pendiente (`reports/backtest.md`).** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
+> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m/4 km completos; GLORYS/PHY 0–20 m completos; S3: CHL, estratificación y ERA5 2016–2026 integrados en `fact_ambient_site_week` y el índice v0; S4: backtest as-of ejecutado con historia CHL 2011–2015; 0/3 eventos evaluables con alerta en 7–14 días; go/no-go de señal pendiente (`reports/backtest.md`).** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 

@@ -4,7 +4,7 @@
 version: "0.1.0"
 window_days: 7
 issue_weekday: 0  # lunes
-issue_period: ["2017-01-02", "2026-12-14"]
+issue_period: ["2016-01-04", "2026-12-14"]  # 2016 requires the 2011-2015 history
 latency_days:
   chl_4km: 8       # MY diario 4 km (~8 días, ADR-04)
   era5: 5          # ERA5T (~5 días, ADR-04)
@@ -26,7 +26,7 @@ events:
     note: "SERNAPESCA 9-oct-2026: noticia de mortalidades; contingencia activada el 8-oct."
 lead_window_days: [7, 14]   # ventana primaria: alerta entre 7 y 14 días antes
 event_exclusion_days: 14    # ± para excluir eventos al medir carga de alertas
-load_period: ["2017-01-02", "2025-12-29"]  # 2016 no tiene línea base as-of
+load_period: ["2017-01-02", "2025-12-29"]  # excluye 2016 para aislar el año del evento
 sensitivity:
   z_thresholds: [1.5, 2.0, 2.5, 3.0]
   persistences: [1, 2, 3]
