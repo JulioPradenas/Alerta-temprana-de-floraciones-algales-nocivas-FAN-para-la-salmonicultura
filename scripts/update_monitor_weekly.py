@@ -31,6 +31,8 @@ BULLETIN = ROOT / "reports" / "monitor_semanal.md"
 LATEST = ROOT / "data" / "processed" / "monitor_latest_site.parquet"
 MANIFEST = ROOT / "reports" / "monitor_weekly_manifest.json"
 BUILD = ROOT / "scripts" / "build_monitor_dashboard.py"
+LIVE_BUILD = ROOT / "scripts" / "build_nrt_live_monitor.py"
+NRT_DAILY = ROOT / "data" / "processed" / "fact_site_day_nrt_4km.parquet"
 
 
 def _sha256(path: Path) -> str:
@@ -49,6 +51,13 @@ def main(argv: list[str]) -> int:
     env = os.environ.copy()
     existente = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = str(ROOT / "src") + (os.pathsep + existente if existente else "")
+    if NRT_DAILY.exists() and LIVE_BUILD.exists():
+        subprocess.run(
+            [sys.executable, str(LIVE_BUILD)],
+            cwd=ROOT,
+            env=env,
+            check=True,
+        )
     subprocess.run(
         [sys.executable, str(BUILD)],
         cwd=ROOT,
@@ -71,6 +80,7 @@ def main(argv: list[str]) -> int:
     fallos = [k for k, ok in required.items() if not ok]
     if fallos:
         raise RuntimeError("salidas incompletas: " + ", ".join(fallos))
+    chl_source = "CHL 4 km NRT" if "CHL 4 km NRT" in html_text else "CHL 4 km MY"
     match = re.search(r"emisión (\d{4}-\d{2}-\d{2})", bulletin_text)
     tipo_match = re.search(r"\*\*Generado:\*\* ([^·\n]+)", bulletin_text)
     emitido = datetime.now(UTC).isoformat(timespec="seconds")
@@ -80,6 +90,7 @@ def main(argv: list[str]) -> int:
         "generated_label": tipo_match.group(1).strip().rstrip(".") if tipo_match else None,
         "protocol_version": _protocol_version(),
         "protocol_sha256": protocol_sha,
+        "chl_source": chl_source,
         "checks": required,
         "artifacts": {
             "dashboard": {

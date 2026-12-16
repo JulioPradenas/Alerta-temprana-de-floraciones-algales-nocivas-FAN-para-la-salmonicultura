@@ -10,7 +10,7 @@ Regla del proyecto: **toda cifra del README y del PLAN tiene una fila aquí con 
 |---|---|---|---|
 | Copernicus Marine — CHL 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104`, `cmems_obs-oc_glo_bgc-plankton_my_l4-olci-300m_P1M` | 2016-04 → 2026-10 (127 pasos) | ✅ Verificado — **fijar versión `202211`**: la reprocesión `202611` anula abr/jul-2016 a nivel global (ver `reports/spike/C2.md`) |
 | Copernicus Marine — CHL 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104`, `..._my_l4-multi-4km_P1D` | 1997-09-06 → 2026-12-06 | ✅ Verificado |
-| Copernicus Marine — NRT 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102`, `cmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D_202311` | 2023-10-01 → 2026-12-13 (1.170 días) | ✅ Verificado — feed operativo del modo sombra (**C3 GO**, latencia observada 1,96 días; ver `reports/spike/C3_latency.md`). El dataset `multi-4km_P1M` del mismo producto es mensual, no diario |
+| Copernicus Marine — NRT 4 km diario | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102`, `cmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D_202311` | 2023-10-01 → 2026-12-13 (1.170 días) | ✅ Verificado — feed del corte operativo del monitor (**C3 GO**, latencia observada 1,96 días; ver `reports/spike/C3_latency.md` y `reports/operacion_nrt.md`). El dataset `multi-4km_P1M` del mismo producto es mensual, no diario |
 | Copernicus Marine — NRT 300 m mensual | `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | solo oct–nov 2026 | ⚠️ Historial insuficiente |
 | Climatología diaria 4 km | `cmems_obs-oc_glo_bgc-plankton_my_l4-multi-climatology-4km_P1D_202311` | referencia 2008 | ✅ Verificado |
 | GLORYS12V1 | `GLOBAL_MULTIYEAR_PHY_001_030` | 1993 → presente | ✅ Ingestado 2016-01→2026-10 (130 meses; superficie y ~21,6 m) |

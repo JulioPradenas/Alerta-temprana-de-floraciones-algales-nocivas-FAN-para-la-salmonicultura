@@ -15,7 +15,8 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_physical_site_day` | Física GLORYS/PHY + estratificación 0–20 m (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
 | `risk_site_week` | Índice v0 con CHL, física 20 m y ERA5 (S3, E3.3) | `data/processed/risk_site_week.parquet`; `scripts/build_index.py` |
 | `backtest_asof_site_week` | Backtest as-of 2016–2026, climatología de años previos (S4, E4.1) | `data/processed/backtest_asof_site_week.parquet`; `scripts/backtest_asof.py` |
-| `monitor_latest_site` | Último corte por sitio del monitor semanal (pivote S4) | `data/processed/monitor_latest_site.parquet`; `scripts/build_monitor_dashboard.py` |
+| `monitor_latest_site` | Último corte por sitio del monitor semanal (S4); desde 16-dic-2026 usa CHL NRT vivo con fallback MY | `data/processed/monitor_latest_site.parquet`; `scripts/build_monitor_dashboard.py`; `scripts/build_nrt_live_monitor.py` |
+| `monitor_live_nrt_site_week` | Corte operativo NRT 4 km para las últimas emisiones (generado a partir de NH/historia MY) | `data/processed/monitor_live_nrt_site_week.parquet`; `scripts/build_nrt_live_monitor.py` |
 | `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
 | `fact_site_day_4km_2011_2015` | Historia 4 km por sitio para as-of (S4) | `data/processed/fact_site_day_4km_2011_2015.parquet`; `scripts/build_site_day_4km.py` |
 | `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
@@ -354,12 +355,21 @@ nombre `alerta`.
 | `cutoff_chl_4km`, `cutoff_era5`, `cutoff_physical` | Ventana de corte usada por cada fuente. |
 | `wind_z`, `ssrd_z`, `tp7d_z`, `stratification_z` | Contexto as-of; quedan `NaN` si no hay ventana o historia. |
 
-El dashboard (`reports/dashboard/index.html`) y el boletín (`reports/monitor_semanal.md`) se generan con el mismo script. El resultado negativo de factibilidad está en `reports/backtest.md` y la decisión de pivote en `reports/s4_decision.md`.
+El dashboard (`reports/dashboard/index.html`) y el boletín (`reports/monitor_semanal.md`) se generan con el mismo script. El corte vivo usa CHL 4 km NRT (latencia medida ~1,96 días) cuando `data/processed/monitor_live_nrt_site_week.parquet` existe; el backtest histórico y las series de casos usan MY. El resultado negativo de factibilidad está en `reports/backtest.md` y la decisión de pivote en `reports/s4_decision.md`.
+
+## `monitor_live_nrt_site_week` — corte operativo NRT (16-dic-2026)
+
+Filas de las últimas 3 emisiones semanales calculadas con CHL 4 km NRT para el tramo
+NRT y MY histórico para la climatología. El corte más reciente se usa para el estado
+vivo del monitor; `source_chl=nrt_4km`. Incluye `source_chl`, `cutoff_chl_4km`,
+`z_chl`, `coverage_frac`, `persistencia_chl`, y el contexto ERA5/física tomado del
+último as-of MY. `scripts/build_nrt_live_monitor.py`; si el archivo no existe, el
+dashboard cae a MY. No es una validación prospectiva.
 
 ## `monitor_weekly_manifest.json` — manifiesto de ejecución semanal (S6)
 
 Lo escribe `scripts/update_monitor_weekly.py` después de regenerar y validar el monitor.
-Incluye `generated_at`, `emision`, `protocol_version`, `protocol_sha256`, el diccionario
+Incluye `generated_at`, `emision`, `protocol_version`, `protocol_sha256`, `chl_source`, el diccionario
 `checks` (hash/disclaimer/metodología/ACS) y `artifacts` con ruta y SHA-256 del dashboard,
 boletín y último corte. El manifiesto es evidencia de qué protocolo y qué artefactos se
 publicaron juntos; no demuestra por sí solo que los datos subyacentes sean recientes.

@@ -25,7 +25,8 @@ def test_artefactos_sincronizados_con_hash_del_protocolo():
     assert protocol_sha in dashboard
     assert protocol_sha in bulletin
     assert manifest["protocol_sha256"] == protocol_sha
-    assert manifest["protocol_version"] == "1.0"
+    assert manifest["protocol_version"] == "1.1"
+    assert manifest["chl_source"] == "CHL 4 km NRT"
     assert all(manifest["checks"].values())
 
 
@@ -35,6 +36,7 @@ def test_dashboard_v1_tiene_metodologia_acs_y_disclaimer():
         "Metodología",
         "Resumen por ACS",
         "Casos históricos — fichas de evento",
+        "CHL 4 km NRT",
         "no es alerta temprana validada",
         "No es una alerta oficial",
         "Estudio de factibilidad S4",
@@ -47,6 +49,7 @@ def test_boletin_tiene_protocolo_disclaimer_y_acs():
     text = BULLETIN.read_text(encoding="utf-8")
     assert "SHA-256" in text
     assert "no es alerta temprana validada" in text.lower()
+    assert "CHL 4 km NRT" in text
     assert "## Metodología" in text
     assert "**Disclaimer:**" in text
     assert "| Centro | Evento | Rol | ACS |" in text

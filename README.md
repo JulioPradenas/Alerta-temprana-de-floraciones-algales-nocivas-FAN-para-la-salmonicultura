@@ -8,7 +8,7 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![Release](https://img.shields.io/badge/release-v1.0.0-green)](https://github.com/JulioPradenas/fan-salmonicultura-chile/releases/tag/v1.0)
 
-> **Estado (16-dic-2026, v1.0.0):** S0–S6 cerrados; S8 cerrado con **release v1.0.0** (video P1 con guion pendiente de grabación). El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo curado con citas; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos; **revisión humana confirmada** por el usuario el 16-dic-2026 (`revision_humana=true`). S6: dashboard v1, boletín con hash del protocolo y automatización local con `scripts/update_monitor_weekly.py`; API E6.3 omitida (P2). S7 (pricing) queda exploratorio/recortado. Ver [informe técnico](reports/informe_tecnico.md), [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md), [catálogo de eventos](reports/event_catalog.md), [entrega S6](reports/s6_entrega.md), [cierre S8](reports/s8_entrega.md) y [changelog](CHANGELOG.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
+> **Estado (16-dic-2026, v1.0.0 + capa operativa NRT, protocolo 1.1):** S0–S6 cerrados; S8 cerrado con **release v1.0.0** (video P1 con guion pendiente de grabación). El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo curado con citas; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos; **revisión humana confirmada** por el usuario el 16-dic-2026 (`revision_humana=true`). S6: dashboard v1, boletín con hash del protocolo y automatización local con `scripts/update_monitor_weekly.py`; el corte operativo usa CHL 4 km NRT (latencia medida 1,96 d, corte 2026-12-12) y muestra 7 anomalías fuertes en Magallanes; ver [operación NRT](reports/operacion_nrt.md). API E6.3 omitida (P2). S7 (pricing) queda exploratorio/recortado. Ver [informe técnico](reports/informe_tecnico.md), [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md), [catálogo de eventos](reports/event_catalog.md), [entrega S6](reports/s6_entrega.md), [cierre S8](reports/s8_entrega.md) y [changelog](CHANGELOG.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 
@@ -89,7 +89,7 @@ Todas abiertas. Ninguna requiere pago.
 |---|---|---|
 | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104` — CHL 300 m mensual | Columna vertebral de fiordo | zarr S3 anónimo |
 | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104` — CHL 4 km diario | Contexto regional | zarr S3 anónimo |
-| `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | Operación 2026 y eventual monitoreo futuro | zarr S3 anónimo |
+| `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | Corte operativo del monitor 2026 en adelante | zarr S3 anónimo |
 | Climatología diaria 4 km precomputada | Baseline independiente | zarr S3 anónimo |
 | `GLOBAL_MULTIYEAR_PHY_001_030` (GLORYS12V1) | Física histórica | CMEMS (registro) |
 | `GLOBAL_ANALYSISFORECAST_PHY_001_024` | Física operacional | CMEMS (registro) |
@@ -102,11 +102,11 @@ Todas abiertas. Ninguna requiere pago.
 | Producto | Cobertura | Latencia |
 |---|---|---|
 | MY diario 4 km | 1997-09-06 → 2026-12-06 | ~8 días |
-| NRT diario 4 km | 2023-10-01 → 2026-12-13 | ~1 día |
+| NRT diario 4 km | 2023-10-01 → 2026-12-13 | ~2 días (1,96 medido) |
 | MY 300 m mensual | 2016-04 → 2026-10 | ~2 meses |
 | NRT 300 m mensual | solo 2 meses (oct–nov 2026) | — |
 
-Consecuencia incómoda pero útil: **el NRT no puede validar 2016 ni 2021.** Solo sirve para 2026 y un eventual monitoreo operativo; el producto de este repo no lo usa para alerta temprana. El backtest histórico se hace con MY, y por eso modela la latencia de MY (~8 días), no la de NRT.
+Consecuencia incómoda pero útil: **el NRT no puede validar 2016 ni 2021.** Sirve para el corte operativo de 2026 en adelante; no se usa para alerta temprana ni para el backtest histórico. El backtest se hace con MY, y por eso modela la latencia de MY (~8 días), no la de NRT. El monitor vivo usa NRT (latencia medida 1,96 días) y muestra un corte más reciente (2026-12-12) que el as-of MY (2026-12-06).
 
 ---
 
@@ -151,6 +151,7 @@ Lo que existe en la release v1.0.0:
 │   ├── monitor_weekly_manifest.json ✅ Manifiesto S6 (protocolo + hashes)
 │   ├── s6_entrega.md            ✅ S6: dashboard v1 y boletín automatizado
 │   ├── informe_tecnico.md       ✅ Informe técnico v1.0.0
+│   ├── operacion_nrt.md         ✅ Corte operativo NRT 4 km y latencia medida
 │   ├── s8_entrega.md            ✅ Cierre S8 y checklist de release
 │   ├── portafolio.md            ✅ 3 bullets verificables CV/LinkedIn
 │   ├── guion_video_3min.md      🟡 Guion del video; grabación pendiente
