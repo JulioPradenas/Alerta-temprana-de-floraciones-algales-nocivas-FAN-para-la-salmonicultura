@@ -1,0 +1,57 @@
+# Changelog
+
+## v1.0.0 — 2026-12-16
+
+### Producto
+
+- Monitor semanal/nowcast de FAN para 21 centros C4 (Los Lagos y Magallanes), con
+  estados descriptivos (`sin_dato`, `sin_anomalia`, `anomalia_moderada`,
+  `anomalia_fuerte`, `anomalia_fuerte_sostenida`), frescura de fuentes y sin imputación.
+- Dashboard v1 estático: mapa de centros, resumen por ACS, búsqueda semanal, fichas de
+  evento, metodología, límites y disclaimer.
+- Boletín semanal con hash SHA-256 del protocolo y automatización local mediante
+  `scripts/update_monitor_weekly.py`; manifiesto de artefactos en
+  `reports/monitor_weekly_manifest.json`.
+- Documentación de operación en `docs/operacion_monitor.md`.
+
+### Estudio de factibilidad
+
+- Backtest as-of de 12.012 sitio-semanas (2016–2026) y 3 eventos.
+- Resultado negativo: **0/3 eventos evaluables con alerta a 7–14 días**; carga de
+  alertas fuera de eventos 91/8.388 = 1,08 %. No se ajustaron umbrales.
+- Producto reencuadrado: el proyecto no se presenta como sistema de alerta temprana
+  validado. La conclusión es que la hipótesis no está validada con estos datos y esta
+  regla; no que el problema sea imposible.
+
+### Catálogo y trazabilidad
+
+- Catálogo de 3 eventos con 33 fragmentos de 10 fuentes primarias, esquema Pydantic
+  y cita textual por campo; revisión humana confirmada (`revision_humana=true`).
+- Extractor LLM con JSON/Pydantic, reintentos y citas obligatorias; evaluación con
+  golden set de 20 fragmentos: F1 = 1,00 en taxón, fechas, región y toneladas;
+  0 campos sin respaldo.
+
+### Cierre
+
+- Informe técnico `reports/informe_tecnico.md` (v1.0.0).
+- Dos posts y bullets de portafolio en `reports/posts/` y `reports/portafolio.md`.
+- Guion del video de 3 minutos en `reports/guion_video_3min.md`; grabación pendiente
+  (no se incluye video sintético).
+- API E6.3 omitida por prioridad P2. S7 (pricing paramétrico) queda exploratorio o
+  recortado ante la ausencia de señal validada.
+
+### Limitaciones conocidas
+
+- Tres eventos, resultados históricos y no prospectivos.
+- 4 km diario no resuelve fiordos; 300 m mensual tiene ~2 meses de latencia y queda
+  fuera del barrido semanal.
+- La física usa un supuesto de latencia de 60 días; ERA5 y física pueden quedar
+  atrasados respecto de CHL.
+- No es una alerta oficial; la ausencia de anomalía no implica ausencia de riesgo.
+- La generación semanal es local: no descarga datos ni instala un scheduler/publicación
+  externa. La ingesta y el as-of deben actualizarse antes de ejecutarla.
+
+## v0.1.0 — versión de investigación previa
+
+- Ingesta, índice v0, backtest as-of, dashboard inicial, pivote a monitor semanal y
+  catálogo de eventos con citas. Ver el historial de git y los informes de S0–S6.

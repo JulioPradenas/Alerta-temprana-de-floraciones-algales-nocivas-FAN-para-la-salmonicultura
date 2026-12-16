@@ -9,7 +9,7 @@ abstract: >-
   7–14 días, catálogo de eventos con citas y protocolo de monitoreo. No es una
   alerta oficial ni reemplaza a IFOP o SERNAPESCA.
 type: software
-version: "0.1.0"
+version: "1.0.0"
 date-released: "2026-12-16"
 license: MIT
 authors:
