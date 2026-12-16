@@ -80,5 +80,6 @@ la versión 1.1 del protocolo y los hashes de los artefactos.
 
 ## Siguiente
 
-Automatizar la ingesta NRT y la ejecución/publicación semanal (scheduler + datos), y luego
-iniciar el registro prospectivo 2026–27 con métricas pre-registradas.
+La ingesta y la regeneración semanal quedan automatizadas en
+`.github/workflows/monitor-weekly.yml`; el siguiente paso es el registro
+prospectivo 2026–27 con métricas pre-registradas. Ver `docs/operacion_monitor.md`.

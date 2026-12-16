@@ -29,7 +29,7 @@ dependencies = [
 # Núcleo científico. Se instala con: pip install -e ".[sci]"
 sci = [
     "pandas>=2.1",
-    "xarray>=2024.1",
+    "xarray>=2024.1,<2026",
     "zarr>=2.18,<3",
     "dask[array]>=2024.1",
     "pyarrow>=15",

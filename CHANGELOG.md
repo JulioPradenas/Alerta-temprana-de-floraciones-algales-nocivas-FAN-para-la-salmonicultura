@@ -5,7 +5,7 @@
 - El corte vivo del monitor usa CHL 4 km NRT (latencia medida 1,96 días; cutoff 2026-12-12) con MY como fallback y para el backtest.
 - Corte 2026-12-14: 7 anomalías fuertes en Magallanes, 11 sin anomalía y 3 sin dato; `anomalia_fuerte` no es alerta.
 - Protocolo 1.1; ingestión NRT de 28 días y scripts `build_nrt_live_monitor.py`/`update_monitor_weekly.py`.
-- Ver `reports/operacion_nrt.md`. La ingesta y la programación semanal aún no están automatizadas.
+- Ver `reports/operacion_nrt.md`. La ingesta NRT, el chequeo de frescura y la publicación en GitHub Pages se automatizan en `.github/workflows/monitor-weekly.yml` (lunes 12:30 UTC).
 
 ## v1.0.0 — 2026-12-16
 

@@ -63,9 +63,28 @@ PYTHONPATH=src .venv/bin/python scripts/update_monitor_weekly.py
 La ingesta NRT **no** está incluida en el ejecutable semanal; sigue siendo un paso de
 datos separado.
 
+
+## Automatización semanal en GitHub Actions (principal)
+
+La ejecución programada está en `.github/workflows/monitor-weekly.yml`:
+
+- Corre los **lunes 12:30 UTC** (09:30 Chile continental en invierno) y también
+  se puede lanzar con `workflow_dispatch`.
+- Descarga el snapshot operativo estático desde el release de datos
+  [`monitor-data-v1`](https://github.com/JulioPradenas/fan-salmonicultura-chile/releases/tag/monitor-data-v1)
+  (`fan-monitor-data-v1.tar.gz`): historia CHL 4 km MY, as-of del backtest y
+  contexto ERA5/física.
+- Ejecuta `scripts/refresh_nrt_monitor.py --window-days 28`: consulta STAC,
+  descarga los días NRT nuevos, falla si el último día tiene más de 7 días de
+  edad, reconstruye la serie sitio-día NRT y regenera el monitor.
+- Corre los tests sin red y publica el dashboard, boletín, reportes y docs en
+  **GitHub Pages** (el workflow usa `configure-pages`/`deploy-pages`).
+- El snapshot de datos es estático; si cambia la historia MY o el as-of hay que
+  reemplazar el asset. El NRT operativo se refresca en cada corrida.
+
 ## Programación local (opcional)
 
-No se instala un scheduler desde el repositorio. Si se quiere ejecutar cada lunes en
+GitHub Actions es el scheduler principal. Si además se quiere ejecutar cada lunes en
 la máquina local, un ejemplo de entrada de cron es:
 
 ```cron
@@ -73,8 +92,8 @@ la máquina local, un ejemplo de entrada de cron es:
 ```
 
 Esa línea (o un `launchd` equivalente) debe crearse explícitamente en el sistema
-operativo. El comando solo actualiza archivos locales; publicar en un hosting o
-commitear los resultados es un paso aparte.
+operativo. El workflow de Actions ya publica en Pages; el cron local es una
+alternativa para pruebas o para operar sin depender de GitHub Actions.
 
 ## Verificación
 

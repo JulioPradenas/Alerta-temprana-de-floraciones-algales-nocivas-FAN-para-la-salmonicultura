@@ -30,3 +30,7 @@ credentials*.json
 .idea/
 .vscode/
 .dagster/
+
+# Sitio estático generado por scripts/assemble_pages_site.py
+site/
+.data-release/
