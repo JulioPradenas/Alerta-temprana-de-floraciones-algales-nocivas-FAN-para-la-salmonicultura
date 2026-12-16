@@ -2,6 +2,8 @@
 
 **Base:** PLAN.md v2.1 · **Modalidad:** full-time, 8 semanas (S0–S8, 15-dic-2026 → 14-feb-2027) · **Total:** 8 épicas, 38 tickets
 
+**Pivote S4 (16-dic-2026):** se acepta el no-go de alerta temprana v0 (0/3 eventos evaluables con alerta a 7–14 días; ver `reports/backtest.md`). El borrador de protocolo de alerta temprana no se publica ni ejecuta; el producto pasa a **Monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11, `docs/protocolo_monitoreo.md`, `reports/s4_decision.md`). E4.4/E4.5 de alerta temprana se cancelan; S5 catálogo se mantiene, S6 dashboard/boletín se reorientan a monitoreo, S7 pricing queda exploratorio/recortado y S8 cierra con release v1.0 honesta.
+
 **Leyenda de prioridad:** P0 = bloquea la semana · P1 = entra en v1.0 · P2 = nice-to-have.
 **Leyenda de estado:** `[ ]` pendiente · `[x]` hecho.
 

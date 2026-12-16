@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fan-risk"
 version = "0.1.0"
-description = "Índice de riesgo explicable de floraciones algales nocivas (FAN) para la salmonicultura chilena, a partir de datos satelitales abiertos."
+description = "Monitor semanal/nowcast y estudio de factibilidad de floraciones algales nocivas (FAN) para la salmonicultura chilena, con datos satelitales abiertos."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
