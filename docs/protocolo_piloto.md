@@ -1,8 +1,10 @@
-# Protocolo del piloto en modo sombra — pre-registro
+# Protocolo del piloto de alerta temprana en modo sombra — pre-registro (borrador histórico)
 
-**Versión:** 1.0 · **Estado:** BORRADOR hasta el cierre de S4 · **Se publica con hash SHA-256 y fecha antes de emitir el primer boletín**
+**Versión:** 1.0 (borrador) · **Estado:** HISTÓRICO — no publicado ni ejecutado tras el no-go de S4 (16-dic-2026) · **Sustituido por:** `docs/protocolo_monitoreo.md`
 
-> Este documento se congela al cierre de S4 (17-ene-2027). Cualquier cambio posterior se registra en el changelog como nueva versión fechada y justificada; la versión vigente se enlaza desde el dashboard. La versión inicial se publica con su hash en el repo y en el boletín.
+> **Decisión de pivote (16-dic-2026).** El backtest as-of de S4 no cumplió el criterio pre-registrado de alerta temprana (0/3 eventos evaluables con alerta a 7–14 días; ver `reports/backtest.md` y `reports/s4_decision.md`). Este borrador se conserva como antecedente de la hipótesis evaluada; el producto vigente es el **Monitor semanal FAN** descrito en `docs/protocolo_monitoreo.md` (ADR-11). No se publica con hash ni se usa para modo sombra de alerta temprana.
+
+> Texto original conservado: este documento se congelaría al cierre de S4 (17-ene-2027). Cualquier cambio posterior se registra en el changelog como nueva versión fechada y justificada.
 
 ## 1. Objetivo
 

@@ -1,9 +1,11 @@
-# Plan del proyecto — Vigilancia y alerta temprana de FAN para la salmonicultura
+# Plan del proyecto — Monitoreo semanal FAN y estudio de factibilidad (pivote S4)
 
 **Versión:** v2 (14-dic-2026) · reemplaza a v1
 **Modalidad:** **full-time, 8 semanas**
 **Ficha origen:** [Notion — "Alerta temprana de floraciones algales nocivas"](https://app.notion.com/p/43208db507c281468fdcdc3ff343256c)
 **Workspace:** `/Users/julio/Documents/Proyecto algas-DeepseekHS`
+
+> **Nota de pivote (16-dic-2026).** El backtest as-of de S4 no cumplió el criterio pre-registrado de alerta temprana: 0/3 eventos evaluables con alerta a 7–14 días (`reports/backtest.md`). Por eso el proyecto deja de presentarse como alerta temprana: el producto vigente es el **Monitor semanal FAN** (nowcast con latencias explícitas) y el resultado se documenta como **estudio de factibilidad con resultado negativo** (`reports/s4_decision.md`, ADR-11, `docs/protocolo_monitoreo.md`). El texto siguiente conserva el plan v2 original como antecedente; donde describa alerta temprana, modo sombra de alerta o predicción a 1–14 días, se entiende superado por el pivote. S5 (catálogo de eventos) y S8 (cierre/reporte) se mantienen; S6 se reorienta a monitoreo y S7 queda exploratorio o se recorta.
 
 > **Cambio de encuadre respecto a v1.** El proyecto deja de presentarse como "producto" y pasa a **piloto abierto con protocolo pre-registrado**. El objetivo no es "predecir FAN" sino **estimar el riesgo de un episodio FAN en una celda/concesión con horizonte de 1–14 días**, validado con 3 eventos y operando en modo sombra durante la temporada 2026-27. Esa reformulación es la que hace el proyecto defendible.
 

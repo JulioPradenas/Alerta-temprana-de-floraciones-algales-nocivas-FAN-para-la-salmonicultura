@@ -15,6 +15,7 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `fact_physical_site_day` | Física GLORYS/PHY + estratificación 0–20 m (S3, E3.2) | `data/processed/fact_physical_site_day.parquet`; `scripts/build_physical.py` |
 | `risk_site_week` | Índice v0 con CHL, física 20 m y ERA5 (S3, E3.3) | `data/processed/risk_site_week.parquet`; `scripts/build_index.py` |
 | `backtest_asof_site_week` | Backtest as-of 2016–2026, climatología de años previos (S4, E4.1) | `data/processed/backtest_asof_site_week.parquet`; `scripts/backtest_asof.py` |
+| `monitor_latest_site` | Último corte por sitio del monitor semanal (pivote S4) | `data/processed/monitor_latest_site.parquet`; `scripts/build_monitor_dashboard.py` |
 | `fact_site_day_4km` | Implementada (S3, E3.1) | `data/processed/fact_site_day_4km.parquet`; `scripts/build_signal.py` |
 | `fact_site_day_4km_2011_2015` | Historia 4 km por sitio para as-of (S4) | `data/processed/fact_site_day_4km_2011_2015.parquet`; `scripts/build_site_day_4km.py` |
 | `fact_anomaly_site_week` | Implementada (S3, E3.1) | `data/processed/fact_anomaly_site_week.parquet`; `scripts/build_signal.py` |
@@ -312,3 +313,23 @@ Una fila por sitio × emisión semanal del lunes `week_start`. Se construye con 
 | `persistencia_chl`, `precursores_fuertes`, `score`, `risk_level`, `explicacion` | Salida de `add_risk_index` con `config/index_v0.yaml`. |
 
 Resultados de la corrida del 16-dic-2026 con la historia 2011–2015: 12.012 filas (21 sitios × 572 emisiones, 2016-01-04→2026-12-14); 8.607 `normal`, 1.412 `vigilancia`, 213 `alerta` y 1.780 `sin_dato`. La evaluación de eventos está en `reports/backtest.md`; los CSV de eventos, reglas y sensibilidad se generan junto con la tabla. No se imputan valores.
+
+## `monitor_latest_site` — último corte del monitor semanal (pivote S4)
+
+Una fila por centro C4 en la última emisión as-of del monitor. Se genera con
+`scripts/build_monitor_dashboard.py` a partir de `backtest_asof_site_week` y del
+catálogo C4. Es un **nowcast/monitoreo**, no una alerta temprana validada: la
+columna `estado` (`sin_dato`, `sin_anomalia`, `anomalia_moderada`,
+`anomalia_fuerte`, `anomalia_fuerte_sostenida`) es descriptiva y no usa el
+nombre `alerta`.
+
+| Columna | Descripción |
+|---|---|
+| `site_key`, `evento`, `rol`, `acs`, `lat`, `lon` | Identidad y coordenadas del centro C4. |
+| `week_start` | Fecha de emisión as-of del corte. |
+| `estado`, `estado_label` | Categoría descriptiva del monitor (ver arriba) y su etiqueta. |
+| `z_chl`, `coverage_frac`, `persistencia_chl` | Anomalía, cobertura y semanas consecutivas con `z_chl ≥ 2`. |
+| `cutoff_chl_4km`, `cutoff_era5`, `cutoff_physical` | Ventana de corte usada por cada fuente. |
+| `wind_z`, `ssrd_z`, `tp7d_z`, `stratification_z` | Contexto as-of; quedan `NaN` si no hay ventana o historia. |
+
+El dashboard (`reports/dashboard/index.html`) y el boletín (`reports/monitor_semanal.md`) se generan con el mismo script. El resultado negativo de factibilidad está en `reports/backtest.md` y la decisión de pivote en `reports/s4_decision.md`.

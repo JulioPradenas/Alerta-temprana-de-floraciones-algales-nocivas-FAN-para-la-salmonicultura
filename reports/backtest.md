@@ -1,6 +1,6 @@
-# S4 — Backtest as-of y decisión de señal (E4.1–E4.3)
+# S4 — Backtest as-of y estudio de factibilidad (E4.1–E4.3)
 
-**Fecha:** 16-dic-2026 · **Estado:** E4.1–E4.3 implementados y ejecutados con historia CHL 4 km 2011–2015 para hacer evaluable Reloncaví 2016. El resultado **no cumple** el criterio de éxito pre-registrado para el nivel Alerta; E4.4 (publicar protocolo v1.0) y E4.5 (modo sombra) quedan detenidos hasta la decisión go/no-go. **No es una validación prospectiva.**
+**Fecha:** 16-dic-2026 · **Estado:** E4.1–E4.3 implementados y ejecutados con historia CHL 4 km 2011–2015 para hacer evaluable Reloncaví 2016. El resultado **no cumple** el criterio de éxito pre-registrado para el nivel Alerta. **Decisión (16-dic-2026):** se acepta el no-go y se pivota a un **monitor semanal/nowcast** y un **estudio de factibilidad con resultado negativo** (ADR-11, `reports/s4_decision.md`); E4.4/E4.5 de alerta temprana se cancelan. **No es una validación prospectiva.**
 
 ## Qué se implementó
 
@@ -80,13 +80,9 @@ Lectura:
 - **Rachas:** no existen en ERA5 diario; `wind` es media diaria.
 - **`available_at` de la tabla de producción** (`fact_ambient_site_week`) sigue siendo provisional (`week_start + 7 d`); el backtest usa su propia tabla as-of con cortes por fuente.
 
-## Decisión sugerida
+## Decisión tomada
 
-**No-go para promover el índice v0 al modo sombra con la regla actual.** El resultado debe publicarse como negativo/inconcluyente: 0/3 eventos evaluables con alerta en 7–14 días. Opciones, sin cambiar umbrales a posteriori:
-
-1. Aceptar el resultado y documentar el negativo; no avanzar a modo sombra con esta regla.
-2. Definir una **versión nueva** de protocolo/índice (p. ej. persistencia distinta) como hipótesis prospectiva, no reescribir el protocolo v1.0 después de ver el backtest.
-3. Ampliar la evaluación (medir latencia física, integrar climatología oficial, evaluar más eventos) antes de una nueva corrida.
+**No-go para alerta temprana v0.** El resultado se publica como negativo/inconcluyente: 0/3 eventos evaluables con alerta en 7–14 días. Se acepta el pivote a **monitor semanal/nowcast** y no se cambian umbrales a posteriori. Detalle en `reports/s4_decision.md` y `docs/protocolo_monitoreo.md`. Si en el futuro se quiere probar una v2 (p. ej. persistencia distinta), deberá definirse como hipótesis prospectiva separada, no como reescritura del protocolo v1.0.
 
 **Comandos reproducibles (después de la ingesta 2011–2015):**
 

@@ -1,13 +1,13 @@
-# Alerta temprana de floraciones algales nocivas (FAN) en la salmonicultura chilena
+# Monitoreo semanal de floraciones algales nocivas (FAN) en la salmonicultura chilena
 
-**Un piloto abierto de vigilancia satelital con protocolo pre-registrado.**
+**Un monitor semanal/nowcast y un estudio de factibilidad abierto con resultado negativo para alerta temprana.**
 Costo cero · datos 100 % abiertos · código reproducible.
 
 [![CI](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml/badge.svg)](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
-> **Estado: S0 cerrado con GO con restricciones; S1 cerrado; S2: CHL 300 m/4 km completos; GLORYS/PHY 0–20 m completos; S3: CHL, estratificación y ERA5 2016–2026 integrados en `fact_ambient_site_week` y el índice v0; S4: backtest as-of ejecutado con historia CHL 2011–2015; 0/3 eventos evaluables con alerta en 7–14 días; go/no-go de señal pendiente (`reports/backtest.md`).** Evidencias C1–C4 en `reports/spike/` y decisión en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
+> **Estado (16-dic-2026):** S0–S3 cerrados y S4 ejecutado. El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). Ver [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html) e [informe de factibilidad](reports/backtest.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 
@@ -38,14 +38,15 @@ Ese contraste —entre lo que la industria necesita saber y lo que el dato diari
 
 **Es** un ejercicio de ingeniería de datos que:
 
-- construye un **índice de riesgo explicable** de anomalías FAN por centro de cultivo y ACS, en Los Lagos y Magallanes;
-- lo **valida sin trampa** contra tres eventos documentados (2016, 2021, 2026), usando un backtest *as-of* que respeta la latencia real del dato;
+- construye un **monitor semanal** de anomalías de CHL y su contexto en 21 centros C4 de Los Lagos y Magallanes;
+- documenta un **backtest as-of** honesto y un **estudio de factibilidad** cuyo resultado para alerta temprana a 7–14 días fue negativo (0/3 eventos);
 - mantiene un **catálogo de eventos trazable**, extraído con LLM pero con cita textual obligatoria y revisión humana;
-- **opera en modo sombra** durante la temporada 2026-27, publicando cada predicción *antes* de conocer el desenlace.
+- publica un dashboard y un boletín de **monitoreo/nowcast** con latencias explícitas, no un sistema de alerta temprana validado.
 
 **No es** y no pretende ser:
 
 - un sistema de alerta oficial, ni un reemplazo de IFOP o SERNAPESCA;
+- un sistema de alerta temprana validada ni un pronóstico a 7–14 días;
 - un clasificador de especies o de toxicidad por satélite;
 - un producto de seguro, ni una estimación de pérdidas;
 - un modelo predictivo con métricas de clasificación: **hay 3 eventos en 10 años**, no alcanza para eso.
@@ -68,14 +69,14 @@ Copernicus Marine (zarr S3 anónimo)   CDS / ERA5   SERNAPESCA   SUBPESCA / IDE
                   │
                   ├── Gemini free tier: catálogo de eventos con citas
                   ▼
-        Streamlit Community Cloud: dashboard + boletín semanal
+        Dashboard estático + boletín semanal (monitoreo/nowcast)
 ```
 
 **Tres decisiones que definen el resto:**
 
 1. **Fuente híbrida.** No existe L4 diario a 300 m, así que el producto es **semanal** en fiordos, no diario. Se prefiere un nowcast honesto a un pronóstico falso.
 2. **Sin aprendizaje supervisado.** Con n = 3 se usan anomalías robustas (z sobre log-clorofila) y reglas transparentes. Isolation Forest solo como comparación.
-3. **El índice alerta sobre riesgo, no estima daño.** [Mardones et al. 2021](https://doi.org/10.1016/j.scitotenv.2020.144383) concluye explícitamente que **no hay correlación entre abundancia algal y magnitud de mortalidad**. Prometer "cuánto vas a perder" sería mentir.
+3. **El monitor describe anomalías, no estima daño.** [Mardones et al. 2021](https://doi.org/10.1016/j.scitotenv.2020.144383) concluye explícitamente que **no hay correlación entre abundancia algal y magnitud de mortalidad**. Prometer "cuánto vas a perder" sería mentir.
 
 ---
 
@@ -87,7 +88,7 @@ Todas abiertas. Ninguna requiere pago.
 |---|---|---|
 | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104` — CHL 300 m mensual | Columna vertebral de fiordo | zarr S3 anónimo |
 | `OCEANCOLOUR_GLO_BGC_L4_MY_009_104` — CHL 4 km diario | Contexto regional | zarr S3 anónimo |
-| `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | Operación 2026 y modo sombra | zarr S3 anónimo |
+| `OCEANCOLOUR_GLO_BGC_L4_NRT_009_102` | Operación 2026 y eventual monitoreo futuro | zarr S3 anónimo |
 | Climatología diaria 4 km precomputada | Baseline independiente | zarr S3 anónimo |
 | `GLOBAL_MULTIYEAR_PHY_001_030` (GLORYS12V1) | Física histórica | CMEMS (registro) |
 | `GLOBAL_ANALYSISFORECAST_PHY_001_024` | Física operacional | CMEMS (registro) |
@@ -104,7 +105,7 @@ Todas abiertas. Ninguna requiere pago.
 | MY 300 m mensual | 2016-04 → 2026-10 | ~2 meses |
 | NRT 300 m mensual | solo 2 meses (oct–nov 2026) | — |
 
-Consecuencia incómoda pero útil: **el NRT no puede validar 2016 ni 2021.** Solo sirve para 2026 y el modo sombra. El backtest histórico se hace con MY, y por eso modela la latencia de MY (~8 días), no la de NRT.
+Consecuencia incómoda pero útil: **el NRT no puede validar 2016 ni 2021.** Solo sirve para 2026 y un eventual monitoreo operativo; el producto de este repo no lo usa para alerta temprana. El backtest histórico se hace con MY, y por eso modela la latencia de MY (~8 días), no la de NRT.
 
 ---
 
@@ -127,19 +128,23 @@ SERNAPESCA publica límites referenciales de nocividad por especie, en cél/mL, 
 
 ## Estructura del repositorio
 
-Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
+Lo que existe hoy tras el pivote S4:
 
 ```
 ├── PLAN.md                      ✅ Plan completo (v2.1), con la evidencia verificada
 ├── docs/
 │   ├── backlog.md               ✅ 8 épicas, 38 tickets, ruta crítica y avance S1
 │   ├── protocolo_spike.md       ✅ Criterios C1–C4 y checklist del spike (S0)
-│   ├── protocolo_piloto.md      ✅ Pre-registro del modo sombra (se congela en S4)
+│   ├── protocolo_monitoreo.md   ✅ Protocolo vigente del monitor semanal (pivote S4)
+│   ├── protocolo_piloto.md      🗄️ Borrador histórico de alerta temprana (no ejecutado)
 │   ├── fuentes.md               ✅ Qué está verificado y qué no
 │   ├── data_dictionary.md       ✅ Diccionario de tablas; dims y catálogo C4 implementados
-│   └── adr/                     ✅ Decisiones de arquitectura (ADR-01…10)
+│   └── adr/                     ✅ Decisiones de arquitectura (ADR-01…11)
 ├── reports/
 │   ├── memo_go_no_go.md         ✅ Decisión S0: GO con restricciones (tag spike-go)
+│   ├── s4_decision.md           ✅ Pivote S4: no-go de alerta temprana → monitor
+│   ├── monitor_semanal.md       ✅ Boletín del último corte semanal
+│   ├── dashboard/index.html     ✅ Dashboard estático de monitoreo
 │   └── spike/                   ✅ Evidencias C1–C4 y memo C4
 ├── src/fan_risk/
 │   ├── anomaly.py               ✅ Anomalía robusta (mediana + MAD sobre log-clorofila)
@@ -148,13 +153,14 @@ Lo que existe hoy (S1 en curso) y lo previsto para S2–S3:
 │   ├── features/physical.py     ✅ Física GLORYS/PHY 0–20 m y estratificación (E3.2)
 │   ├── features/era5.py         ✅ ERA5 diaria por sitio y features atmosféricas (E3.2)
 │   ├── index.py                 ✅ Índice v0 explicable con reglas YAML (E3.3)
+│   ├── monitor.py               ✅ Clasificación del monitor semanal (pivote S4)
 │   ├── dims.py                  ✅ dim_centro / dim_acs (Parquet, 1.354 centros y 84 ACS)
 │   └── ingest/                  ✅ centros, copernicus, sitios, ingesta, calidad, ERA5 Open-Meteo
-├── scripts/                     ✅ C1–C4, dims, ingest_my/nrt/chl_api/fisica/era5, build_atmosfera
+├── scripts/                     ✅ ingesta, features, backtest as-of y build_monitor_dashboard
 ├── reports/s2_ingesta.md        ✅ Ingesta CHL, física, ERA5 y calidad
 ├── reports/s3_senal.md          ✅ Señal CHL y anomalías iniciales (E3.1/E2.6)
 ├── reports/s3_indice.md         ✅ Índice v0 y avance de física (E3.3/E3.2)
-├── reports/backtest.md          ✅ Backtest as-of y decisión de señal (S4)
+├── reports/backtest.md          ✅ Backtest as-of y estudio de factibilidad (S4, resultado negativo)
 ├── config/index_v0.yaml         ✅ Pesos y umbrales versionados del índice
 ├── notebooks/s3_casos.ipynb     ✅ Figuras reproducibles de Comau 2021 y Reloncaví 2016 (E3.4/E3.5)
 ├── dagster_project/             ✅ Esqueleto Dagster con asset dummy
