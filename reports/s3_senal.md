@@ -2,6 +2,8 @@
 
 **Fecha:** 15-dic-2026 · **Estado:** E3.1 inicial implementado; E2.6 con climatología propia; E3.4/E3.5 con figuras iniciales · **Datos:** `data/processed/` (no versionados) · **Depende de:** S2 CHL 300 m/4 km
 
+> **Nota S5 (16-dic-2026):** la etiqueta “Reloncaví abr-2016” de las tablas de este informe es histórica; las fuentes primarias sitúan el evento en febrero–marzo de 2016. Ver `reports/event_catalog.md`.
+
 ## Qué se hizo
 
 Se implementó el cálculo de anomalía robusta de clorofila con los datos que ya estaban ingestados, **sin esperar ERA5**:

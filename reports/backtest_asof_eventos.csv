@@ -1,4 +1,4 @@
 evento,fecha_evento,date_exact,n_emisiones_ventana,evaluable,n_casos_sitio_semana,n_casos_evaluables,n_casos_alertados_sitio_semana,n_casos_alertados,n_casos,n_controles_sitio_semana,n_controles_alertados_sitio_semana,n_controles_alertados,n_controles,alerta_en_ventana,lead_time_dias,alerta_previa_30d,lead_time_previo_30d_dias
-reloncavi_2016,2016-04-15,False,1,True,3,3,0,0,3,2,0,0,2,False,,False,
+reloncavi_2016,2016-03-01,False,1,True,3,3,0,0,3,2,0,0,2,False,,False,
 comau_2021,2021-04-02,True,1,True,5,3,0,0,5,2,0,0,2,False,,False,
 magallanes_2026,2026-10-09,True,1,True,7,7,0,0,7,2,0,0,2,False,,True,4.0

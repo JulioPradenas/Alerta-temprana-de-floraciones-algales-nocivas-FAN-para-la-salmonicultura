@@ -13,9 +13,9 @@ latency_days:
                    # 2026-12-16 (46 días); 60 días evita ser optimista.
 events:
   reloncavi_2016:
-    date: "2016-04-15"
+    date: "2016-03-01"
     date_exact: false
-    note: "Solo se documenta abril-2016; fecha de referencia. Sin línea base as-of (datos desde 2016) => no evaluable."
+    note: "Mardones 2021 y León-Muñoz 2018 sitúan el evento en el verano austral 2016 (febrero–marzo); 1-mar como referencia. El catálogo S5 corrige la referencia previa de abril-2016."
   comau_2021:
     date: "2021-04-02"
     date_exact: true

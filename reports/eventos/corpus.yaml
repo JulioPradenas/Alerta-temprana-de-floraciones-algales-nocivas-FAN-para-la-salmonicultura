@@ -1,0 +1,326 @@
+# Fragmentos textuales de fuentes primarias (S5, E5.1).
+# Texto transcrito de la página/artículo; los saltos de línea se normalizan al validar.
+fecha_consulta: "2026-12-16"
+fragments:
+  - fragment_id: F01
+    source_id: sernapesca_comau_2021_04_02
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informa-contingencia-por-floraciones-algales-nocivas-fan-en-la-acs-17a-de-la/"
+    title: "Sernapesca Informa Contingencia por Floraciones Algales Nocivas (FAN) en la ACS 17A de la región de Los Lagos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-02"
+    texto: >-
+      El Servicio Nacional de Pesca y Acuicultura informa que entre el 27 de marzo y el 1 de abril de 2021,
+      6 centros de cultivos de salmónidos (Loncochalgua, Leptepu, Porcelana, Cascada, Antepulli y Caleta Soledad),
+      ubicados en la Agrupación de Concesiones (ACS) 17A de la región de Los Lagos, han activado sus planes de
+      contingencias debido a la presencia de la microalga Heterosigma akashiwo.
+  - fragment_id: F02
+    source_id: sernapesca_comau_2021_04_02
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informa-contingencia-por-floraciones-algales-nocivas-fan-en-la-acs-17a-de-la/"
+    title: "Sernapesca Informa Contingencia por Floraciones Algales Nocivas (FAN) en la ACS 17A de la región de Los Lagos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-02"
+    texto: >-
+      Tres de los centros, pertenecientes a la empresa Salmones Camanchaca, activaron además, sus planes de acción
+      ante mortalidad masivas.
+  - fragment_id: F03
+    source_id: sernapesca_comau_2021_04_02
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informa-contingencia-por-floraciones-algales-nocivas-fan-en-la-acs-17a-de-la/"
+    title: "Sernapesca Informa Contingencia por Floraciones Algales Nocivas (FAN) en la ACS 17A de la región de Los Lagos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-02"
+    texto: >-
+      La ACS señalada cuenta con 17 centros de cultivo activos, pertenecientes a las empresas Ventisqueros,
+      Salmones Camanchaca, Salmones Austral, Cermaq, Mowi y Caleta Bay, los que en total alcanzan una biomasa
+      total activa de 24.107 toneladas.
+  - fragment_id: F04
+    source_id: sernapesca_comau_2021_04_02
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informa-contingencia-por-floraciones-algales-nocivas-fan-en-la-acs-17a-de-la/"
+    title: "Sernapesca Informa Contingencia por Floraciones Algales Nocivas (FAN) en la ACS 17A de la región de Los Lagos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-02"
+    texto: >-
+      Sernapesca fiscalizará permanentemente la ejecución de las actividades comprometidas en los planes de acción
+      y realizará la vigilancia de cada uno de los centros de la ACS, mediante sistemas de monitoreo satelitales,
+      remotos, cruce de información, manteniéndose alerta a los cambios ambientales que pudieran modificar la
+      condición ambiental actual de la zona afectada.
+  - fragment_id: F05
+    source_id: sernapesca_comau_2021_04_21
+    url: "https://www.sernapesca.cl/noticias/sernapesca-continua-fiscalizacion-por-contingencia-fan-en-los-lagos-97-de-la-mortalidad-ha/"
+    title: "Sernapesca continúa fiscalización por contingencia FAN en Los Lagos: 97% de la mortalidad ha sido retirada"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-21"
+    texto: >-
+      A la fecha son 9 los centros de cultivo que mantienen activados sus planes de contingencia por FAN en la
+      región de Los Lagos.
+  - fragment_id: F06
+    source_id: sernapesca_comau_2021_04_21
+    url: "https://www.sernapesca.cl/noticias/sernapesca-continua-fiscalizacion-por-contingencia-fan-en-los-lagos-97-de-la-mortalidad-ha/"
+    title: "Sernapesca continúa fiscalización por contingencia FAN en Los Lagos: 97% de la mortalidad ha sido retirada"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-21"
+    texto: >-
+      Al día 20 de abril, la mortalidad retirada en la región de Los Lagos fue de 4.312 toneladas, equivalente al
+      97% de la mortalidad total en la zona afectada, correspondiente a la agrupación de concesiones de salmónidos
+      (ACS) 17A.
+  - fragment_id: F07
+    source_id: sernapesca_comau_2021_04_21
+    url: "https://www.sernapesca.cl/noticias/sernapesca-continua-fiscalizacion-por-contingencia-fan-en-los-lagos-97-de-la-mortalidad-ha/"
+    title: "Sernapesca continúa fiscalización por contingencia FAN en Los Lagos: 97% de la mortalidad ha sido retirada"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-21"
+    texto: >-
+      De los 9 centros afectados, el centro código 103593 no registra mortalidad asociada a FAN, el centro código
+      103418 disminuyó su mortalidad a niveles bajos y el centro 102083 retiró el total de la mortalidad.
+  - fragment_id: F08
+    source_id: sernapesca_comau_2021_04_26
+    url: "https://www.sernapesca.cl/noticias/sernapesca-mantuvo-monitoreo-durante-el-fin-de-semana-y-no-se-presentaron-nuevos-eventos-de/"
+    title: "Sernapesca mantuvo monitoreo durante el fin de semana y no se presentaron nuevos eventos de mortalidad masiva"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-26"
+    texto: >-
+      Al día 25 de abril, la mortalidad retirada en la región de Los Lagos fue de 4.756 toneladas, equivalente al
+      99% de la mortalidad total en la zona afectada, correspondiente a la agrupación de concesiones de salmónidos
+      (ACS) 17A.
+  - fragment_id: F09
+    source_id: sernapesca_comau_2021_04_26
+    url: "https://www.sernapesca.cl/noticias/sernapesca-mantuvo-monitoreo-durante-el-fin-de-semana-y-no-se-presentaron-nuevos-eventos-de/"
+    title: "Sernapesca mantuvo monitoreo durante el fin de semana y no se presentaron nuevos eventos de mortalidad masiva"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2021-04-26"
+    texto: >-
+      Sernapesca informa que, en conjunto con las autoridades competentes, en el marco de la Red Sustenta,
+      mantuvieron monitoreo y fiscalizaciones en la región de Los Lagos durante el fin de semana y no se
+      presentaron nuevos eventos de mortalidades masivas de peces asociadas a FAN.
+  - fragment_id: F10
+    source_id: sernapesca_magallanes_2026_10_08
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-activacion-de-planes-de-contingencia-por-floracion-algal-nociva-en-la-region-de-magallanes/"
+    title: "Sernapesca informó activación de planes de contingencia por floración algal nociva en la región de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-08"
+    texto: >-
+      El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informó activación de planes de contingencia de
+      mortalidad masiva de peces por florecimiento de algas nocivas en la región de Magallanes y Antártica
+      Chilena, afectando a dos centros de cultivos de la empresa Multiexport Patagonia S.A.
+  - fragment_id: F11
+    source_id: sernapesca_magallanes_2026_10_08
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-activacion-de-planes-de-contingencia-por-floracion-algal-nociva-en-la-region-de-magallanes/"
+    title: "Sernapesca informó activación de planes de contingencia por floración algal nociva en la región de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-08"
+    texto: >-
+      Desde mediados de septiembre, el ente fiscalizador ha estado monitoreando una floración algal nociva en
+      concentraciones sobre los límites referenciales de nocividad según la normativa, la cual ha estado presente
+      en 4 centros de cultivo de la misma empresa, sin embargo, hoy 08 de octubre desde las 13:00 horas, dos de
+      los centros activaron contingencia por mortalidad masiva.
+  - fragment_id: F12
+    source_id: sernapesca_magallanes_2026_10_08
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-activacion-de-planes-de-contingencia-por-floracion-algal-nociva-en-la-region-de-magallanes/"
+    title: "Sernapesca informó activación de planes de contingencia por floración algal nociva en la región de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-08"
+    texto: >-
+      Podemos informar que se trata de una floración de Leptocylindrus minimus en concentraciones sobre los límites
+      referenciales de nocividad, lo que ha generado la mortalidad masiva según se estima hasta ahora de 300
+      toneladas de salmones aproximadamente.
+  - fragment_id: F13
+    source_id: sernapesca_magallanes_2026_10_08
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-activacion-de-planes-de-contingencia-por-floracion-algal-nociva-en-la-region-de-magallanes/"
+    title: "Sernapesca informó activación de planes de contingencia por floración algal nociva en la región de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-08"
+    texto: >-
+      En el centro de cultivo Taraba 7 (Código 120172) se ha informado, hasta el momento, una mortalidad estimada
+      de 200 toneladas, mientras que en el centro de cultivo Taraba 8 (Código 120155) la mortalidad informada se
+      estima en 100 toneladas.
+  - fragment_id: F14
+    source_id: sernapesca_magallanes_2026_10_09
+    url: "https://www.sernapesca.cl/noticias/sernapesca-fiscaliza-el-manejo-y-traslado-de-mortalidades-asociadas-a-evento-de-floracion-algal-en-centros-de-cultivo-de-magallanes/"
+    title: "Sernapesca fiscaliza el manejo y traslado de mortalidades asociadas a evento de floración algal en centros de cultivo de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-09"
+    texto: >-
+      El Servicio Nacional de Pesca y Acuicultura (Sernapesca) se encuentra monitoreando y fiscalizando las medidas
+      implementadas por la empresa Multiexport Patagonia S.A. tras la activación de planes de contingencia por
+      Floración Algal Nociva (FAN) en centros de cultivo ubicados en las Agrupaciones de Concesiones de Salmónidos
+      (ACS) 43 A y 43 B, en la región de Magallanes.
+  - fragment_id: F15
+    source_id: sernapesca_magallanes_2026_10_09
+    url: "https://www.sernapesca.cl/noticias/sernapesca-fiscaliza-el-manejo-y-traslado-de-mortalidades-asociadas-a-evento-de-floracion-algal-en-centros-de-cultivo-de-magallanes/"
+    title: "Sernapesca fiscaliza el manejo y traslado de mortalidades asociadas a evento de floración algal en centros de cultivo de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-09"
+    texto: >-
+      El 8 de octubre los centros Taraba 7 y 8 de la empresa activaron contingencia por mortalidad que supera la
+      capacidad de ensilaje y almacenamiento de los centros.
+  - fragment_id: F16
+    source_id: sernapesca_magallanes_2026_10_09
+    url: "https://www.sernapesca.cl/noticias/sernapesca-fiscaliza-el-manejo-y-traslado-de-mortalidades-asociadas-a-evento-de-floracion-algal-en-centros-de-cultivo-de-magallanes/"
+    title: "Sernapesca fiscaliza el manejo y traslado de mortalidades asociadas a evento de floración algal en centros de cultivo de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-09"
+    texto: >-
+      De acuerdo con lo informado por la empresa, las mortalidades que, a la fecha alcanza a 642,5 toneladas, se
+      destinarán a plantas de reducción en la región de Los Lagos.
+  - fragment_id: F17
+    source_id: sernapesca_magallanes_2026_10_09
+    url: "https://www.sernapesca.cl/noticias/sernapesca-fiscaliza-el-manejo-y-traslado-de-mortalidades-asociadas-a-evento-de-floracion-algal-en-centros-de-cultivo-de-magallanes/"
+    title: "Sernapesca fiscaliza el manejo y traslado de mortalidades asociadas a evento de floración algal en centros de cultivo de Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-09"
+    texto: >-
+      Como medida preventiva, el centro Taraba 7 activo la cosecha anticipada a modo de evitar mayores
+      mortalidades, proceso que se inicia el día de hoy.
+  - fragment_id: F18
+    source_id: sernapesca_magallanes_2026_10_14
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-el-termino-de-la-contingencia-de-mortalidades-masivas-por-fan-en-magallanes/"
+    title: "Sernapesca informó el término de la contingencia de mortalidades masivas por FAN en Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-14"
+    texto: >-
+      Miércoles 14 de Octubre, 2026. El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informó el término de
+      la contingencia que generó mortalidad masiva de peces por la una Floración de Algas Nocivas (FAN) en los
+      centros de cultivo de la empresa Multiexport Patagonia S.A., ubicados en las Agrupaciones de Concesiones de
+      Salmónidos (ACS) 43 A y 43 B, región de Magallanes.
+  - fragment_id: F19
+    source_id: sernapesca_magallanes_2026_10_14
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-el-termino-de-la-contingencia-de-mortalidades-masivas-por-fan-en-magallanes/"
+    title: "Sernapesca informó el término de la contingencia de mortalidades masivas por FAN en Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-14"
+    texto: >-
+      El evento generó un total de 917,79 toneladas de peces muertos, los que fueron cosechados en su totalidad.
+  - fragment_id: F20
+    source_id: sernapesca_magallanes_2026_10_14
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-el-termino-de-la-contingencia-de-mortalidades-masivas-por-fan-en-magallanes/"
+    title: "Sernapesca informó el término de la contingencia de mortalidades masivas por FAN en Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-14"
+    texto: >-
+      Cabe destacar que, si bien la mortalidad superó las 900 toneladas, de acuerdo con los registros de Sernapesca
+      de otros eventos similares por FAN, fue una mortalidad baja, y se activaron los planes de acción de la
+      empresa y nuestras fiscalizaciones.
+  - fragment_id: F21
+    source_id: sernapesca_magallanes_2026_10_14
+    url: "https://www.sernapesca.cl/noticias/sernapesca-informo-el-termino-de-la-contingencia-de-mortalidades-masivas-por-fan-en-magallanes/"
+    title: "Sernapesca informó el término de la contingencia de mortalidades masivas por FAN en Magallanes"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2026-10-14"
+    texto: >-
+      Las floraciones algales nocivas (FAN) son fenómenos naturales que han existido históricamente en los
+      ecosistemas marinos y cuya frecuencia e intensidad pueden variar por factores como el cambio climático o
+      eventos oceanográficos como El Niño.
+  - fragment_id: F22
+    source_id: sernapesca_reloncavi_2019_10_24
+    url: "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-preventiva-ante-deteccion-de-microalgas-en-el-seno-de/"
+    title: "Sernapesca activa vigilancia preventiva ante detección de microalgas en el seno de Reloncaví"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2019-10-24"
+    texto: >-
+      El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informa que, debido a la detección de microalgas en
+      centros de cultivo de la ACS 2, se ha determinado activar de forma preventiva las medidas asociadas a la
+      pre-alerta acuícola establecidas en el Reglamento Ambiental de la Acuicultura (RAMA).
+  - fragment_id: F23
+    source_id: sernapesca_reloncavi_2019_10_24
+    url: "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-preventiva-ante-deteccion-de-microalgas-en-el-seno-de/"
+    title: "Sernapesca activa vigilancia preventiva ante detección de microalgas en el seno de Reloncaví"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2019-10-24"
+    texto: >-
+      por el momento no se han presentado mortalidades asociadas al evento FAN, pero debemos estar preparados para
+      activar las medidas que sean necesarias para afrontar este tipo de contingencias.
+  - fragment_id: F24
+    source_id: mardones_2021
+    url: "https://pubmed.ncbi.nlm.nih.gov/33421787/"
+    title: "Disentangling the environmental processes responsible for the world's largest farmed fish-killing harmful algal bloom: Chile, 2016"
+    publisher: "Science of the Total Environment 766:144383 (PubMed)"
+    fecha_publicacion: "2021-04-20"
+    texto: >-
+      The dictyochophyte microalga Pseudochattonella verruculosa was responsible for the largest farmed fish
+      mortality ever recorded in the world, with losses for the Chilean salmon industry amounting to US$ 800 M in
+      austral summer 2016.
+  - fragment_id: F25
+    source_id: mardones_2021
+    url: "https://pubmed.ncbi.nlm.nih.gov/33421787/"
+    title: "Disentangling the environmental processes responsible for the world's largest farmed fish-killing harmful algal bloom: Chile, 2016"
+    publisher: "Science of the Total Environment 766:144383 (PubMed)"
+    fecha_publicacion: "2021-04-20"
+    texto: >-
+      Super-scale climatic anomalies resulted in strong vertical water column stratification that stimulated
+      development of a dynamic P. verruculosa thin layer (up to 38 μg chl a L-1) for several weeks in Reloncaví
+      Sound.
+  - fragment_id: F26
+    source_id: mardones_2021
+    url: "https://pubmed.ncbi.nlm.nih.gov/33421787/"
+    title: "Disentangling the environmental processes responsible for the world's largest farmed fish-killing harmful algal bloom: Chile, 2016"
+    publisher: "Science of the Total Environment 766:144383 (PubMed)"
+    fecha_publicacion: "2021-04-20"
+    texto: >-
+      Reported algal cell densities of 7000-20,000 cells mL-1 generated respiratory distress in fish that was
+      unlikely due to low dissolved oxygen (permanently >4 mg L-1).
+  - fragment_id: F27
+    source_id: mardones_2021
+    url: "https://pubmed.ncbi.nlm.nih.gov/33421787/"
+    title: "Disentangling the environmental processes responsible for the world's largest farmed fish-killing harmful algal bloom: Chile, 2016"
+    publisher: "Science of the Total Environment 766:144383 (PubMed)"
+    fecha_publicacion: "2021-04-20"
+    texto: >-
+      No correlation between magnitude of fish mortality and algal cell abundance nor fish age was evident.
+  - fragment_id: F28
+    source_id: leonmunoz_2018
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777999/"
+    title: "Hydroclimatic conditions trigger record harmful algal bloom in western Patagonia (summer 2016)"
+    publisher: "Scientific Reports 8:1330"
+    fecha_publicacion: "2018-01-22"
+    texto: >-
+      A harmful algal bloom (HAB) of the raphidophyta alga Pseudochattonella cf. verruculosa during the 2016
+      austral summer (February-March) killed nearly 12% of the Chilean salmon production, causing the worst mass
+      mortality of fish and shellfish ever recorded in the coastal waters of western Patagonia.
+  - fragment_id: F29
+    source_id: leonmunoz_2018
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777999/"
+    title: "Hydroclimatic conditions trigger record harmful algal bloom in western Patagonia (summer 2016)"
+    publisher: "Scientific Reports 8:1330"
+    fecha_publicacion: "2018-01-22"
+    texto: >-
+      During the austral summer of 2016, a HAB of Pseudochattonella cf. verruculosa first exterminated nearly 12%
+      of the Chilean salmon production, followed by several fish and shellfish mass mortalities close to Chiloé
+      Island (Fig. 1d), generating a massive economic (>US $800 million losses) and sanitary problem (>40,000 tons
+      of biomass lost).
+  - fragment_id: F30
+    source_id: leonmunoz_2018
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777999/"
+    title: "Hydroclimatic conditions trigger record harmful algal bloom in western Patagonia (summer 2016)"
+    publisher: "Scientific Reports 8:1330"
+    fecha_publicacion: "2018-01-22"
+    texto: >-
+      During the 2016 HAB, Pseudochattonella cf. verruculosa reached concentrations higher than 3 × 103 cells
+      mL−1 (up to almost 20 × 103 cells mL−1) and made up 95% of the total phytoplankton assemblage in the
+      Reloncaví Fjord and Sound.
+  - fragment_id: F31
+    source_id: leonmunoz_2018
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777999/"
+    title: "Hydroclimatic conditions trigger record harmful algal bloom in western Patagonia (summer 2016)"
+    publisher: "Scientific Reports 8:1330"
+    fecha_publicacion: "2018-01-22"
+    texto: >-
+      The reduction in freshwater input was instrumental in the weakening of ocean stratification in the upper
+      layer, thus allowing vertical advection of saline and nutrient-rich waters that ultimately resulted in the
+      enhanced bloom of Pseudochattonella cf. verruculosa.
+  - fragment_id: F32
+    source_id: sernapesca_reloncavi_2023_11_29
+    url: "https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/"
+    title: "Sernapesca mantiene vigilancia en Seno de Reloncaví por Floraciones Algales Nocivas que afectan a salmónidos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2023-11-29"
+    texto: >-
+      Tras el retiro total de la mortalidad masiva, por parte de las empresas involucradas, en el Seno de
+      Reloncaví, Sernapesca informó que de los 28 centros en la Agrupación de Concesiones de Salmónidos (ACS) N°2,
+      hay 11 que mantienen sus planes de contingencia por Floraciones Algales Nocivas (FAN).
+  - fragment_id: F33
+    source_id: sernapesca_reloncavi_2023_11_29
+    url: "https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/"
+    title: "Sernapesca mantiene vigilancia en Seno de Reloncaví por Floraciones Algales Nocivas que afectan a salmónidos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2023-11-29"
+    texto: >-
+      Branny Montecinos, Director Regional (s) de Sernapesca Los Lagos comentó acerca de las inspecciones y monitoreo.

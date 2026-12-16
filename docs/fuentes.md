@@ -63,6 +63,8 @@ Los controles se definen como centros de una ACS vecina que la fuente del evento
 | Umbrales salmón | Cuantificación de umbrales de nocividad | Montes et al. 2018, *Harmful Algae*, [10.1016/j.hal.2018.05.004](https://doi.org/10.1016/j.hal.2018.05.004) |
 | Chiloé 2016 (evento distinto) | Influencia del vertimiento de salmones muertos | Armijo et al. 2020, *MPB*, [10.1016/j.marpolbul.2019.110603](https://doi.org/10.1016/j.marpolbul.2019.110603) |
 
+**Nota S5 (16-dic-2026):** Mardones et al. (2021) y León-Muñoz et al. (2018) sitúan el evento de Reloncaví 2016 en el **verano austral 2016 (febrero–marzo)**, no en abril. La etiqueta histórica `reloncavi_2016`/“abril-2016” usada en C2/C4/S3 se conserva por trazabilidad; la fecha de referencia del backtest S4 se corrigió a 2016-03-01. Ver `reports/event_catalog.md`.
+
 ### Hallazgo que sostiene el ADR-08
 
 Mardones et al. (2021) concluye, textualmente en su abstract, que **"no hay correlación entre la magnitud de la mortalidad de peces y la abundancia de células algales, ni con la edad de los peces"**. Es la razón por la que el índice alerta sobre *riesgo* y no estima daño, y por la que el pricing paramétrico tiene basis risk estructural.
