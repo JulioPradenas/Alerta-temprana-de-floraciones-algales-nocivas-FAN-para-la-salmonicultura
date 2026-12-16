@@ -78,8 +78,13 @@ def climatology_doy(
     window: int = DAY_WINDOW,
     min_obs: int = MIN_OBS_DAILY,
     exclude_same_year: bool = True,
+    only_prior_years: bool = False,
 ) -> pd.DataFrame:
     """Mediana/MAD por día del año y año objetivo.
+
+    Con ``only_prior_years=True`` la línea base usa solo años estrictamente
+    anteriores al año objetivo (as-of). El valor por defecto mantiene el
+    leave-one-year-out retrospectivo de E3.
 
     Returns
     -------
@@ -107,7 +112,12 @@ def climatology_doy(
         bv_all = site_df[value_col].to_numpy(dtype="float64")
         for year, year_targets in site_targets.groupby("year", sort=False):
             year = int(year)
-            base_mask = by_all != year if exclude_same_year else np.ones_like(by_all, dtype=bool)
+            if only_prior_years:
+                base_mask = by_all < year
+            elif exclude_same_year:
+                base_mask = by_all != year
+            else:
+                base_mask = np.ones_like(by_all, dtype=bool)
             bd = bd_all[base_mask]
             bv = bv_all[base_mask]
             for doy, _ in year_targets.groupby("doy", sort=True):
@@ -141,6 +151,7 @@ def climatology_month(
     value_col: str = "log_chl",
     min_obs: int = MIN_OBS_MONTHLY,
     exclude_same_year: bool = True,
+    only_prior_years: bool = False,
 ) -> pd.DataFrame:
     """Mediana/MAD por mes calendario y año objetivo (para 300 m mensual)."""
     required = {site_col, date_col, value_col}
@@ -162,7 +173,12 @@ def climatology_month(
         bv_all = site_df[value_col].to_numpy(dtype="float64")
         for year, year_targets in site_targets.groupby("year", sort=False):
             year = int(year)
-            base_mask = by_all != year if exclude_same_year else np.ones_like(by_all, dtype=bool)
+            if only_prior_years:
+                base_mask = by_all < year
+            elif exclude_same_year:
+                base_mask = by_all != year
+            else:
+                base_mask = np.ones_like(by_all, dtype=bool)
             bm = bm_all[base_mask]
             bv = bv_all[base_mask]
             for month in sorted(year_targets["month"].unique()):

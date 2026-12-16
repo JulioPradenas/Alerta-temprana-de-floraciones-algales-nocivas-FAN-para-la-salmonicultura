@@ -1,0 +1,9 @@
+regla,eventos_evaluables,eventos_alertados,recall,n_sitio_semana_fuera_eventos,n_senales_fuera_eventos,tasa_senal_fuera_eventos
+indice_v0_alerta,2,0,0.0,8370,91,0.010872162485065711
+indice_v0_senal,2,1,0.5,8370,1208,0.14432497013142173
+clorofila_sola_alerta,2,0,0.0,8370,91,0.010872162485065711
+clorofila_sola_senal,2,1,0.5,8370,963,0.11505376344086021
+precursor_viento_calma,2,1,0.5,8370,369,0.04408602150537634
+precursor_radiacion_alta,2,0,0.0,8370,182,0.021744324970131422
+precursor_lluvia_baja,2,0,0.0,8370,676,0.08076463560334528
+precursor_estratificacion_alta,2,1,0.5,8370,3011,0.3597371565113501
