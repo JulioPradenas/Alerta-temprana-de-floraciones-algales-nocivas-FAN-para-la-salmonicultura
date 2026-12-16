@@ -267,7 +267,8 @@ campos escalares y las listas/diccionarios como JSON (`acs_json`,
 `centros_json`, `fuente_url_json`, `citas_json`) más `fragment_ids`.
 
 - **Estado:** borrador; `revision_humana=false` en las 3 filas. La extracción
-  LLM/golden set no se ejecutó (clave de Gemini vacía); ver `reports/llm_eval.md`.
+  LLM se ejecutó sobre un golden set de 20 fragmentos (F1=1,00 por campo, 0 campos
+  sin respaldo); ver `reports/llm_eval.md`. La revisión humana de las filas sigue pendiente.
 - **Validación:** `scripts/build_event_catalog.py` y
   `tests/test_event_catalog.py` exigen ≥20 fragmentos, una cita para cada campo
   con valor y que la cita sea un subtexto del fragmento.

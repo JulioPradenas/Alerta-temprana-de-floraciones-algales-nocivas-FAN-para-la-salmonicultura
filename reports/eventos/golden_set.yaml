@@ -1,0 +1,76 @@
+# Golden set S5 (E5.3): 20 fragmentos con etiquetas manuales (revisión humana pendiente).
+# Campos evaluados: taxon, fecha_inicio, fecha_fin, region, toneladas.
+# Los campos sin respaldo explícito en el fragmento se etiquetan null.
+# Fechas en ISO; si la fuente da un rango de meses, se usan primer/último día.
+fields:
+  - taxon
+  - fecha_inicio
+  - fecha_fin
+  - region
+  - toneladas
+fragments:
+  - fragment_id: F01
+    event_id: comau_2021
+    expected:
+      taxon: Heterosigma akashiwo
+      fecha_inicio: "2021-03-27"
+      fecha_fin: null
+      region: Los Lagos
+      toneladas: null
+  - fragment_id: F02
+    event_id: comau_2021
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: null, toneladas: null}
+  - fragment_id: F05
+    event_id: comau_2021
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: Los Lagos, toneladas: null}
+  - fragment_id: F06
+    event_id: comau_2021
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: Los Lagos, toneladas: 4312}
+  - fragment_id: F07
+    event_id: comau_2021
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: null, toneladas: null}
+  - fragment_id: F08
+    event_id: comau_2021
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: Los Lagos, toneladas: 4756}
+  - fragment_id: F09
+    event_id: comau_2021
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: Los Lagos, toneladas: null}
+  - fragment_id: F10
+    event_id: magallanes_2026
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: Magallanes, toneladas: null}
+  - fragment_id: F11
+    event_id: magallanes_2026
+    expected: {taxon: null, fecha_inicio: "2026-10-08", fecha_fin: null, region: null, toneladas: null}
+  - fragment_id: F12
+    event_id: magallanes_2026
+    expected: {taxon: Leptocylindrus minimus, fecha_inicio: null, fecha_fin: null, region: null, toneladas: 300}
+  - fragment_id: F14
+    event_id: magallanes_2026
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: Magallanes, toneladas: null}
+  - fragment_id: F15
+    event_id: magallanes_2026
+    expected: {taxon: null, fecha_inicio: "2026-10-08", fecha_fin: null, region: null, toneladas: null}
+  - fragment_id: F17
+    event_id: magallanes_2026
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: null, toneladas: null}
+  - fragment_id: F18
+    event_id: magallanes_2026
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: "2026-10-14", region: Magallanes, toneladas: null}
+  - fragment_id: F19
+    event_id: magallanes_2026
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: null, toneladas: 917.79}
+  - fragment_id: F24
+    event_id: reloncavi_2016
+    expected: {taxon: Pseudochattonella verruculosa, fecha_inicio: null, fecha_fin: null, region: null, toneladas: null}
+  - fragment_id: F26
+    event_id: reloncavi_2016
+    expected: {taxon: null, fecha_inicio: null, fecha_fin: null, region: null, toneladas: null}
+  - fragment_id: F28
+    event_id: reloncavi_2016
+    expected: {taxon: Pseudochattonella cf. verruculosa, fecha_inicio: "2016-02-01", fecha_fin: "2016-03-31", region: null, toneladas: null}
+  - fragment_id: F29
+    event_id: reloncavi_2016
+    expected: {taxon: Pseudochattonella cf. verruculosa, fecha_inicio: null, fecha_fin: null, region: null, toneladas: 40000}
+  - fragment_id: F30
+    event_id: reloncavi_2016
+    expected: {taxon: Pseudochattonella cf. verruculosa, fecha_inicio: null, fecha_fin: null, region: null, toneladas: null}

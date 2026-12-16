@@ -1,14 +1,16 @@
-# Catálogo de eventos FAN con citas verificables (S5, E5.1–E5.4 parcial)
+# Catálogo de eventos FAN con citas verificables (S5; E5.4 pendiente de revisión humana)
 
-**Fecha:** 16-dic-2026 · **Estado:** borrador curado y auditado; **revisión humana pendiente** (`revision_humana=false`) y **extracción LLM/golden set pendiente** porque `GEMINI_API_KEY` está vacía. No se presenta como catálogo publicado.
+**Fecha:** 16-dic-2026 · **Estado:** catálogo curado y auditado; **revisión humana pendiente** (`revision_humana=false`). El extractor LLM y su golden set ya fueron ejecutados (E5.2/E5.3); el catálogo de eventos sigue siendo una curaduría manual trazable y no se presenta como publicado.
 
 ## Entregables
 
 - Corpus: `reports/eventos/corpus.yaml` — **33 fragmentos** de **10 fuentes primarias** (SERNAPESCA, Mardones et al. 2021, León-Muñoz et al. 2018), con URL, fecha de publicación y texto transcrito.
 - Catálogo: `reports/eventos/event_catalog.yaml` — **3 eventos** con esquema Pydantic y cita por campo.
+- Golden set: `reports/eventos/golden_set.yaml` — **20 fragmentos con etiquetas manuales** (revisión humana pendiente) para 5 campos.
+- Extractor: `src/fan_risk/llm/` (Gemini 3.5 Flash Lite, JSON/Pydantic, citas obligatorias y reintentos) y `scripts/evaluate_llm.py`.
 - Parquet generado: `data/processed/event_catalog.parquet` (no versionado).
 - Validación: `scripts/build_event_catalog.py` exige al menos 20 fragmentos, una cita para cada campo con valor y que la cita aparezca en el texto del fragmento. Tests: `tests/test_event_catalog.py`.
-- Evaluación LLM: ver `reports/llm_eval.md` (no ejecutada).
+- Evaluación LLM: **F1 = 1,00** en `taxon`, `fecha_inicio`, `fecha_fin`, `region` y `toneladas`; 0 fallos y 0 campos sin respaldo. Detalle y predicciones en `reports/llm_eval.md` y `reports/eventos/llm_eval_predictions.json`.
 
 ## Eventos del catálogo
 
@@ -31,7 +33,7 @@ La etiqueta histórica `reloncavi_2016` / “abril-2016” de C2/C4/S3 se conser
 
 ## Límites y campos nulos
 
-- **Sin extracción LLM/golden set:** no hay clave de Gemini; no se midió F1 por campo. El catálogo es una curaduría manual con Pydantic, no una evaluación de un extractor LLM.
+- **Alcance de la evaluación LLM:** se evaluó extracción por fragmento con 20 casos; no se evaluó extracción automática de eventos completos ni la generación del catálogo. El catálogo de 3 eventos es una curaduría manual con Pydantic y citas.
 - **Sin revisión humana:** todas las filas llevan `revision_humana=false`. El catálogo no debe publicarse como definitivo hasta esa revisión.
 - **Campos nulos a propósito:** `comuna` no la informa la noticia para los 3 eventos; `fecha_fin` de Comau no está documentada en las notas; `celulas_max` de Comau/Magallanes no se encontró en las fuentes del corpus; `umbral_referencia` no se asigna evento por evento.
 - **Definiciones de tonelaje:** Reloncaví es biomasa perdida (>40.000 t, no tonelaje de mortalidad); Comau es mortalidad retirada al 25-abr (4.756 t); Magallanes es tonelaje de peces muertos cosechados (917,79 t). No son magnitudes estrictamente comparables.
@@ -41,7 +43,6 @@ La etiqueta histórica `reloncavi_2016` / “abril-2016” de C2/C4/S3 se conser
 
 ## Siguiente para completar E5
 
-1. Configurar `GEMINI_API_KEY` (o decidir un extractor local) y construir el golden set de 20–30 fragmentos etiquetados a mano.
-2. Implementar el extractor con prompt/schema Pydantic y reintentos; medir F1 por campo (fechas, números, región) con umbral ≥ 0,90 y cero campos sin respaldo.
-3. Revisión humana completa del catálogo y marcar `revision_humana=true`; recién entonces publicar `event_catalog.parquet` como definitivo.
-4. Si se quiere, corregir la etiqueta “abril-2016” en C2/C4/S3 o dejarla como etiqueta histórica con nota.
+1. Revisión humana completa del catálogo y marcar `revision_humana=true`; recién entonces publicar `event_catalog.parquet` como definitivo.
+2. Si se quiere, usar el extractor LLM validado para regenerar candidatos de eventos completos y compararlos con la curaduría manual.
+3. Si se quiere, corregir la etiqueta “abril-2016” en C2/C4/S3 o dejarla como etiqueta histórica con nota.
