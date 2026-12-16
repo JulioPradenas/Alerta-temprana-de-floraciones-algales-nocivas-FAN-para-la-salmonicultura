@@ -2,9 +2,11 @@
 
 **Tipo:** monitoreo / nowcast semanal de condiciones observadas. **No es alerta temprana validada.** El estudio de factibilidad S4 encontró 0/3 eventos evaluables con alerta en 7–14 días; ver [reports/backtest.md](backtest.md).
 
-**Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `bd6dae2793a320e6e3298ae44f667eadf850781d52b6a487fd76f49024d05292` · **Generado:** 2026-12-16 17:22 UTC.
+**Fuente CHL:** corte operativo con NRT 4 km; la serie histórica de casos usa MY 4 km as-of. El backtest de factibilidad sigue en MY.
 
-**Corte:** 2026-12-14 · **CHL 4 km hasta:** 2026-12-06 · **ERA5 hasta:** 2026-10-31 · **Física:** último dato 2026-10-31, latencia supuesta 60 días.
+**Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `8f1dc70497e0bdd7ddd91d18813170c0a682405e693eac2bbd498295ef1149bf` · **Generado:** 2026-12-16 18:03 UTC.
+
+**Corte:** 2026-12-14 · **CHL 4 km NRT hasta:** 2026-12-12 · **ERA5 hasta:** 2026-10-31 · **Física:** último dato 2026-10-31, latencia supuesta 60 días.
 
 ## Resumen
 
@@ -16,31 +18,31 @@
 
 | Centro | Evento | Rol | ACS | Estado CHL | z CHL | Cobertura | Semanas z≥2 |
 |---|---|---|---|---|---:|---:|---:|
-| 120155 | magallanes_2026 | caso | 43B | Anomalía moderada | 1.53 | 33% | 0 |
-| 120172 | magallanes_2026 | caso | 43B | Anomalía moderada | 1.53 | 33% | 0 |
-| 120151 | magallanes_2026 | caso | 43B | Anomalía moderada | 1.36 | 50% | 0 |
-| 120153 | magallanes_2026 | caso | 43A | Anomalía moderada | 1.27 | 56% | 0 |
-| 120171 | magallanes_2026 | caso | 43B | Anomalía moderada | 1.26 | 33% | 0 |
-| 120173 | magallanes_2026 | caso | 43A | Anomalía moderada | 1.25 | 33% | 0 |
-| 120181 | magallanes_2026 | caso | 43A | Anomalía moderada | 1.23 | 67% | 0 |
-| 120008 | magallanes_2026 | control | 44 | Sin anomalía | 0.82 | 17% | 0 |
-| 120054 | magallanes_2026 | control | 44 | Sin anomalía | 0.82 | 17% | 0 |
-| 103312 | comau_2021 | control | 16 | Sin anomalía | 0.38 | 50% | 0 |
-| 102077 | comau_2021 | caso | 17A | Sin anomalía | 0.37 | 25% | 0 |
-| 101293 | comau_2021 | caso | 17A | Sin anomalía | 0.34 | 33% | 0 |
-| 102013 | comau_2021 | caso | 17A | Sin anomalía | 0.31 | 33% | 0 |
-| 104187 | comau_2021 | control | 16 | Sin anomalía | 0.04 | 50% | 0 |
-| 100206 | reloncavi_2016 | control | 3A | Sin anomalía | 0.02 | 33% | 0 |
-| 102262 | reloncavi_2016 | caso | 2 | Sin anomalía | -0.12 | 50% | 0 |
-| 100124 | reloncavi_2016 | caso | 2 | Sin anomalía | -0.12 | 25% | 0 |
-| 103966 | reloncavi_2016 | caso | 2 | Sin anomalía | -0.13 | 100% | 0 |
+| 120155 | magallanes_2026 | caso | 43B | Anomalía fuerte | 3.48 | 33% | 1 |
+| 120172 | magallanes_2026 | caso | 43B | Anomalía fuerte | 3.48 | 33% | 1 |
+| 120151 | magallanes_2026 | caso | 43B | Anomalía fuerte | 3.27 | 50% | 1 |
+| 120173 | magallanes_2026 | caso | 43A | Anomalía fuerte | 3.19 | 33% | 1 |
+| 120171 | magallanes_2026 | caso | 43B | Anomalía fuerte | 3.11 | 33% | 1 |
+| 120153 | magallanes_2026 | caso | 43A | Anomalía fuerte | 3.04 | 56% | 1 |
+| 120181 | magallanes_2026 | caso | 43A | Anomalía fuerte | 2.66 | 67% | 1 |
+| 120008 | magallanes_2026 | control | 44 | Sin anomalía | 0.21 | 17% | 0 |
+| 120054 | magallanes_2026 | control | 44 | Sin anomalía | 0.21 | 17% | 0 |
+| 100124 | reloncavi_2016 | caso | 2 | Sin anomalía | -0.69 | 25% | 0 |
+| 103966 | reloncavi_2016 | caso | 2 | Sin anomalía | -0.72 | 100% | 0 |
+| 103312 | comau_2021 | control | 16 | Sin anomalía | -0.81 | 50% | 0 |
+| 104187 | comau_2021 | control | 16 | Sin anomalía | -0.92 | 50% | 0 |
+| 102262 | reloncavi_2016 | caso | 2 | Sin anomalía | -0.99 | 50% | 0 |
+| 100206 | reloncavi_2016 | control | 3A | Sin anomalía | -1.03 | 33% | 0 |
+| 102013 | comau_2021 | caso | 17A | Sin anomalía | -1.05 | 33% | 0 |
+| 101293 | comau_2021 | caso | 17A | Sin anomalía | -1.10 | 33% | 0 |
+| 102077 | comau_2021 | caso | 17A | Sin anomalía | -1.11 | 25% | 0 |
 | 100194 | reloncavi_2016 | control | 3A | Sin dato | — | 0% | 0 |
 | 102082 | comau_2021 | caso | 17A | Sin dato | — | 0% | 0 |
 | 102083 | comau_2021 | caso | 17A | Sin dato | — | 0% | 0 |
 
 ## Lectura
 
-Sitios con anomalía moderada o mayor: 120155 (magallanes_2026, caso, z=1.53); 120172 (magallanes_2026, caso, z=1.53); 120151 (magallanes_2026, caso, z=1.36); 120153 (magallanes_2026, caso, z=1.27); 120171 (magallanes_2026, caso, z=1.26); 120173 (magallanes_2026, caso, z=1.25); 120181 (magallanes_2026, caso, z=1.23). Las categorías son descriptivas y no constituyen una alerta temprana validada; el backtest as-of no cumplió el criterio de 7–14 días. El dashboard está en [reports/dashboard/index.html](dashboard/index.html).
+Sitios con anomalía moderada o mayor: 120155 (magallanes_2026, caso, z=3.48); 120172 (magallanes_2026, caso, z=3.48); 120151 (magallanes_2026, caso, z=3.27); 120173 (magallanes_2026, caso, z=3.19); 120171 (magallanes_2026, caso, z=3.11); 120153 (magallanes_2026, caso, z=3.04); 120181 (magallanes_2026, caso, z=2.66). Las categorías son descriptivas y no constituyen una alerta temprana validada; el backtest as-of no cumplió el criterio de 7–14 días. El dashboard está en [reports/dashboard/index.html](dashboard/index.html).
 
 ## Metodología
 

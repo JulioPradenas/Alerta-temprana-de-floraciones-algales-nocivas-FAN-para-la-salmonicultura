@@ -33,6 +33,7 @@ deben haber actualizado, como mínimo:
 
 - `data/processed/backtest_asof_site_week.parquet`
 - `data/processed/fact_site_day_4km.parquet`
+- `data/processed/fact_site_day_nrt_4km.parquet` (corte operativo NRT; si falta, se usa MY)
 - `data/processed/fact_atmosfera_site_day.parquet`
 - `data/processed/fact_physical_site_day.parquet`
 - `reports/backtest_asof_eventos.csv`
@@ -41,6 +42,26 @@ deben haber actualizado, como mínimo:
 
 Si esos archivos no se actualizaron, el monitor refleja el corte anterior. No debe
 presentarse como una lectura del día ni como alerta operacional.
+
+### Actualización del corte NRT (capa operativa)
+
+El corte vivo usa CHL 4 km NRT con latencia modelada de 2 días (1,96 medida). En un
+entorno con `.[sci,io]` (zarr<3, s3fs):
+
+```bash
+python scripts/ingest_nrt.py --start 2026-11-16 --end 2026-12-13
+PYTHONPATH=src .venv/bin/python scripts/build_site_day_4km.py \
+  --partitions-dir data/processed/chl_nrt_4km \
+  --start 2026-11-16 --end 2026-12-13 \
+  --out data/processed/fact_site_day_nrt_4km.parquet
+PYTHONPATH=src .venv/bin/python scripts/update_monitor_weekly.py
+```
+
+`update_monitor_weekly.py` detecta el snapshot NRT, lo regenera con
+`build_nrt_live_monitor.py` y luego reconstruye dashboard/boletín. Si no existe
+`fact_site_day_nrt_4km.parquet`, el dashboard cae a MY y lo indica en el encabezado.
+La ingesta NRT **no** está incluida en el ejecutable semanal; sigue siendo un paso de
+datos separado.
 
 ## Programación local (opcional)
 

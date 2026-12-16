@@ -112,6 +112,18 @@ def _event_catalog(path: str) -> dict[str, dict]:
         return {}
 
 
+def _latencia_medida(path: str, *, es_nrt: bool) -> float:
+    """Latencia observada del CSV C3; si falta, usa el valor del protocolo."""
+    default = 2.0 if es_nrt else 8.0
+    try:
+        data = pd.read_csv(path)
+        prefijo = "NRT diario 4 km" if es_nrt else "MY diario 4 km"
+        fila = data.loc[data["feed"].astype(str).str.startswith(prefijo)].iloc[0]
+        return float(fila["latencia_observada_dias"])
+    except Exception:  # noqa: BLE001 - evidencia opcional para el dashboard
+        return default
+
+
 def _max_date(path: str, col: str = "date") -> pd.Timestamp | None:
     try:
         if not Path(path).exists():
@@ -372,8 +384,14 @@ def _backtest_card(events: pd.DataFrame, n_eval: int, n_alert: int) -> str:
     )
 
 
-def _freshness(latest: pd.DataFrame, args: argparse.Namespace) -> str:
-    chl_date = _max_date(args.chl_daily)
+def _freshness(
+    latest: pd.DataFrame,
+    args: argparse.Namespace,
+    *,
+    chl_label: str,
+    chl_latency: float,
+    chl_date: pd.Timestamp | None,
+) -> str:
     era_date = _max_date(args.era5_daily)
     phy_date = _max_date(args.physical_daily)
     chl_ok = int(latest["z_chl"].notna().sum())
@@ -381,8 +399,10 @@ def _freshness(latest: pd.DataFrame, args: argparse.Namespace) -> str:
     phy_ok = int(latest["stratification_z"].notna().sum()) if "stratification_z" in latest else 0
     return (
         "<ul>"
-        f"<li><strong>CHL 4 km MY:</strong> último dato {chl_date.date() if chl_date is not None else '—'}; "
-        f"{chl_ok}/{len(latest)} sitios con z válido. Latencia modelada: 8 días.</li>"
+        f"<li><strong>{html.escape(chl_label)}:</strong> último dato "
+        f"{chl_date.date() if chl_date is not None else '—'}; "
+        f"{chl_ok}/{len(latest)} sitios con z válido. Latencia medida: "
+        f"{chl_latency:.2f} días.</li>"
         f"<li><strong>ERA5:</strong> último dato {era_date.date() if era_date is not None else '—'}; "
         f"{era_ok}/{len(latest)} sitios con z de viento en la ventana. Latencia modelada: 5 días.</li>"
         f"<li><strong>Física GLORYS:</strong> último dato {phy_date.date() if phy_date is not None else '—'}; "
@@ -450,6 +470,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--config", default="config/asof_v0.yaml")
     parser.add_argument("--event-catalog", default="reports/eventos/event_catalog.yaml")
     parser.add_argument("--protocol", default="docs/protocolo_monitoreo.md")
+    parser.add_argument("--live-asof", default="data/processed/monitor_live_nrt_site_week.parquet")
+    parser.add_argument("--latency-csv", default="reports/spike/C3_latency.csv")
     parser.add_argument("--chl-daily", default="data/processed/fact_site_day_4km.parquet")
     parser.add_argument("--era5-daily", default="data/processed/fact_atmosfera_site_day.parquet")
     parser.add_argument("--physical-daily", default="data/processed/fact_physical_site_day.parquet")
@@ -461,7 +483,24 @@ def main(argv: list[str]) -> int:
     sites = site_metadata(pd.read_csv(args.sites))
     asof = pd.read_parquet(args.asof)
     asof["week_start"] = pd.to_datetime(asof["week_start"])
-    latest = latest_monitor_week(asof, sites)
+    live_path = Path(args.live_asof)
+    live = pd.read_parquet(live_path) if live_path.exists() else None
+    if live is not None:
+        live["week_start"] = pd.to_datetime(live["week_start"])
+        latest = latest_monitor_week(live, sites)
+        chl_label = "CHL 4 km NRT"
+        chl_latency = _latencia_medida(args.latency_csv, es_nrt=True)
+        chl_date = pd.to_datetime(latest["cutoff_chl_4km"]).max()
+        chl_note = (
+            "corte operativo con NRT 4 km; la serie histórica de casos usa MY 4 km "
+            "as-of. El backtest de factibilidad sigue en MY."
+        )
+    else:
+        latest = latest_monitor_week(asof, sites)
+        chl_label = "CHL 4 km MY"
+        chl_latency = _latencia_medida(args.latency_csv, es_nrt=False)
+        chl_date = _max_date(args.chl_daily)
+        chl_note = "corte con MY 4 km; sin snapshot NRT disponible para el modo operativo."
     week = pd.Timestamp(latest["week_start"].iloc[0])
     Path(args.out_data).parent.mkdir(parents=True, exist_ok=True)
     latest.to_parquet(args.out_data, index=False)
@@ -497,12 +536,17 @@ def main(argv: list[str]) -> int:
         )
     )
     backtest = _backtest_card(events, n_eval, n_alert)
-    fresh = _freshness(latest, args)
+    fresh = _freshness(
+        latest,
+        args,
+        chl_label=chl_label,
+        chl_latency=chl_latency,
+        chl_date=chl_date,
+    )
     cases = _case_section(asof, cfg["events"], catalog)
     table_html = _latest_table(latest)
     acs_html = _acs_table(latest)
     generated = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
-    chl_date = _max_date(args.chl_daily)
     era_date = _max_date(args.era5_daily)
     phy_date = _max_date(args.physical_daily)
     moderados = latest[
@@ -534,11 +578,12 @@ def main(argv: list[str]) -> int:
 <h1>Monitor semanal FAN</h1>
 <div class="badge">Monitoreo / nowcast semanal · no es alerta temprana validada</div>
 <p class="sub">Corte as-of <strong>$week</strong>. Este tablero describe condiciones observadas de clorofila y su frescura en los 21 centros C4. El estudio de factibilidad S4 encontró <strong>0/3 eventos evaluables con alerta en 7–14 días</strong>: el producto se presenta como monitor semanal, no como sistema de alerta temprana. <a href="../backtest.md">Ver informe de factibilidad</a>.</p>
+<p class="note">$chl_note</p>
 
 <div class="cards">
   <div class="card"><div class="k">Centros C4</div><div class="v">$n_sites</div><div class="s">casos + controles</div></div>
   <div class="card"><div class="k">Emisión as-of</div><div class="v">$week_short</div><div class="s">corte semanal</div></div>
-  <div class="card"><div class="k">CHL 4 km hasta</div><div class="v">$chl_short</div><div class="s">latencia modelada 8 d</div></div>
+  <div class="card"><div class="k">$chl_label hasta</div><div class="v">$chl_short</div><div class="s">latencia medida $chl_latency d</div></div>
   <div class="card"><div class="k">Estado CHL</div><div class="v">$count_moderate</div><div class="s">sitios con anomalía moderada o mayor</div></div>
 </div>
 
@@ -621,6 +666,9 @@ $backtest
         n_sites=len(latest),
         chl_short=chl_date.strftime("%Y-%m-%d") if chl_date is not None else "—",
         chl_date=chl_date.strftime("%Y-%m-%d") if chl_date is not None else "—",
+        chl_label=chl_label,
+        chl_latency=f"{chl_latency:.2f}",
+        chl_note=chl_note,
         era_date=era_date.strftime("%Y-%m-%d") if era_date is not None else "—",
         count_moderate=counts["anomalia_moderada"]
         + counts["anomalia_fuerte"]
@@ -644,9 +692,11 @@ $backtest
 
 **Tipo:** monitoreo / nowcast semanal de condiciones observadas. **No es alerta temprana validada.** El estudio de factibilidad S4 encontró {n_alert}/{n_eval} eventos evaluables con alerta en 7–14 días; ver [reports/backtest.md](backtest.md).
 
+**Fuente CHL:** {chl_note}
+
 **Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `{protocol_sha}` · **Generado:** {generated}.
 
-**Corte:** {week.strftime("%Y-%m-%d")} · **CHL 4 km hasta:** {chl_date.strftime("%Y-%m-%d") if chl_date is not None else "—"} · **ERA5 hasta:** {era_date.strftime("%Y-%m-%d") if era_date is not None else "—"} · **Física:** último dato {phy_date.strftime("%Y-%m-%d") if phy_date is not None else "—"}, latencia supuesta 60 días.
+**Corte:** {week.strftime("%Y-%m-%d")} · **{chl_label} hasta:** {chl_date.strftime("%Y-%m-%d") if chl_date is not None else "—"} · **ERA5 hasta:** {era_date.strftime("%Y-%m-%d") if era_date is not None else "—"} · **Física:** último dato {phy_date.strftime("%Y-%m-%d") if phy_date is not None else "—"}, latencia supuesta 60 días.
 
 ## Resumen
 

@@ -1,5 +1,7 @@
 # Monitor semanal de floraciones algales nocivas para la salmonicultura chilena
 
+> **Actualización operativa posterior (16-dic-2026):** el corte vivo del monitor usa CHL 4 km NRT (latencia medida 1,96 días; corte 2026-12-12) y muestra 7 anomalías fuertes; la serie histórica y el backtest de este informe siguen en MY. Ver `reports/operacion_nrt.md`.
+
 **Informe técnico · versión 1.0.0 · 16-dic-2026**
 
 **Autor:** Julio Pradenas · **Licencia:** MIT (código) / CC-BY-4.0 (contenido) · **Repositorio:** <https://github.com/JulioPradenas/fan-salmonicultura-chile>
@@ -33,13 +35,13 @@ Fuera de alcance: alerta oficial, predicción de pérdidas, clasificación de es
 
 | Fuente | Uso | Resolución / cadencia | Latencia modelada |
 |---|---|---|---|
-| Copernicus Marine CHL 4 km MY/NRT | Variable primaria del monitor y backtest | 4 km diario | ~8 días (MY) |
+| Copernicus Marine CHL 4 km MY/NRT | Variable primaria del monitor y backtest | 4 km diario | ~8 días (MY); ~2 días (NRT, corte operativo) |
 | Copernicus Marine CHL 300 m MY | Contexto retrospectivo de casos; no entra al barrido semanal | 300 m mensual | ~2 meses |
 | ERA5 / ERA5T | Viento, radiación, lluvia, temperatura | 0,25° diario | 5 días |
 | GLORYS12V1 / PHY ANFC | Física 0–20 m y estratificación | Modelo | 60 días asumidos (supuesto) |
 | SUBPESCA / SERNAPESCA | Centros, ACS, noticias de eventos | — | — |
 
-La resolución importa. Los canales de Los Lagos miden típicamente 1–4 km de ancho: el producto de 4 km puede contener un canal en un píxel o no verlo; el de 300 m mensual tiene mejor resolución espacial pero llega demasiado tarde para un barrido semanal. El backtest histórico usa MY para no confundir la latencia operativa con la de NRT; el NRT solo podría servir para 2026 en adelante y no valida 2016 ni 2021.
+La resolución importa. Los canales de Los Lagos miden típicamente 1–4 km de ancho: el producto de 4 km puede contener un canal en un píxel o no verlo; el de 300 m mensual tiene mejor resolución espacial pero llega demasiado tarde para un barrido semanal. El backtest histórico usa MY para no confundir la latencia operativa con la de NRT; el NRT se usa para el corte operativo desde 2026 y no valida 2016 ni 2021.
 
 Los datos procesados no se versionan por tamaño; el repositorio versiona scripts, protocolos, catálogo de sitios, resultados agregados y salidas del monitor. La descarga y la ingesta se documentan en `docs/fuentes.md` y `reports/s2_ingesta.md`.
 

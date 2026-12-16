@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-16T17:22:09+00:00",
+  "generated_at": "2026-12-16T18:03:52+00:00",
   "emision": "2026-12-14",
-  "generated_label": "2026-12-16 17:22 UTC",
-  "protocol_version": "1.0",
-  "protocol_sha256": "bd6dae2793a320e6e3298ae44f667eadf850781d52b6a487fd76f49024d05292",
+  "generated_label": "2026-12-16 18:03 UTC",
+  "protocol_version": "1.1",
+  "protocol_sha256": "8f1dc70497e0bdd7ddd91d18813170c0a682405e693eac2bbd498295ef1149bf",
+  "chl_source": "CHL 4 km NRT",
   "checks": {
     "dashboard_hash": true,
     "bulletin_hash": true,
@@ -15,15 +16,15 @@
   "artifacts": {
     "dashboard": {
       "path": "reports/dashboard/index.html",
-      "sha256": "a4cfe01086726cf921c48812ffcbc57f651d813b51ae15d6ab390d563eb07621"
+      "sha256": "d8ec5d42a49d57279875454dd08bd98b894940eb5567d6d5f7517c47f6fa82d8"
     },
     "bulletin": {
       "path": "reports/monitor_semanal.md",
-      "sha256": "2dc81b6b89d6c7685b91f0746ae6a605a23e6a9dfce5ef652ce963d346c080e9"
+      "sha256": "4e65d6382bc26e308125e0ba51f3b500c24d1cc8cf0219d7f19b74b85fd12d8e"
     },
     "latest_site": {
       "path": "data/processed/monitor_latest_site.parquet",
-      "sha256": "eb8eb0980052328562ce9466130b764e77b681b2dd077ac1133c9bc683a75625"
+      "sha256": "b89913b2cb1d160cf97ab847b9fb7cd211c6bed06162b4d355a759109b6a5f39"
     }
   }
 }

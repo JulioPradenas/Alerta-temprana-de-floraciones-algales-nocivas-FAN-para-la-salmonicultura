@@ -1,6 +1,6 @@
 # Protocolo del Monitor semanal FAN (pivote S4)
 
-**Versión:** 1.0 · **Fecha:** 16-dic-2026 · **Estado:** vigente
+**Versión:** 1.1 · **Fecha:** 16-dic-2026 · **Estado:** vigente
 
 > Sustituye al borrador de alerta temprana (`docs/protocolo_piloto.md`), que no se publica ni ejecuta tras el no-go de S4. El pivote está motivado en `reports/s4_decision.md`: el backtest as-of dio 0/3 eventos con alerta en 7–14 días.
 
@@ -16,14 +16,15 @@ No se estima pérdida esperada, no se clasifica especie ni toxicidad, no se iden
 - **Cadencia:** semanal; emisión los lunes.
 - **Corte as-of:** cada emisión usa solo observaciones cuyo `valid_time + latencia ≤ week_start`.
 - **Latencias del monitor:**
-  - CHL 4 km MY: **8 días** (medido ~8,96 en C3).
+  - CHL 4 km NRT: **≤ 2 días** observados (1,96 en C3, medido 2026-12-14); alimenta el corte operativo cuando hay datos recientes.
+  - CHL 4 km MY: **~8,96 días** observados; se conserva para el backtest histórico y como fallback si no hay NRT.
   - ERA5/ERA5T: **5 días** (ADR-04).
   - Física GLORYS: **60 días** (supuesto conservador; ADR-04 no lo fija).
 - **CHL 300 m:** no entra al barrido semanal por su latencia ~2 meses; se usa como contexto retrospectivo en casos y estudio de factibilidad.
 
 ## 3. Variables y estados
 
-- **Variable primaria:** `z_chl` = anomalía robusta de `log10(CHL 4 km + 0,1)` contra climatología de años anteriores (ventana ±15 d, mediana/MAD, piso 0,25), con ventana móvil de 7 días terminando en el corte. Sin imputación.
+- **Variable primaria:** `z_chl` = anomalía robusta de `log10(CHL 4 km + 0,1)` contra climatología de años anteriores (ventana ±15 d, mediana/MAD, piso 0,25), con ventana móvil de 7 días terminando en el corte. Sin imputación. El corte operativo usa NRT; la serie histórica de casos y el backtest de factibilidad usan MY.
 - **Estados descriptivos del último corte** (no alerta operativa):
   - `sin_dato`: cobertura < 0,15 o `z_chl` ausente.
   - `sin_anomalia`: `z_chl < 1`.
@@ -35,12 +36,15 @@ No se estima pérdida esperada, no se clasifica especie ni toxicidad, no se iden
 
 ## 4. Producto y actualización
 
-1. `scripts/build_monitor_dashboard.py` lee `data/processed/backtest_asof_site_week.parquet` y genera:
+1. La ingesta operativa usa `scripts/ingest_nrt.py` (NRT 4 km diario) y `scripts/build_site_day_4km.py`; `scripts/build_nrt_live_monitor.py` construye el corte NRT y `scripts/build_monitor_dashboard.py` lo usa si está disponible.
+2. `scripts/update_monitor_weekly.py` ejecuta el corte NRT (si existe), el build y las validaciones.
+3. `scripts/build_monitor_dashboard.py` lee `data/processed/backtest_asof_site_week.parquet` y genera:
    - `reports/dashboard/index.html` (mapa, barrido de 21 centros, casos históricos, estudio de factibilidad);
+   - `reports/monitor_weekly_manifest.json` (hashes, protocolo y fuente CHL);
    - `reports/monitor_semanal.md` (boletín semanal);
    - `data/processed/monitor_latest_site.parquet` (último corte por sitio).
-2. El monitor describe **condiciones observadas con retraso**. No emite predicciones a 7–14 días ni constituye alerta oficial.
-3. Los cambios de definición o de umbral generan una versión nueva del protocolo y un changelog; no se reescriben salidas pasadas.
+4. El monitor describe **condiciones observadas con retraso**. No emite predicciones a 7–14 días ni constituye alerta oficial.
+5. Los cambios de definición o de umbral generan una versión nueva del protocolo y un changelog; no se reescriben salidas pasadas.
 
 ## 5. Resultado de factibilidad y qué no se afirma
 
@@ -66,3 +70,4 @@ No se estima pérdida esperada, no se clasifica especie ni toxicidad, no se iden
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 16-dic-2026 | Pivote desde el borrador de alerta temprana: monitor semanal y estudio de factibilidad con resultado negativo. |
+| 1.1 | 16-dic-2026 | Capa operativa con CHL 4 km NRT (latencia observada 1,96 d) y MY para backtest/fallback; hash del protocolo y manifiesto de ejecución. |

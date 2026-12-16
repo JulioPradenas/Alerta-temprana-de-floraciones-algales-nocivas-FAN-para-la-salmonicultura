@@ -1,5 +1,7 @@
 # S6 — Producto: dashboard v1 y boletín semanal automatizado
 
+> **Actualización operativa posterior (16-dic-2026):** el corte vivo del monitor usa CHL 4 km NRT (latencia medida 1,96 d), con corte 2026-12-12 y 7 anomalías fuertes en Magallanes; el backtest y las cifras de este informe siguen usando MY 4 km. Ver `reports/operacion_nrt.md`.
+
 **Fecha:** 16-dic-2026 · **Estado:** E6.1 y E6.2 implementados (automatización local); E6.3 (API) no se implementa por ser P2.
 
 ## Entregables
