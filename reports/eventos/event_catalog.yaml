@@ -1,0 +1,176 @@
+# Catálogo de eventos FAN — borrador curado con citas verificables (S5, ADR-06).
+# revision_humana=false: queda pendiente la revisión humana antes de publicar.
+# La extracción con LLM/golden set no se ejecutó porque GEMINI_API_KEY está vacía.
+events:
+  - event_id: reloncavi_2016
+    taxon: Pseudochattonella verruculosa
+    tipo: mortalidad
+    fecha_inicio: "2016-02-01"
+    fecha_fin: "2016-03-31"
+    precision_fecha: mes
+    region: Los Lagos
+    comuna: null
+    acs: ["2"]
+    centros: []
+    toneladas: 40000
+    definicion_toneladas: biomasa_afectada
+    celulas_max: 20000
+    umbral_referencia: null
+    fuente_url:
+      - "https://pubmed.ncbi.nlm.nih.gov/33421787/"
+      - "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777999/"
+      - "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-preventiva-ante-deteccion-de-microalgas-en-el-seno-de/"
+      - "https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/"
+    cita_verbatim: >-
+      The dictyochophyte microalga Pseudochattonella verruculosa was responsible for the largest farmed fish
+      mortality ever recorded in the world, with losses for the Chilean salmon industry amounting to US$ 800 M in
+      austral summer 2016.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F24
+        cita: "Pseudochattonella verruculosa"
+      tipo:
+        fragment_id: F24
+        cita: "farmed fish mortality"
+      fecha_inicio:
+        fragment_id: F28
+        cita: "during the 2016 austral summer (February-March)"
+      fecha_fin:
+        fragment_id: F28
+        cita: "during the 2016 austral summer (February-March)"
+      precision_fecha:
+        fragment_id: F28
+        cita: "during the 2016 austral summer (February-March)"
+      region:
+        fragment_id: F33
+        cita: "Sernapesca Los Lagos"
+      acs:
+        fragment_id: F32
+        cita: "Agrupación de Concesiones de Salmónidos (ACS) N°2"
+      toneladas:
+        fragment_id: F29
+        cita: ">40,000 tons of biomass lost"
+      definicion_toneladas:
+        fragment_id: F29
+        cita: ">40,000 tons of biomass lost"
+      celulas_max:
+        fragment_id: F26
+        cita: "7000-20,000 cells mL-1"
+
+  - event_id: comau_2021
+    taxon: Heterosigma akashiwo
+    tipo: mortalidad
+    fecha_inicio: "2021-03-27"
+    fecha_fin: null
+    precision_fecha: periodo
+    region: Los Lagos
+    comuna: null
+    acs: ["17A"]
+    centros:
+      - Loncochalgua
+      - Leptepu
+      - Porcelana
+      - Cascada
+      - Antepulli
+      - Caleta Soledad
+    toneladas: 4756
+    definicion_toneladas: retiradas
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sernapesca-informa-contingencia-por-floraciones-algales-nocivas-fan-en-la-acs-17a-de-la/"
+      - "https://www.sernapesca.cl/noticias/sernapesca-continua-fiscalizacion-por-contingencia-fan-en-los-lagos-97-de-la-mortalidad-ha/"
+      - "https://www.sernapesca.cl/noticias/sernapesca-mantuvo-monitoreo-durante-el-fin-de-semana-y-no-se-presentaron-nuevos-eventos-de/"
+    cita_verbatim: >-
+      El Servicio Nacional de Pesca y Acuicultura informa que entre el 27 de marzo y el 1 de abril de 2021,
+      6 centros de cultivos de salmónidos (Loncochalgua, Leptepu, Porcelana, Cascada, Antepulli y Caleta Soledad),
+      ubicados en la Agrupación de Concesiones (ACS) 17A de la región de Los Lagos, han activado sus planes de
+      contingencias debido a la presencia de la microalga Heterosigma akashiwo.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F01
+        cita: "Heterosigma akashiwo"
+      tipo:
+        fragment_id: F02
+        cita: "planes de acción ante mortalidad masivas"
+      fecha_inicio:
+        fragment_id: F01
+        cita: "entre el 27 de marzo y el 1 de abril de 2021"
+      precision_fecha:
+        fragment_id: F01
+        cita: "entre el 27 de marzo y el 1 de abril de 2021"
+      region:
+        fragment_id: F01
+        cita: "región de Los Lagos"
+      acs:
+        fragment_id: F01
+        cita: "Agrupación de Concesiones (ACS) 17A"
+      centros:
+        fragment_id: F01
+        cita: "Loncochalgua, Leptepu, Porcelana, Cascada, Antepulli y Caleta Soledad"
+      toneladas:
+        fragment_id: F08
+        cita: "Al día 25 de abril, la mortalidad retirada en la región de Los Lagos fue de 4.756 toneladas, equivalente al 99% de la mortalidad total en la zona afectada, correspondiente a la agrupación de concesiones de salmónidos (ACS) 17A."
+      definicion_toneladas:
+        fragment_id: F08
+        cita: "mortalidad retirada"
+
+  - event_id: magallanes_2026
+    taxon: Leptocylindrus minimus
+    tipo: mortalidad
+    fecha_inicio: "2026-10-08"
+    fecha_fin: "2026-10-14"
+    precision_fecha: dia
+    region: Magallanes
+    comuna: null
+    acs: ["43A", "43B"]
+    centros:
+      - "Taraba 7 (Código 120172)"
+      - "Taraba 8 (Código 120155)"
+    toneladas: 917.79
+    definicion_toneladas: mortalidad_estimada
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sernapesca-informo-activacion-de-planes-de-contingencia-por-floracion-algal-nociva-en-la-region-de-magallanes/"
+      - "https://www.sernapesca.cl/noticias/sernapesca-fiscaliza-el-manejo-y-traslado-de-mortalidades-asociadas-a-evento-de-floracion-algal-en-centros-de-cultivo-de-magallanes/"
+      - "https://www.sernapesca.cl/noticias/sernapesca-informo-el-termino-de-la-contingencia-de-mortalidades-masivas-por-fan-en-magallanes/"
+    cita_verbatim: >-
+      El evento generó un total de 917,79 toneladas de peces muertos, los que fueron cosechados en su totalidad.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F12
+        cita: "Leptocylindrus minimus"
+      tipo:
+        fragment_id: F10
+        cita: "mortalidad masiva"
+      fecha_inicio:
+        fragment_id: F11
+        cita: "hoy 08 de octubre"
+      fecha_fin:
+        fragment_id: F18
+        cita: "Miércoles 14 de Octubre, 2026"
+      precision_fecha:
+        fragment_id: F18
+        cita: "Miércoles 14 de Octubre, 2026"
+      region:
+        fragment_id: F10
+        cita: "región de Magallanes"
+      acs:
+        fragment_id: F14
+        cita: "Agrupaciones de Concesiones de Salmónidos (ACS) 43 A y 43 B"
+      centros:
+        fragment_id: F13
+        cita: "En el centro de cultivo Taraba 7 (Código 120172) se ha informado, hasta el momento, una mortalidad estimada de 200 toneladas, mientras que en el centro de cultivo Taraba 8 (Código 120155) la mortalidad informada se estima en 100 toneladas."
+      toneladas:
+        fragment_id: F19
+        cita: "El evento generó un total de 917,79 toneladas de peces muertos, los que fueron cosechados en su totalidad."
+      definicion_toneladas:
+        fragment_id: F19
+        cita: "toneladas de peces muertos"

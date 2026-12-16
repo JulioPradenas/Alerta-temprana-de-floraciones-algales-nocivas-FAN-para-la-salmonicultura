@@ -26,18 +26,18 @@
 
 ## Eventos
 
-Ventana primaria: alerta entre **7 y 14 días antes** de la fecha de evento. La fecha exacta se toma de SERNAPESCA para Comau (2-abr-2021) y Magallanes (9-oct-2026) con `date_exact=true`; para Reloncaví solo se documenta abril-2016 y se usa el 15-abr como referencia (`date_exact=false`).
+Ventana primaria: alerta entre **7 y 14 días antes** de la fecha de evento. La fecha exacta se toma de SERNAPESCA para Comau (2-abr-2021) y Magallanes (9-oct-2026) con `date_exact=true`; para Reloncaví, Mardones (2021) y León-Muñoz (2018) sitúan el evento en el **verano austral 2016 (febrero–marzo)** y se usa el 1-mar como referencia (`date_exact=false`). La fecha anterior de abril-2016 queda corregida por el catálogo S5 (`reports/eventos/event_catalog.yaml`).
 
 | Evento | Fecha | Emisiones en ventana | Evaluable | Casos evaluables | Casos alertados | Lead time | Alerta en 0–30 d |
 |---|---|---:|---|---:|---:|---:|---|
-| Reloncaví 2016 | 2016-04-15 | 1 | sí | 3 de 3 | 0 | — | no |
+| Reloncaví 2016 | 2016-03-01 | 1 | sí | 3 de 3 | 0 | — | no |
 | Comau 2021 | 2021-04-02 | 1 | sí | 3 de 5 | 0 | — | no |
 | Magallanes 2026 | 2026-10-09 | 1 | sí | 7 de 7 | 0 | — | **sí, 4 días antes** |
 
-- **Reloncaví 2016:** ahora evaluable con la línea base 2011–2015. En la emisión de la ventana (2016-04-04, lead 11) los 3 casos tienen `z_chl` entre −0,53 y 0,25; los controles con dato son 0,19 y el control 100194 es `sin_dato` por cobertura 0. No hubo alerta ni vigilancia. En el conjunto de emisiones de marzo–abril de 2016 el máximo de `z_chl` en casos fue 1,09 (emisión 2016-03-14, `vigilancia`), así que la conclusión de “sin alerta” no depende de un único lunes.
+- **Reloncaví 2016:** ahora evaluable con la línea base 2011–2015. En la emisión de la ventana (2016-02-22, lead 8) los 3 casos tienen `z_chl` entre 0,22 y 0,40; el control con dato es 0,38 y el control 100194 es `sin_dato` por cobertura 0. No hubo alerta ni vigilancia. En enero–marzo de 2016 el máximo de `z_chl` en casos fue **1,99** (emisión 2016-01-11), por debajo de 2; el primer cruce de `z ≥ 2` en casos de Reloncaví aparece en mayo–junio de 2016, después del evento. La conclusión de “sin alerta en la ventana” no depende de un único lunes.
 - **Comau 2021:** 3 de 5 casos con dato, `z_chl` máximo 0,84; los otros 2 son `sin_dato` por cobertura 0. Sin alerta, vigilancia ni señal previa en 30 días.
 - **Magallanes 2026:** en la ventana los 7 casos tienen `z_chl` entre 2,18 y 3,75 y `risk_level=vigilancia`; no es `alerta` porque solo hay una semana con `z_chl ≥ 2` y la regla exige dos consecutivas. Los controles quedan normales. La semana siguiente (emisión 2026-10-05) los 7 casos pasan a `alerta`: **4 días antes** del evento. La señal fuerte existía a 11 días, pero la persistencia de 2 semanas impidió el nivel Alerta en la ventana primaria.
-- **Racha de alertas as-of:** hay 213 alertas en la tabla as-of (2016: 80; 2017–2025: 91; 2026: 42). De las de 2016, 75 pertenecen a sitios del grupo Magallanes 2026 y 5 a Reloncaví 2016; no son la alerta de la ventana del evento de abril. Las 91 de 2017–2025 son las que cuentan para la carga fuera de eventos.
+- **Racha de alertas as-of:** hay 213 alertas en la tabla as-of (2016: 80; 2017–2025: 91; 2026: 42). De las de 2016, 75 pertenecen a sitios del grupo Magallanes 2026 y 5 a Reloncaví 2016; no son la alerta de la ventana del evento de febrero–marzo. Las 91 de 2017–2025 son las que cuentan para la carga fuera de eventos.
 
 ## Métricas
 
@@ -72,7 +72,7 @@ Lectura:
 
 ## Límites
 
-- **2016 depende de una fecha supuesta** (15-abr; solo se documenta abril-2016). Aun ampliando a todas las emisiones de marzo–abril, ningún caso supera z=1,09, pero la fecha exacta de mortalidad no está verificada.
+- **2016 depende de una fecha aproximada:** las fuentes sitúan el evento en febrero–marzo de 2016 y se usa el 1-mar como referencia. En enero–marzo ningún caso supera z=1,99; el primer cruce de z≥2 aparece en mayo–junio. La fecha exacta de mortalidad no está verificada.
 - **Historia 2011–2015:** solo se extendió CHL 4 km. Para 2016 no hay `wind_z`, `ssrd_z`, `tp7d_z` ni `stratification_z` as-of; el índice Alerta no los necesita, pero la comparación de precursores en 2016 no es posible.
 - **Latencia física de 60 días:** supuesto no medido; no afecta el nivel Alerta (solo CHL), pero afecta vigilancia/precursores. Hay que medirla o usar PHY para el período reciente.
 - **Sin 300 m en el as-of:** el índice v0 no usa `z_chl_300m`; el producto mensual llega con ~2 meses y no es apto para alerta temprana. Es análisis retrospectivo (S7).
