@@ -6,8 +6,9 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![CI](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml/badge.svg)](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
+[![Release](https://img.shields.io/badge/release-v1.0.0-green)](https://github.com/JulioPradenas/fan-salmonicultura-chile/releases/tag/v1.0)
 
-> **Estado (16-dic-2026):** S0–S3 cerrados, S4 ejecutado y S5 cerrado. El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo curado con citas; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos (`reports/llm_eval.md`); **revisión humana confirmada** por el usuario el 16-dic-2026 (`revision_humana=true`). S6: dashboard v1, boletín con hash del protocolo y automatización local con `scripts/update_monitor_weekly.py`; API E6.3 omitida (P2). Ver [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md), [catálogo de eventos](reports/event_catalog.md) y [entrega S6](reports/s6_entrega.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
+> **Estado (16-dic-2026, v1.0.0):** S0–S6 cerrados; S8 cerrado con **release v1.0.0** (video P1 con guion pendiente de grabación). El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo curado con citas; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos; **revisión humana confirmada** por el usuario el 16-dic-2026 (`revision_humana=true`). S6: dashboard v1, boletín con hash del protocolo y automatización local con `scripts/update_monitor_weekly.py`; API E6.3 omitida (P2). S7 (pricing) queda exploratorio/recortado. Ver [informe técnico](reports/informe_tecnico.md), [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md), [catálogo de eventos](reports/event_catalog.md), [entrega S6](reports/s6_entrega.md), [cierre S8](reports/s8_entrega.md) y [changelog](CHANGELOG.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 
@@ -128,10 +129,11 @@ SERNAPESCA publica límites referenciales de nocividad por especie, en cél/mL, 
 
 ## Estructura del repositorio
 
-Lo que existe hoy tras el pivote S4:
+Lo que existe en la release v1.0.0:
 
 ```
 ├── PLAN.md                      ✅ Plan completo (v2.1), con la evidencia verificada
+├── CHANGELOG.md                 ✅ Release v1.0.0 y limitaciones conocidas
 ├── docs/
 │   ├── backlog.md               ✅ 8 épicas, 38 tickets, ruta crítica y avance S1
 │   ├── protocolo_spike.md       ✅ Criterios C1–C4 y checklist del spike (S0)
@@ -148,6 +150,11 @@ Lo que existe hoy tras el pivote S4:
 │   ├── dashboard/index.html     ✅ Dashboard v1 de monitoreo
 │   ├── monitor_weekly_manifest.json ✅ Manifiesto S6 (protocolo + hashes)
 │   ├── s6_entrega.md            ✅ S6: dashboard v1 y boletín automatizado
+│   ├── informe_tecnico.md       ✅ Informe técnico v1.0.0
+│   ├── s8_entrega.md            ✅ Cierre S8 y checklist de release
+│   ├── portafolio.md            ✅ 3 bullets verificables CV/LinkedIn
+│   ├── guion_video_3min.md      🟡 Guion del video; grabación pendiente
+│   ├── posts/                    ✅ 2 posts finales (borradores)
 │   ├── event_catalog.md         ✅ S5: catálogo curado con citas y revisión humana
 │   ├── llm_eval.md              ✅ Evaluación LLM: F1=1,00 en 20 fragmentos
 │   ├── eventos/                 ✅ corpus.yaml + event_catalog.yaml auditables

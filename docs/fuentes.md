@@ -85,3 +85,7 @@ Mardones et al. (2021) concluye, textualmente en su abstract, que **"no hay corr
 - Disponibilidad de la planilla FAN con `curl -I` y apertura con `openpyxl` para contar filas y hojas.
 - Cobertura y latencia leyendo los `dataset.stac.json` de cada ítem STAC de Copernicus, no de la documentación.
 - `coverage_frac` del 300 m recortando el zarr real sobre el recuadro de Comau.
+
+## 6. Cierre v1.0.0
+
+La versión 1.0.0 documenta el monitor semanal, el resultado negativo del backtest y el catálogo de eventos. Las fuentes primarias y fechas de consulta de este documento siguen siendo la referencia; no se agregaron afirmaciones nuevas sin verificación. El informe técnico de cierre está en `reports/informe_tecnico.md`.

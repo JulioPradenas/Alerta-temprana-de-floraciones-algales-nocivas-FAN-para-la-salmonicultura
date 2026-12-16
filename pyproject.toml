@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fan-risk"
-version = "0.1.0"
+version = "1.0.0"
 description = "Monitor semanal/nowcast y estudio de factibilidad de floraciones algales nocivas (FAN) para la salmonicultura chilena, con datos satelitales abiertos."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Julio Pradenas" }]
 keywords = ["harmful-algal-bloom", "salmon", "copernicus", "remote-sensing", "chile"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.11",
