@@ -21,7 +21,7 @@ Se actualiza en S1–S2 a medida que se crean las tablas. Las definiciones estab
 | `climatology_site_300m_month` | Implementada (S3/E2.6 parcial) | `data/processed/climatology_site_300m_month.parquet`; `scripts/build_signal.py` |
 | `phy_glorys` | Superficie completa: 130 meses (S2, E2.3) | `data/processed/phy_glorys/`; `scripts/ingest_fisica.py` |
 | `phy_anfc` | Superficie completa: 24 meses (S2, E2.3) | `data/processed/phy_anfc/`; `scripts/ingest_fisica.py` |
-| `era5_diario` | Script listo; muestra en cola (S2, E2.4) | `data/processed/era5/`; `scripts/ingest_era5.py` |
+| `era5_diario` | Piloto 2021-04 completo (S2, E2.4) | `data/processed/era5/`; `scripts/ingest_era5.py` |
 | `fact_evento` | Definida; se implementa en S5 | — |
 | `fact_ambient_site_week` | Parcial: CHL+física; ERA5/estratificación NaN (S3, E3.2) | `data/processed/fact_ambient_site_week.parquet`; `scripts/build_ambient.py` |
 

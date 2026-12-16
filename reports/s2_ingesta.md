@@ -11,7 +11,7 @@
 | NRT 4 km diario (`..._P1D_202311`) | 40–56°S / 66–78°O | `year=/month=/day=/` | **2026-12-13** |
 | GLORYS12V1 (`..._my_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2016-01…2026-10 completo** (130 meses) |
 | PHY operacional (`...anfc_0.083deg_P1D-m`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2024-11…2026-10 completo** (24 meses) |
-| ERA5 diaria (`derived-...-daily-statistics`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2021-04 en cola CDS** |
+| ERA5 diaria (`derived-...-daily-statistics`) | 40–56°S / 66–78°O | `year=/month=/part-0.parquet` | **2021-04 completo** (95.550 filas, 30 días) |
 
 Comandos:
 
@@ -94,13 +94,15 @@ Para esos meses hay que re-descargar la versión cuando termine la actualizació
 - **Pendiente:** la ingesta es solo 0,5 m; falta descargar 20 m para la
   estratificación ΔT 0–20 m de E3.2.
 
-## E2.4 — ERA5 diaria (script y arranque)
+## E2.4 — ERA5 diaria (piloto 2021-04 completo)
 
 `scripts/ingest_era5.py` usa `derived-era5-single-levels-daily-statistics`:
 `daily_mean` para `u10`/`v10`/`t2m` y `daily_sum` para `ssrd`/`tp`, con recorte
-40–56°S / 66–78°O. La petición piloto de 2021-04 fue aceptada por CDS y quedó
-**en cola**; CDS informa ~3.400 jobs en cola del dataset y 100 en ejecución.
-El script escribe el Parquet cuando termina la petición.
+40–56°S / 66–78°O. Las dos peticiones de 2021-04 terminaron en CDS; CDS devolvió
+un ZIP con un NetCDF por variable (el script ya lo soporta) y se escribió
+`data/processed/era5/year=2021/month=04/part-0.parquet`: **95.550 filas**,
+30 días, sin nulos en las cinco variables. El piloto queda completo; falta el
+backfill de los demás meses y su unión al índice.
 
 ## Calidad (E2.5)
 
@@ -122,12 +124,12 @@ tienen `chl` finito en tierra ni infinitos.
 - **4 km completo:** 3.993 particiones (2016-01-01 → 2026-12-06). CMEMS avisó que la versión `202611` se está actualizando: los datos posteriores al 2026-06-18 pueden no estar al día y habrá que re-descargarlos cuando termine. La muestra NRT 4 km es de 1 día.
 - **NRT 300 m** no está ingestado.
 - **GLORYS12V1/PHY:** superficie completa (130 y 24 meses). Falta 20 m para estratificación; el píxel más cercano deja sin física a 2 controles de Magallanes.
-- **ERA5:** petición piloto de 2021-04 aceptada y en cola del CDS; no hay Parquet aún.
+- **ERA5:** piloto 2021-04 completo (95.550 filas); falta backfill del resto de meses. La cola de CDS puede tardar horas; no bloquea CHL/física.
 - **Climatología (E2.6) y assets Dagster reales** pendientes.
 - `data/` no se versiona. Las particiones se regeneran con los comandos de arriba.
 
 ## Siguiente
 
-1. Verificar/esperar el job ERA5 en cola; re-descargar 4 km posterior al 2026-06-18 cuando CMEMS cierre la actualización.
+1. Backfill ERA5 de los meses restantes; re-descargar 4 km posterior al 2026-06-18 cuando CMEMS cierre la actualización.
 2. Completar backfill GLORYS12V1/PHY y NRT 300 m.
 3. E2.6 (climatología), assets Dagster reales y tests de calidad de física/ERA5.
