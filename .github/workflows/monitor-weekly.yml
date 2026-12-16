@@ -1,0 +1,72 @@
+name: Monitor semanal FAN
+
+on:
+  schedule:
+    # Lunes 12:30 UTC (09:30 en Chile continental en invierno).
+    - cron: "30 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: monitor-weekly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias (datos, ingesta y tests)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,sci,io]"
+
+      - name: Descargar snapshot operativo (historia MY, as-of y contexto)
+        run: |
+          mkdir -p .data-release
+          curl -fsSL -o .data-release/fan-monitor-data-v1.tar.gz \
+            "https://github.com/JulioPradenas/fan-salmonicultura-chile/releases/download/monitor-data-v1/fan-monitor-data-v1.tar.gz"
+          tar -xzf .data-release/fan-monitor-data-v1.tar.gz -C .
+
+      - name: Refrescar NRT 4 km, validar frescura y regenerar monitor
+        env:
+          PYTHONPATH: src
+        run: python scripts/refresh_nrt_monitor.py --window-days 28
+
+      - name: Tests (sin red)
+        env:
+          PYTHONPATH: src
+        run: pytest -q -m 'not network'
+
+      - name: Ensamblar sitio de Pages
+        run: python scripts/assemble_pages_site.py
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir artefacto del sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Desplegar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4

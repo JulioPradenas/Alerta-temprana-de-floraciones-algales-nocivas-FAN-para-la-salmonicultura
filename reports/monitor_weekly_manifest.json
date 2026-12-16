@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T18:03:52+00:00",
+  "generated_at": "2026-12-16T18:13:51+00:00",
   "emision": "2026-12-14",
-  "generated_label": "2026-12-16 18:03 UTC",
+  "generated_label": "2026-12-16 18:13 UTC",
   "protocol_version": "1.1",
   "protocol_sha256": "8f1dc70497e0bdd7ddd91d18813170c0a682405e693eac2bbd498295ef1149bf",
   "chl_source": "CHL 4 km NRT",
@@ -16,11 +16,11 @@
   "artifacts": {
     "dashboard": {
       "path": "reports/dashboard/index.html",
-      "sha256": "d8ec5d42a49d57279875454dd08bd98b894940eb5567d6d5f7517c47f6fa82d8"
+      "sha256": "24de3e2171b7334d1bb4152b499b59c517e755dc579fea5d9bf3d76399344c18"
     },
     "bulletin": {
       "path": "reports/monitor_semanal.md",
-      "sha256": "4e65d6382bc26e308125e0ba51f3b500c24d1cc8cf0219d7f19b74b85fd12d8e"
+      "sha256": "9bcb6c0b145ff60394d25ce4d58a0a20f16c59e6b30de4602681a5db71eeb8dc"
     },
     "latest_site": {
       "path": "data/processed/monitor_latest_site.parquet",

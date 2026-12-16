@@ -4,7 +4,7 @@
 
 **Fuente CHL:** corte operativo con NRT 4 km; la serie histórica de casos usa MY 4 km as-of. El backtest de factibilidad sigue en MY.
 
-**Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `8f1dc70497e0bdd7ddd91d18813170c0a682405e693eac2bbd498295ef1149bf` · **Generado:** 2026-12-16 18:03 UTC.
+**Protocolo:** [docs/protocolo_monitoreo.md](../docs/protocolo_monitoreo.md) · **SHA-256:** `8f1dc70497e0bdd7ddd91d18813170c0a682405e693eac2bbd498295ef1149bf` · **Generado:** 2026-12-16 18:13 UTC.
 
 **Corte:** 2026-12-14 · **CHL 4 km NRT hasta:** 2026-12-12 · **ERA5 hasta:** 2026-10-31 · **Física:** último dato 2026-10-31, latencia supuesta 60 días.
 
