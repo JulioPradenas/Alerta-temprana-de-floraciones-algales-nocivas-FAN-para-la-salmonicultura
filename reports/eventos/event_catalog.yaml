@@ -77,12 +77,13 @@ events:
       - Caleta Soledad
     toneladas: 4756
     definicion_toneladas: retiradas
-    celulas_max: null
+    celulas_max: 70000
     umbral_referencia: null
     fuente_url:
       - "https://www.sernapesca.cl/noticias/sernapesca-informa-contingencia-por-floraciones-algales-nocivas-fan-en-la-acs-17a-de-la/"
       - "https://www.sernapesca.cl/noticias/sernapesca-continua-fiscalizacion-por-contingencia-fan-en-los-lagos-97-de-la-mortalidad-ha/"
       - "https://www.sernapesca.cl/noticias/sernapesca-mantuvo-monitoreo-durante-el-fin-de-semana-y-no-se-presentaron-nuevos-eventos-de/"
+      - "https://zenodo.org/records/7032991"
     cita_verbatim: >-
       El Servicio Nacional de Pesca y Acuicultura informa que entre el 27 de marzo y el 1 de abril de 2021,
       6 centros de cultivos de salmónidos (Loncochalgua, Leptepu, Porcelana, Cascada, Antepulli y Caleta Soledad),
@@ -118,6 +119,9 @@ events:
       definicion_toneladas:
         fragment_id: F08
         cita: "mortalidad retirada"
+      celulas_max:
+        fragment_id: F34
+        cita: "cell abundances of H. akashiwo reached to ~70,000 cells mL-1"
 
   - event_id: magallanes_2026
     taxon: Leptocylindrus minimus
@@ -174,3 +178,334 @@ events:
       definicion_toneladas:
         fragment_id: F19
         cita: "toneladas de peces muertos"
+
+  - event_id: chiloe_pilpilehue_2019
+    taxon: Pseudochattonella cf. verruculosa
+    tipo: mortalidad
+    fecha_inicio: "2019-03-14"
+    fecha_fin: null
+    fecha_reporte: "2019-03-15"
+    precision_fecha: dia
+    region: null
+    comuna: Castro
+    acs: ["10B"]
+    centros: ["Pilpilehue"]
+    toneladas: 123
+    definicion_toneladas: mortalidad_estimada
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sistema-de-alerta-temprana-de-sernapesca-mortalidad-masiva-por-fan-afecta-centro-en-la-isla/"
+    cita_verbatim: >-
+      Ayer jueves 14 de marzo, la Empresa Salmones Camanchaca, notificó la mortalidad abrupta y repentina de
+      123 toneladas de salmones en el centro Pilpilehue, ubicado en la ACS 10 B, cercano a la cuidad de Castro,
+      debido a la presencia de concentraciones sobre las 250 células por ml de Pseudochattonella cf verruculosa,
+      en superficie, activando en forma inmediata su plan de acción ante mortalidades masivas.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F36
+        cita: "Pseudochattonella cf verruculosa"
+      tipo:
+        fragment_id: F36
+        cita: "mortalidad abrupta y repentina"
+      fecha_inicio:
+        fragment_id: F36
+        cita: "Ayer jueves 14 de marzo"
+      fecha_reporte:
+        fragment_id: F36
+        cita: "Viernes 15 de Marzo, 2019"
+      precision_fecha:
+        fragment_id: F36
+        cita: "Ayer jueves 14 de marzo"
+      comuna:
+        fragment_id: F36
+        cita: "cercano a la cuidad de Castro"
+      acs:
+        fragment_id: F36
+        cita: "ACS 10 B"
+      centros:
+        fragment_id: F36
+        cita: "centro Pilpilehue"
+      toneladas:
+        fragment_id: F36
+        cita: "123 toneladas de salmones"
+      definicion_toneladas:
+        fragment_id: F36
+        cita: "mortalidad abrupta y repentina de 123 toneladas"
+
+  - event_id: quellon_tepun_2020
+    taxon: Cochlodinium sp
+    tipo: mortalidad
+    fecha_inicio: "2020-04-02"
+    fecha_fin: null
+    fecha_reporte: "2020-04-06"
+    precision_fecha: dia
+    region: Los Lagos
+    comuna: Quellón
+    acs: ["12A"]
+    centros: ["Tepun (102043)"]
+    toneladas: null
+    definicion_toneladas: null
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sernapesca-refuerza-fiscalizaciones-para-verificar-el-retiro-de-la-mortalidad-masiva-de/"
+    cita_verbatim: >-
+      Según lo informado por Invermar, a la fecha se ha retirado 861.067 peces, por lo que se concluye que el
+      evento FAN causado por la microalga Cochlodinium sp, afectó a un 92% de la población del centro de cultivo.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F37
+        cita: "Cochlodinium sp"
+      tipo:
+        fragment_id: F37
+        cita: "retiro de la mortalidad"
+      fecha_inicio:
+        fragment_id: F37
+        cita: "mortalidad ocurrida el pasado 2 de abril"
+      fecha_reporte:
+        fragment_id: F37
+        cita: "Lunes 6 de Abril, 2020"
+      precision_fecha:
+        fragment_id: F37
+        cita: "mortalidad ocurrida el pasado 2 de abril"
+      region:
+        fragment_id: F37
+        cita: "región de Los Lagos"
+      comuna:
+        fragment_id: F37
+        cita: "comuna de Quellón"
+      acs:
+        fragment_id: F37
+        cita: "ACS 12 A"
+      centros:
+        fragment_id: F37
+        cita: "centro de cultivo “Tepun (102043)”"
+
+  - event_id: aysen_2022
+    taxon: Pseudochattonella verruculosa, Pseudochattonella spp. y Rizhosolenia aff. setigera
+    tipo: mortalidad
+    fecha_inicio: null
+    fecha_fin: null
+    fecha_reporte: "2022-01-13"
+    precision_fecha: null
+    region: Aysén
+    comuna: null
+    acs: ["31A", "30A", "30B"]
+    centros: []
+    toneladas: 2666
+    definicion_toneladas: biomasa_afectada
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/aysen-sernapesca-actualiza-estado-de-la-contingencia-de-mortalidad-masiva-por-fan/"
+    cita_verbatim: >-
+      El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informa que cinco centros ubicados en las
+      Agrupaciones de Concesiones de Salmónidos (ACS) 31A-30A y 30B, todas en la región de Aysén, reportaron
+      mortalidades masivas asociadas a la presencia de las microalgas nocivas (FAN) Pseudochattonella
+      verruculosa, Pseudochattonella spp. y Rizhosolenia aff. setigera, mientras que los otros cuatro centros
+      operando en las agrupaciones señaladas, notificaron sólo presencia de microalgas sin mortalidades masivas
+      asociadas.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F39
+        cita: "Pseudochattonella verruculosa, Pseudochattonella spp. y Rizhosolenia aff. setigera"
+      tipo:
+        fragment_id: F39
+        cita: "mortalidades masivas"
+      fecha_reporte:
+        fragment_id: F39
+        cita: "Jueves 13 de Enero, 2022"
+      region:
+        fragment_id: F39
+        cita: "región de Aysén"
+      acs:
+        fragment_id: F39
+        cita: "ACS) 31A-30A y 30B"
+      toneladas:
+        fragment_id: F40
+        cita: "2.666 toneladas"
+      definicion_toneladas:
+        fragment_id: F40
+        cita: "biomasa afectada (mortalidad)"
+
+  - event_id: reloncavi_2023
+    taxon: Thalassiosira pseudonana
+    tipo: mortalidad
+    fecha_inicio: null
+    fecha_fin: null
+    fecha_reporte: "2023-11-29"
+    precision_fecha: null
+    region: Los Lagos
+    comuna: null
+    acs: ["2"]
+    centros: []
+    toneladas: 927
+    definicion_toneladas: mortalidad_estimada
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/"
+    cita_verbatim: >-
+      La biomasa total de la ACS N°2 es de 49.727 toneladas y se registró una mortalidad de 927 toneladas, lo que
+      corresponde al 1,9%. El total de la mortalidad ya fue retirada y llevada a su disposición final, procesos
+      que fueron fiscalizados y verificados por funcionarios de Sernapesca de Los Lagos.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F42
+        cita: "Thalassiosira pseudonana"
+      tipo:
+        fragment_id: F41
+        cita: "retiro total de la mortalidad masiva"
+      fecha_reporte:
+        fragment_id: F41
+        cita: "Miércoles 29 de Noviembre, 2023"
+      region:
+        fragment_id: F33
+        cita: "Sernapesca Los Lagos"
+      acs:
+        fragment_id: F41
+        cita: "ACS) N°2"
+      toneladas:
+        fragment_id: F43
+        cita: "927 toneladas"
+      definicion_toneladas:
+        fragment_id: F43
+        cita: "se registró una mortalidad de 927 toneladas"
+
+  - event_id: hornopiren_2024
+    taxon: Heterosigma akashiwo
+    tipo: mortalidad
+    fecha_inicio: null
+    fecha_fin: null
+    fecha_reporte: "2024-04-19"
+    precision_fecha: null
+    region: Los Lagos
+    comuna: null
+    acs: ["17B"]
+    centros: []
+    toneladas: 288.3
+    definicion_toneladas: mortalidad_estimada
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-por-floracion-algal-nociva-en-la-agrupacion-de-concesiones-de-salmonidos-17b/"
+    cita_verbatim: >-
+      De los 14 centros operando actualmente en la ACS 17B, 6 han activado planes de acción por FAN, y de estos,
+      2 han activado sus planes de acción por mortalidad masiva. La mortalidad total informada por las empresas
+      Multi-X S.A. y Productos del Mar Ventisqueros S.A. a Sernapesca corresponde a 288,3 toneladas en total,
+      información que se actualiza diariamente.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F44
+        cita: "Heterosigma akashiwo"
+      tipo:
+        fragment_id: F44
+        cita: "mortalidad masiva"
+      fecha_reporte:
+        fragment_id: F44
+        cita: "Viernes 19 de Abril, 2024"
+      region:
+        fragment_id: F44
+        cita: "región de Los Lagos"
+      acs:
+        fragment_id: F44
+        cita: "ACS) 17B"
+      toneladas:
+        fragment_id: F45
+        cita: "288,3 toneladas"
+      definicion_toneladas:
+        fragment_id: F45
+        cita: "mortalidad total informada"
+
+  - event_id: aysen_2024
+    taxon: Pseudochatonella spp
+    tipo: mortalidad
+    fecha_inicio: null
+    fecha_fin: null
+    fecha_reporte: "2024-01-09"
+    precision_fecha: null
+    region: Aysén
+    comuna: null
+    acs: ["22B"]
+    centros: []
+    toneladas: 4994.32
+    definicion_toneladas: mortalidad_estimada
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sernapesca-aysen-informo-que-las-empresas-retiraron-el-total-de-la-mortalidad-de-peces-por-evento-fan/"
+    cita_verbatim: >-
+      La microalga Pseudochatonella spp, detectada en esta contingencia provocó la mortalidad de 4.994,32
+      toneladas de salmones.
+    confianza: alta
+    revision_humana: false
+    citas:
+      taxon:
+        fragment_id: F47
+        cita: "Pseudochatonella spp"
+      tipo:
+        fragment_id: F46
+        cita: "mortalidad"
+      fecha_reporte:
+        fragment_id: F46
+        cita: "Martes 9 de Enero, 2024"
+      region:
+        fragment_id: F49
+        cita: "Sernapesca Aysén"
+      acs:
+        fragment_id: F46
+        cita: "ACS) 22B"
+      toneladas:
+        fragment_id: F47
+        cita: "4.994,32 toneladas"
+      definicion_toneladas:
+        fragment_id: F47
+        cita: "provocó la mortalidad de 4.994,32 toneladas"
+
+  - event_id: reloncavi_2019_prealerta
+    taxon: null
+    tipo: declaracion
+    fecha_inicio: null
+    fecha_fin: null
+    fecha_reporte: "2019-10-24"
+    precision_fecha: null
+    region: Los Lagos
+    comuna: null
+    acs: ["2"]
+    centros: []
+    toneladas: null
+    definicion_toneladas: null
+    celulas_max: null
+    umbral_referencia: null
+    fuente_url:
+      - "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-preventiva-ante-deteccion-de-microalgas-en-el-seno-de/"
+    cita_verbatim: >-
+      El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informa que, debido a la detección de microalgas en
+      centros de cultivo de la ACS 2, se ha determinado activar de forma preventiva las medidas asociadas a la
+      pre-alerta acuícola establecidas en el Reglamento Ambiental de la Acuicultura (RAMA).
+    confianza: alta
+    revision_humana: false
+    citas:
+      tipo:
+        fragment_id: F48
+        cita: "pre-alerta acuícola"
+      fecha_reporte:
+        fragment_id: F48
+        cita: "Jueves 24 de Octubre, 2019"
+      region:
+        fragment_id: F33
+        cita: "Sernapesca Los Lagos"
+      acs:
+        fragment_id: F48
+        cita: "ACS 2"

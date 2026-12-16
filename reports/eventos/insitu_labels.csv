@@ -1,0 +1,6 @@
+event_id,variable,valor,unidad,relacion,fuente_url,fragment_id,cita,revision_humana
+reloncavi_2016,celulas_max,20000,cells/mL,max,https://pubmed.ncbi.nlm.nih.gov/33421787/,F26,"7000-20,000 cells mL-1",false
+comau_2021,celulas_max,70000,cells/mL,~max,https://zenodo.org/records/7032991,F34,"cell abundances of H. akashiwo reached to ~70,000 cells mL-1",false
+comau_2021,clorofila_a,70,mg/L,max,https://zenodo.org/records/7032991,F35,"high chlorophyll (70 mg L-1)",false
+chiloe_pilpilehue_2019,celulas,250,cells/mL,mayor que,https://www.sernapesca.cl/noticias/sistema-de-alerta-temprana-de-sernapesca-mortalidad-masiva-por-fan-afecta-centro-en-la-isla/,F36,"concentraciones sobre las 250 células por ml",false
+quellon_tepun_2020,peces_retirados,861067,peces,conteo,https://www.sernapesca.cl/noticias/sernapesca-refuerza-fiscalizaciones-para-verificar-el-retiro-de-la-mortalidad-masiva-de/,F38,"se ha retirado 861.067 peces",false
