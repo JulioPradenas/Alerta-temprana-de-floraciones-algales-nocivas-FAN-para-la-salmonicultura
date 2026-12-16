@@ -25,6 +25,7 @@ EVIDENCE_FIELDS = (
     "tipo",
     "fecha_inicio",
     "fecha_fin",
+    "fecha_reporte",
     "precision_fecha",
     "region",
     "comuna",
@@ -57,6 +58,7 @@ class EventRecord(BaseModel):
     tipo: Literal["bloom", "mortalidad", "declaracion"] | None = None
     fecha_inicio: date | None = None
     fecha_fin: date | None = None
+    fecha_reporte: date | None = None
     precision_fecha: Literal["dia", "mes", "periodo"] | None = None
     region: str | None = None
     comuna: str | None = None

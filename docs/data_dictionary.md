@@ -248,6 +248,7 @@ Columnas definidas en ADR-06 y PLAN.md §7.5.
 | `taxon` | string | sí | Especie o género. |
 | `tipo` | string | no | `bloom`, `mortalidad` o `declaracion`. |
 | `fecha_inicio`, `fecha_fin` | date | sí | Fechas del evento. |
+| `fecha_reporte` | date | sí | Fecha de la nota/fuente; añadida en la ampliación histórica. |
 | `region`, `comuna`, `acs`, `centros` | string | sí | Localización. |
 | `toneladas` | float | sí | Cifra de toneladas. |
 | `definicion_toneladas` | string | sí | `retiradas`, `mortalidad_estimada` o `biomasa_afectada`. |
@@ -261,8 +262,8 @@ Columnas definidas en ADR-06 y PLAN.md §7.5.
 ## `event_catalog` — catálogo de eventos curado y auditable (S5)
 
 Implementación S5 del catálogo con evidencia. `reports/eventos/corpus.yaml`
-contiene 33 fragmentos de 10 fuentes primarias; `reports/eventos/event_catalog.yaml`
-contiene 3 eventos con el esquema de ADR-06 más `citas` (campo → fragmento y
+contiene 49 fragmentos de 16 fuentes primarias; `reports/eventos/event_catalog.yaml`
+contiene 10 eventos (3 revisados y 7 en borrador) con el esquema de ADR-06 más `citas` (campo → fragmento y
 texto citado), `fuente_url` como lista y `precision_fecha`. El Parquet tiene los
 campos escalares y las listas/diccionarios como JSON (`acs_json`,
 `centros_json`, `fuente_url_json`, `citas_json`) más `fragment_ids`.

@@ -65,6 +65,17 @@ Los controles se definen como centros de una ACS vecina que la fuente del evento
 
 **Nota S5 (16-dic-2026):** Mardones et al. (2021) y León-Muñoz et al. (2018) sitúan el evento de Reloncaví 2016 en el **verano austral 2016 (febrero–marzo)**, no en abril. La etiqueta histórica `reloncavi_2016`/“abril-2016” usada en C2/C4/S3 se conserva por trazabilidad; la fecha de referencia del backtest S4 se corrigió a 2016-03-01. Ver `reports/event_catalog.md`.
 
+
+### Ampliación histórica de eventos (catalogo S5, 16-dic-2026)
+
+- Chiloé 2019 (Pilpilehue, ACS 10B): https://www.sernapesca.cl/noticias/sistema-de-alerta-temprana-de-sernapesca-mortalidad-masiva-por-fan-afecta-centro-en-la-isla/ (15-mar-2019).
+- Quellón 2020 (Tepun, ACS 12A): https://www.sernapesca.cl/noticias/sernapesca-refuerza-fiscalizaciones-para-verificar-el-retiro-de-la-mortalidad-masiva-de/ (6-abr-2020).
+- Aysén 2022: https://www.sernapesca.cl/noticias/aysen-sernapesca-actualiza-estado-de-la-contingencia-de-mortalidad-masiva-por-fan/ (13-ene-2022).
+- Reloncaví 2023: https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/ (29-nov-2023).
+- Hornopirén 2024 (ACS 17B): https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-por-floracion-algal-nociva-en-la-agrupacion-de-concesiones-de-salmonidos-17b/ (19-abr-2024).
+- Aysén 2024 (Isla Victoria): https://www.sernapesca.cl/noticias/sernapesca-aysen-informo-que-las-empresas-retiraron-el-total-de-la-mortalidad-de-peces-por-evento-fan/ (9-ene-2024).
+- In-situ Comau 2021: Pinto-Torres et al. 2022, https://zenodo.org/records/7032991.
+
 ### Hallazgo que sostiene el ADR-08
 
 Mardones et al. (2021) concluye, textualmente en su abstract, que **"no hay correlación entre la magnitud de la mortalidad de peces y la abundancia de células algales, ni con la edad de los peces"**. Es la razón por la que el índice alerta sobre *riesgo* y no estima daño, y por la que el pricing paramétrico tiene basis risk estructural.

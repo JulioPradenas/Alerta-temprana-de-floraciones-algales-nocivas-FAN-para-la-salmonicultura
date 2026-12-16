@@ -324,3 +324,172 @@ fragments:
     fecha_publicacion: "2023-11-29"
     texto: >-
       Branny Montecinos, Director Regional (s) de Sernapesca Los Lagos comentó acerca de las inspecciones y monitoreo.
+  - fragment_id: F34
+    source_id: pinto_torres_2022
+    url: "https://zenodo.org/records/7032991"
+    title: "An extraordinary 2021 Heterosigma akashiwo (Raphidophyte) bloom in Chile: large-scale farmed salmon mortality associated with unusual environmental conditions"
+    publisher: "Zenodo / ICHA"
+    fecha_publicacion: "2022-09-06"
+    texto: >-
+      At the surface, cell abundances of H. akashiwo reached to ~70,000 cells mL-1 and significantly lower
+      abundances along with increasing depth.
+  - fragment_id: F35
+    source_id: pinto_torres_2022
+    url: "https://zenodo.org/records/7032991"
+    title: "An extraordinary 2021 Heterosigma akashiwo (Raphidophyte) bloom in Chile: large-scale farmed salmon mortality associated with unusual environmental conditions"
+    publisher: "Zenodo / ICHA"
+    fecha_publicacion: "2022-09-06"
+    texto: >-
+      CTD data from the fjord transect, where some of the highest mortalities occurred, showed a pronounced
+      stratification with high chlorophyll (70 mg L-1), low salinity (~ 24), high temperature (~17 °C), high
+      dissolved oxygen values at the surface (> 10 mg L-1), and a shallow pycnocline (mostly in the upper 10 m
+      of the water column).
+  - fragment_id: F36
+    source_id: sernapesca_chiloe_2019_03_15
+    url: "https://www.sernapesca.cl/noticias/sistema-de-alerta-temprana-de-sernapesca-mortalidad-masiva-por-fan-afecta-centro-en-la-isla/"
+    title: "Sistema de Alerta Temprana de Sernapesca: Mortalidad masiva por FAN afecta centro en la Isla de Chiloé"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2019-03-15"
+    texto: >-
+      Viernes 15 de Marzo, 2019. Ayer jueves 14 de marzo, la Empresa Salmones Camanchaca, notificó la
+      mortalidad abrupta y repentina de 123 toneladas de salmones en el centro Pilpilehue, ubicado en la
+      ACS 10 B, cercano a la cuidad de Castro, debido a la presencia de concentraciones sobre las 250 células
+      por ml de Pseudochattonella cf verruculosa, en superficie, activando en forma inmediata su plan de
+      acción ante mortalidades masivas.
+  - fragment_id: F37
+    source_id: sernapesca_quellon_2020_04_06
+    url: "https://www.sernapesca.cl/noticias/sernapesca-refuerza-fiscalizaciones-para-verificar-el-retiro-de-la-mortalidad-masiva-de/"
+    title: "Sernapesca refuerza fiscalizaciones para verificar el retiro de la mortalidad masiva de salmones en centro Quellón de empresa Invermar"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2020-04-06"
+    texto: >-
+      Lunes 6 de Abril, 2020. Desde que recibió la notificación respectiva, el Servicio Nacional de Pesca y
+      Acuicultura ha realizado fiscalizaciones periódicas al centro de cultivo “Tepun (102043)”, ubicado en la
+      ACS 12 A, comuna de Quellón, región de Los Lagos, debido a la presencia de la microalga Cochlodinium sp.
+      De manera conjunta con la Autoridad Marítima se está verificando el avance de las medidas adoptadas por
+      la empresa Invermar para el retiro de la mortalidad ocurrida el pasado 2 de abril.
+  - fragment_id: F38
+    source_id: sernapesca_quellon_2020_04_06
+    url: "https://www.sernapesca.cl/noticias/sernapesca-refuerza-fiscalizaciones-para-verificar-el-retiro-de-la-mortalidad-masiva-de/"
+    title: "Sernapesca refuerza fiscalizaciones para verificar el retiro de la mortalidad masiva de salmones en centro Quellón de empresa Invermar"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2020-04-06"
+    texto: >-
+      Según lo informado por Invermar, a la fecha se ha retirado 861.067 peces, por lo que se concluye que el
+      evento FAN causado por la microalga Cochlodinium sp, afectó a un 92% de la población del centro de cultivo.
+  - fragment_id: F39
+    source_id: sernapesca_aysen_2022_01_13
+    url: "https://www.sernapesca.cl/noticias/aysen-sernapesca-actualiza-estado-de-la-contingencia-de-mortalidad-masiva-por-fan/"
+    title: "Aysén: Sernapesca actualiza estado de la contingencia de mortalidad masiva por FAN"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2022-01-13"
+    texto: >-
+      Jueves 13 de Enero, 2022. El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informa que cinco
+      centros ubicados en las Agrupaciones de Concesiones de Salmónidos (ACS) 31A-30A y 30B, todas en la región
+      de Aysén, reportaron mortalidades masivas asociadas a la presencia de las microalgas nocivas (FAN)
+      Pseudochattonella verruculosa, Pseudochattonella spp. y Rizhosolenia aff. setigera, mientras que los
+      otros cuatro centros operando en las agrupaciones señaladas, notificaron sólo presencia de microalgas sin
+      mortalidades masivas asociadas.
+  - fragment_id: F40
+    source_id: sernapesca_aysen_2022_01_13
+    url: "https://www.sernapesca.cl/noticias/aysen-sernapesca-actualiza-estado-de-la-contingencia-de-mortalidad-masiva-por-fan/"
+    title: "Aysén: Sernapesca actualiza estado de la contingencia de mortalidad masiva por FAN"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2022-01-13"
+    texto: >-
+      De acuerdo a lo notificado por los titulares de las empresas, la biomasa afectada (mortalidad) al miércoles
+      12, era de 2.666 toneladas, de la cual se ha retirado 2.177 toneladas (82%).
+  - fragment_id: F41
+    source_id: sernapesca_reloncavi_2023_11_29
+    url: "https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/"
+    title: "Sernapesca mantiene vigilancia en Seno de Reloncaví por Floraciones Algales Nocivas que afectan a salmónidos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2023-11-29"
+    texto: >-
+      Miércoles 29 de Noviembre, 2023. Tras el retiro total de la mortalidad masiva, por parte de las empresas
+      involucradas, en el Seno de Reloncaví, Sernapesca informó que de los 28 centros en la Agrupación de
+      Concesiones de Salmónidos (ACS) N°2, hay 11 que mantienen sus planes de contingencia por Floraciones
+      Algales Nocivas (FAN).
+  - fragment_id: F42
+    source_id: sernapesca_reloncavi_2023_11_29
+    url: "https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/"
+    title: "Sernapesca mantiene vigilancia en Seno de Reloncaví por Floraciones Algales Nocivas que afectan a salmónidos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2023-11-29"
+    texto: >-
+      “Como Sernapesca mantendremos la vigilancia en caso de que se registre un nuevo evento de mortalidad
+      masiva. En cuanto a los planes de acción por FAN, hemos estado fiscalizando y recibiendo los reportes de
+      las empresas sobre los resultados de los monitoreos diarios de los niveles y concentraciones de la
+      microalga Thalassiosira pseudonana.”
+  - fragment_id: F43
+    source_id: sernapesca_reloncavi_2023_11_29
+    url: "https://www.sernapesca.cl/noticias/sernapesca-mantiene-vigilancia-en-seno-de-reloncavi-por-floraciones-algales-nocivas-que/"
+    title: "Sernapesca mantiene vigilancia en Seno de Reloncaví por Floraciones Algales Nocivas que afectan a salmónidos"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2023-11-29"
+    texto: >-
+      La biomasa total de la ACS N°2 es de 49.727 toneladas y se registró una mortalidad de 927 toneladas, lo que
+      corresponde al 1,9%. El total de la mortalidad ya fue retirada y llevada a su disposición final, procesos
+      que fueron fiscalizados y verificados por funcionarios de Sernapesca de Los Lagos.
+  - fragment_id: F44
+    source_id: sernapesca_hornopiren_2024_04_19
+    url: "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-por-floracion-algal-nociva-en-la-agrupacion-de-concesiones-de-salmonidos-17b/"
+    title: "Sernapesca activa vigilancia por Floración Algal Nociva en la Agrupación de Concesiones de Salmónidos 17B"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2024-04-19"
+    texto: >-
+      Viernes 19 de Abril, 2024. El Servicio Nacional de Pesca y Acuicultura (Sernapesca) de la región de Los
+      Lagos informó sobre la presencia de un nuevo evento de floración algal nociva (FAN) que está provocando
+      mortalidad masiva (MM) en Hornopirén y que afecta a la Agrupación de Concesiones de Salmónidos (ACS) 17B,
+      región de Los Lagos, por la presencia de la microalga Heterosigma akashiwo.
+  - fragment_id: F45
+    source_id: sernapesca_hornopiren_2024_04_19
+    url: "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-por-floracion-algal-nociva-en-la-agrupacion-de-concesiones-de-salmonidos-17b/"
+    title: "Sernapesca activa vigilancia por Floración Algal Nociva en la Agrupación de Concesiones de Salmónidos 17B"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2024-04-19"
+    texto: >-
+      De los 14 centros operando actualmente en la ACS 17B, 6 han activado planes de acción por FAN, y de estos,
+      2 han activado sus planes de acción por mortalidad masiva. La mortalidad total informada por las empresas
+      Multi-X S.A. y Productos del Mar Ventisqueros S.A. a Sernapesca corresponde a 288,3 toneladas en total,
+      información que se actualiza diariamente.
+  - fragment_id: F46
+    source_id: sernapesca_aysen_2024_01_09
+    url: "https://www.sernapesca.cl/noticias/sernapesca-aysen-informo-que-las-empresas-retiraron-el-total-de-la-mortalidad-de-peces-por-evento-fan/"
+    title: "Sernapesca Aysén informó que las empresas retiraron el total de la mortalidad de peces por evento FAN"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2024-01-09"
+    texto: >-
+      Martes 9 de Enero, 2024. El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informó que las empresas
+      Blumar S.A y Aquachile S.A que se encuentran en la Agrupación de Concesiones de Salmónidos (ACS) 22B ya
+      retiraron la totalidad de la mortalidad de peces desde los centros de cultivo. Dicha mortalidad se generó
+      por un evento de Floraciones Algales Nocivas (FAN) alertada la semana pasada en inmediaciones de la Isla
+      Victoria.
+  - fragment_id: F47
+    source_id: sernapesca_aysen_2024_01_09
+    url: "https://www.sernapesca.cl/noticias/sernapesca-aysen-informo-que-las-empresas-retiraron-el-total-de-la-mortalidad-de-peces-por-evento-fan/"
+    title: "Sernapesca Aysén informó que las empresas retiraron el total de la mortalidad de peces por evento FAN"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2024-01-09"
+    texto: >-
+      La microalga Pseudochatonella spp, detectada en esta contingencia provocó la mortalidad de 4.994,32
+      toneladas de salmones.
+  - fragment_id: F48
+    source_id: sernapesca_reloncavi_2019_10_24
+    url: "https://www.sernapesca.cl/noticias/sernapesca-activa-vigilancia-preventiva-ante-deteccion-de-microalgas-en-el-seno-de/"
+    title: "Sernapesca activa vigilancia preventiva ante detección de microalgas en el seno de Reloncaví"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2019-10-24"
+    texto: >-
+      Jueves 24 de Octubre, 2019. El Servicio Nacional de Pesca y Acuicultura (Sernapesca) informa que, debido a
+      la detección de microalgas en centros de cultivo de la ACS 2, se ha determinado activar de forma
+      preventiva las medidas asociadas a la pre-alerta acuícola establecidas en el Reglamento Ambiental de la
+      Acuicultura (RAMA).
+  - fragment_id: F49
+    source_id: sernapesca_aysen_2024_01_09
+    url: "https://www.sernapesca.cl/noticias/sernapesca-aysen-informo-que-las-empresas-retiraron-el-total-de-la-mortalidad-de-peces-por-evento-fan/"
+    title: "Sernapesca Aysén informó que las empresas retiraron el total de la mortalidad de peces por evento FAN"
+    publisher: SERNAPESCA
+    fecha_publicacion: "2024-01-09"
+    texto: >-
+      Sernapesca Aysén informó que las empresas retiraron el total de la mortalidad de peces por evento FAN.
