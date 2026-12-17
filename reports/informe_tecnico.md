@@ -1,8 +1,8 @@
 # Monitor semanal de floraciones algales nocivas para la salmonicultura chilena
 
-> **Actualización operativa posterior (16-dic-2026):** el corte vivo del monitor usa CHL 4 km NRT (latencia medida 1,96 días; corte 2026-12-12) y muestra 7 anomalías fuertes; la serie histórica y el backtest de este informe siguen en MY. Ver `reports/operacion_nrt.md`.
+> **Nota de versión (17-dic-2026, v1.1.0):** el informe base v1.0.0 se conserva como registro histórico; la **adenda v1.1.0** al final actualiza el estado operativo (CHL 4 km NRT, automatización semanal, registro prospectivo), el catálogo revisado (10 eventos), el C4 ampliado (156 sitios) y la evaluación histórica ampliada (0/6 alertas). La versión citable vigente es **v1.1.0**; ver `reports/v1.1_entrega.md`.
 
-**Informe técnico · versión 1.0.0 · 16-dic-2026**
+**Informe técnico · versión 1.0.0 (base) + adenda v1.1.0 · 17-dic-2026**
 
 **Autor:** Julio Pradenas · **Licencia:** MIT (código) / CC-BY-4.0 (contenido) · **Repositorio:** <https://github.com/JulioPradenas/fan-salmonicultura-chile>
 
@@ -157,6 +157,33 @@ PYTHONPATH=src .venv/bin/python scripts/evaluate_llm.py
 ```
 
 Las salidas de datos y el catálogo están descritos en `docs/data_dictionary.md`; el protocolo, en `docs/protocolo_monitoreo.md`; el runbook semanal, en `docs/operacion_monitor.md`. El repositorio no versiona los datos grandes; las rutas y fuentes se documentan en `docs/fuentes.md` y `reports/s2_ingesta.md`.
+
+## Adenda v1.1.0 — estado vigente (17-dic-2026)
+
+La v1.1.0 consolida en una sola versión citable el trabajo posterior a v1.0.0. El resultado central no cambia: **el índice v0 no valida alerta temprana**; el producto vigente es un monitor semanal/nowcast y el estudio se reporta con resultado negativo. No se cambiaron umbrales, persistencia ni la regla después de ver resultados.
+
+### Operación, automatización y prospectivo
+
+- El corte operativo usa **CHL 4 km NRT** (latencia medida **1,96 días**; cutoff 2026-12-12) con MY como respaldo y para el backtest. Corte 2026-12-14: **7 centros con anomalía fuerte** (todos en Magallanes; z NRT 2,66–3,48), **11 sin anomalía** y **3 sin dato**. `anomalia_fuerte` no es alerta ni pronóstico.
+- `.github/workflows/monitor-weekly.yml` corre los lunes 12:30 UTC: refresca 28 días de NRT, falla si la frescura es >7 días, ejecuta tests, registra la emisión prospectiva y publica dashboard/reportes en GitHub Pages. El script local `scripts/update_monitor_weekly.py` sigue disponible.
+- El **registro prospectivo 2026–27** está pre-registrado (`docs/protocolo_prospectivo.md`): nowcast concurrente, log por sitio/emisión en el release `monitor-data-v1`, primera emisión **2026-12-21**, cierre tentativo **2027-05-31**. A la fecha no hay emisiones prospectivas registradas.
+
+### Catálogo revisado, C4 ampliado y evaluación histórica
+
+- **Catálogo S5:** 10 eventos, **49 fragmentos de 16 fuentes**; las 7 fichas nuevas se revisaron contra notas oficiales de SERNAPESCA y quedan **10/10 con `revision_humana=true`** (`reports/eventos/revision_ampliacion.md`). Se corrigieron dos grafías de taxón en el campo normalizado y se conservó la cita textual. La evaluación LLM (F1 = 1,00) sigue siendo la de los 20 fragmentos originales.
+- **C4 ampliado:** 135 sitios nuevos (115 casos, 20 controles) en ACS 10B, 12A, 17B, 22B y 31A/30A/30B para 5 eventos; los 21 sitios originales se conservan (156 en total). `reloncavi_2023` reutiliza los 5 sitios de ACS 2. Detalle en `reports/spike/C4_ampliado.md`.
+- **Evaluación ampliada pre-registrada** (`docs/protocolo_evaluacion_ampliada.md`, SHA-256 `ad0bafec33d72c81cc37ea0d5eaa318d83bc2b61e7feb0c9bd1fb064d6944a9c`) y ejecutada en **156 sitios × 572 emisiones semanales**:
+  - Cohorte primaria: **0/6 eventos nuevos con alerta en la ventana 7–14 d** (6/6 evaluables; 109 sitio-semanas de caso evaluables); máximo `z_chl` = 1,63 (Aysén 2022), sin alcanzar `z ≥ 2`.
+  - Cohorte secundaria: 0/3 originales; total 0/9. Magallanes 2026 pasa a `alerta` 4 días antes (fuera de la ventana), consistente con S4.
+  - Carga de `alerta`: 210/66.622 = **0,32 %** en el C4 ampliado (156 sitios); 119/58.250 = 0,20 % en los 135 sitios nuevos; 91/8.372 = 1,09 % en el C4 original con la exclusión ampliada.
+  - Sensibilidad: solo `z ≥ 1,5` con persistencia 1 alerta 1/6 (carga 4,55 %); las combinaciones con `z ≥ 2` dan 0/6. No se adopta ninguna regla nueva.
+  - **No se cumple** el criterio pre-registrado ≥2/6. Es un resultado negativo de replicación histórica; no reabre el no-go ni es validación prospectiva.
+- Límites: solo 2 de 6 eventos nuevos tienen fecha de inicio explícita; los otros usan fecha de reporte; solo se evaluó la regla CHL primaria (no se extendieron ERA5/GLORYS ni precursores); los casos son réplicas de la ACS afectada; controles de conveniencia.
+
+### Cierre
+
+- Versión `1.1.0` en `pyproject.toml`, `CITATION.cff` y `fan_risk.__version__`; tag y release `v1.1`. Cierre: `reports/v1.1_entrega.md`.
+- **E8.3 (P1) sigue pendiente de grabación del autor**; el guion está actualizado a v1.1.0 y no se incluye video sintético. S7 (pricing) queda exploratorio/recortado; E6.3 API omitida (P2).
 
 ## 8. Referencias
 

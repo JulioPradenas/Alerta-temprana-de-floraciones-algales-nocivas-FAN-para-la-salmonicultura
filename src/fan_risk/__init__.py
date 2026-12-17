@@ -6,6 +6,6 @@ el producto es *semanal* porque la resolución de 300 m es mensual, y el índice
 *alerta sobre riesgo* en lugar de estimar pérdidas.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.1.0"
 
 __all__ = ["__version__"]
