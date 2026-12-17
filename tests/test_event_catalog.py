@@ -12,6 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS_PATH = ROOT / "reports" / "eventos" / "corpus.yaml"
 CATALOG_PATH = ROOT / "reports" / "eventos" / "event_catalog.yaml"
 CATALOGO_INICIAL = {"reloncavi_2016", "comau_2021", "magallanes_2026"}
+CATALOGO_AMPLIADO = {
+    "chiloe_pilpilehue_2019",
+    "reloncavi_2019_prealerta",
+    "quellon_tepun_2020",
+    "aysen_2022",
+    "reloncavi_2023",
+    "hornopiren_2024",
+    "aysen_2024",
+}
 
 
 def _cargar(path: Path) -> dict:
@@ -36,15 +45,13 @@ def test_corpus_tiene_al_menos_20_fragmentos_y_fuentes_primarias():
 def test_catalogo_completo_y_sin_campos_sin_cita():
     data = _cargar(CATALOG_PATH)
     registros = [EventRecord.model_validate(e) for e in data["events"]]
-    assert CATALOGO_INICIAL.issubset({r.event_id for r in registros})
-    assert len(registros) >= 10
+    assert {r.event_id for r in registros} == CATALOGO_INICIAL | CATALOGO_AMPLIADO
     fragmentos = _fragmentos()
     for registro in registros:
         assert validar_citas(registro, fragmentos) == []
         assert registro.citas  # todos los eventos tienen evidencia
         assert registro.fuente_url
-    assert all(r.revision_humana for r in registros if r.event_id in CATALOGO_INICIAL)
-    assert all(not r.revision_humana for r in registros if r.event_id not in CATALOGO_INICIAL)
+    assert all(r.revision_humana for r in registros)  # las 10 fichas revisadas el 16-dic-2026
 
 
 def test_cita_fuera_de_fragmento_se_detecta():

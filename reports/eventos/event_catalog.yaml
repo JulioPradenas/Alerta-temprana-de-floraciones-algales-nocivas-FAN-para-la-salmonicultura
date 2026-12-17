@@ -202,7 +202,7 @@ events:
       debido a la presencia de concentraciones sobre las 250 células por ml de Pseudochattonella cf verruculosa,
       en superficie, activando en forma inmediata su plan de acción ante mortalidades masivas.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F36
@@ -256,7 +256,7 @@ events:
       Según lo informado por Invermar, a la fecha se ha retirado 861.067 peces, por lo que se concluye que el
       evento FAN causado por la microalga Cochlodinium sp, afectó a un 92% de la población del centro de cultivo.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F37
@@ -287,7 +287,7 @@ events:
         cita: "centro de cultivo “Tepun (102043)”"
 
   - event_id: aysen_2022
-    taxon: Pseudochattonella verruculosa, Pseudochattonella spp. y Rizhosolenia aff. setigera
+    taxon: Pseudochattonella verruculosa; Pseudochattonella spp.; Rhizosolenia aff. setigera
     tipo: mortalidad
     fecha_inicio: null
     fecha_fin: null
@@ -311,7 +311,7 @@ events:
       operando en las agrupaciones señaladas, notificaron sólo presencia de microalgas sin mortalidades masivas
       asociadas.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F39
@@ -357,7 +357,7 @@ events:
       corresponde al 1,9%. El total de la mortalidad ya fue retirada y llevada a su disposición final, procesos
       que fueron fiscalizados y verificados por funcionarios de Sernapesca de Los Lagos.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F42
@@ -404,7 +404,7 @@ events:
       Multi-X S.A. y Productos del Mar Ventisqueros S.A. a Sernapesca corresponde a 288,3 toneladas en total,
       información que se actualiza diariamente.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F44
@@ -429,7 +429,7 @@ events:
         cita: "mortalidad total informada"
 
   - event_id: aysen_2024
-    taxon: Pseudochatonella spp
+    taxon: Pseudochattonella spp.
     tipo: mortalidad
     fecha_inicio: null
     fecha_fin: null
@@ -449,7 +449,7 @@ events:
       La microalga Pseudochatonella spp, detectada en esta contingencia provocó la mortalidad de 4.994,32
       toneladas de salmones.
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       taxon:
         fragment_id: F47
@@ -495,7 +495,7 @@ events:
       centros de cultivo de la ACS 2, se ha determinado activar de forma preventiva las medidas asociadas a la
       pre-alerta acuícola establecidas en el Reglamento Ambiental de la Acuicultura (RAMA).
     confianza: alta
-    revision_humana: false
+    revision_humana: true
     citas:
       tipo:
         fragment_id: F48

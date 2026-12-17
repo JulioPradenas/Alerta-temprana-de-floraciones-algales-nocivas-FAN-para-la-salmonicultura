@@ -28,6 +28,16 @@ MIN_CASOS = 3
 MIN_CONTROLES = 2
 ROLES = ("caso", "control")
 EVENTOS = ("reloncavi_2016", "comau_2021", "magallanes_2026")
+#: Catálogo ampliado: eventos cuyas ACS no estaban en el C4 original.
+#: ``reloncavi_2023`` y ``reloncavi_2019_prealerta`` reutilizan los sitios de
+#: ACS 2 del catálogo original y no se repiten aquí.
+EVENTOS_C4_AMPLIADO = (
+    "chiloe_pilpilehue_2019",
+    "quellon_tepun_2020",
+    "aysen_2022",
+    "hornopiren_2024",
+    "aysen_2024",
+)
 
 
 @dataclass(frozen=True)
@@ -76,7 +86,9 @@ def cargar_sitios(path: str | Path) -> list[Sitio]:
     return sitios
 
 
-def validar_catalogo(sitios: list[Sitio]) -> dict[str, dict[str, int]]:
+def validar_catalogo(
+    sitios: list[Sitio], eventos: tuple[str, ...] = EVENTOS
+) -> dict[str, dict[str, int]]:
     """Valida el mínimo C4 y devuelve el conteo por evento y rol.
 
     Raises
@@ -95,7 +107,7 @@ def validar_catalogo(sitios: list[Sitio]) -> dict[str, dict[str, int]]:
     vistos_centro: set[str] = set()
 
     for s in sitios:
-        if s.evento not in EVENTOS:
+        if s.evento not in eventos:
             problemas.append(f"evento inesperado: {s.evento!r}")
         if s.rol not in ROLES:
             problemas.append(f"rol inesperado: {s.rol!r} (sitio {s.centro})")
@@ -121,7 +133,7 @@ def validar_catalogo(sitios: list[Sitio]) -> dict[str, dict[str, int]]:
         d = por_evento.setdefault(s.evento, {"caso": 0, "control": 0})
         d[s.rol] = d.get(s.rol, 0) + 1
 
-    for evento in EVENTOS:
+    for evento in eventos:
         d = por_evento.setdefault(evento, {"caso": 0, "control": 0})
         if d.get("caso", 0) < MIN_CASOS:
             problemas.append(f"{evento}: {d.get('caso', 0)} casos < {MIN_CASOS}")

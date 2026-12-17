@@ -1,0 +1,8 @@
+{
+  "protocolo": "docs/protocolo_evaluacion_ampliada.md",
+  "version": "1.0",
+  "fecha_registro": "2026-12-16",
+  "sha256": "ad0bafec33d72c81cc37ea0d5eaa318d83bc2b61e7feb0c9bd1fb064d6944a9c",
+  "estado": "pre-registrado; resultados no calculados",
+  "nota": "El SHA-256 es el del archivo docs/protocolo_evaluacion_ampliada.md en el momento del pre-registro. Ver docs/protocolo_evaluacion_ampliada.sha256."
+}

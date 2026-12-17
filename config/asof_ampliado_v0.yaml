@@ -1,0 +1,89 @@
+# Evaluación histórica ampliada del índice v0 (pre-registro 16-dic-2026).
+# Mismo pipeline as-of de S4; cambia la cohorte de eventos/sitios, no la regla.
+version: "0.1.0"
+name: "evaluacion_ampliada_v0"
+protocol: "docs/protocolo_evaluacion_ampliada.md"
+status: "pre-registrado"
+window_days: 7
+issue_weekday: 0
+issue_period: ["2016-01-04", "2026-12-14"]
+latency_days:
+  chl_4km: 8
+load_period: ["2017-01-02", "2025-12-29"]
+lead_window_days: [7, 14]
+event_exclusion_days: 14
+cohorte_primaria: ["chiloe_pilpilehue_2019", "quellon_tepun_2020", "aysen_2022", "reloncavi_2023", "hornopiren_2024", "aysen_2024"]
+cohorte_secundaria: ["reloncavi_2016", "comau_2021", "magallanes_2026"]
+descriptivo: ["reloncavi_2019_prealerta"]
+criterio_replicacion: {eventos_alertados_min: 2, eventos_evaluables: 6}
+sites:
+  original: "reports/spike/C4_sites.csv"
+  ampliado: "reports/spike/C4_sites_ampliado.csv"
+  reutilizar_acs2_para: ["reloncavi_2023", "reloncavi_2019_prealerta"]
+# Fecha de referencia y exactitud. date_exact=false = fecha de reporte (o
+# referencia aproximada, en el caso de reloncavi_2016); no es el inicio real.
+events:
+  reloncavi_2016:
+    date: "2016-03-01"
+    date_exact: false
+    origen_fecha: "verano austral 2016 (feb-mar); referencia aproximada de S4"
+    acs: ["2"]
+    sitio_fuente: "reloncavi_2016"
+  chiloe_pilpilehue_2019:
+    date: "2019-03-14"
+    date_exact: true
+    origen_fecha: "mortalidad notificada el 14-mar-2019"
+    acs: ["10B"]
+    sitio_fuente: "chiloe_pilpilehue_2019"
+  quellon_tepun_2020:
+    date: "2020-04-02"
+    date_exact: true
+    origen_fecha: "mortalidad ocurrida el 2-abr-2020"
+    acs: ["12A"]
+    sitio_fuente: "quellon_tepun_2020"
+  comau_2021:
+    date: "2021-04-02"
+    date_exact: true
+    origen_fecha: "noticia SERNAPESCA 2-abr-2021"
+    acs: ["17A"]
+    sitio_fuente: "comau_2021"
+  aysen_2022:
+    date: "2022-01-13"
+    date_exact: false
+    origen_fecha: "fecha de reporte; sin fecha de inicio en la fuente"
+    acs: ["31A", "30A", "30B"]
+    sitio_fuente: "aysen_2022"
+  reloncavi_2023:
+    date: "2023-11-29"
+    date_exact: false
+    origen_fecha: "fecha de reporte"
+    acs: ["2"]
+    sitio_fuente: "reloncavi_2016"
+  hornopiren_2024:
+    date: "2024-04-19"
+    date_exact: false
+    origen_fecha: "fecha de reporte"
+    acs: ["17B"]
+    sitio_fuente: "hornopiren_2024"
+  aysen_2024:
+    date: "2024-01-09"
+    date_exact: false
+    origen_fecha: "fecha de reporte"
+    acs: ["22B"]
+    sitio_fuente: "aysen_2024"
+  magallanes_2026:
+    date: "2026-10-09"
+    date_exact: true
+    origen_fecha: "noticia SERNAPESCA 9-oct-2026"
+    acs: ["43A", "43B"]
+    sitio_fuente: "magallanes_2026"
+  reloncavi_2019_prealerta:
+    date: "2019-10-24"
+    date_exact: false
+    origen_fecha: "fecha de reporte"
+    acs: ["2"]
+    sitio_fuente: "reloncavi_2016"
+    descriptivo: true
+sensitivity:
+  z_thresholds: [1.5, 2.0, 2.5, 3.0]
+  persistences: [1, 2, 3]
