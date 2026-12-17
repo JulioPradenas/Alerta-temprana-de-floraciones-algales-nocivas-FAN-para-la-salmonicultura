@@ -61,3 +61,8 @@ De cada ACS de control se toman los **dos centros más cercanos** al conjunto de
 - La unidad es la ACS: los casos son todos los centros con coordenada de la ACS afectada, no centros con mortalidad individual confirmada. En Aysén 2022 la nota informa 5 centros afectados sin nombrarlos; en Hornopirén 2024 y Aysén 2024 tampoco se nombran; en Chiloé 2019 se nombra Pilpilehue pero no se encuentra código en SUBPESCA.
 - Los controles son de conveniencia y no cubren todos los centros de las ACS de control: dos centros por ACS. No se verificó ausencia de otros eventos FAN en la ventana; se asume "sin reporte en el catálogo" como en el C4 original.
 - `reloncavi_2023` reutiliza sitios del C4 original (ACS 2) por estar ya representada; no es una muestra independiente de 2016.
+
+
+## Evaluación posterior
+
+El pre-registro se ejecutó después de congelarlo: **0/6 eventos nuevos con alerta en la ventana primaria (0/9 con los originales)**; no cumple el criterio ≥2/6. Ver `reports/evaluacion_ampliada/resultados.md`. Esta ampliación no cambia el no-go de S4.

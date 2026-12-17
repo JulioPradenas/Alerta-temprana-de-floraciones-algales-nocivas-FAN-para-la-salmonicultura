@@ -1,0 +1,10 @@
+regla,cohorte,eventos,eventos_evaluables,eventos_alertados,recall
+indice_v0_alerta,primaria,6,6,0,0.0
+indice_v0_alerta,secundaria,3,3,0,0.0
+indice_v0_alerta,total_9,9,9,0,0.0
+senal_chl_ge_1,primaria,6,6,2,0.3333333333333333
+senal_chl_ge_1,secundaria,3,3,1,0.3333333333333333
+senal_chl_ge_1,total_9,9,9,3,0.3333333333333333
+z_chl_ge_2_sin_persistencia,primaria,6,6,0,0.0
+z_chl_ge_2_sin_persistencia,secundaria,3,3,1,0.3333333333333333
+z_chl_ge_2_sin_persistencia,total_9,9,9,1,0.1111111111111111

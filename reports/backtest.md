@@ -2,6 +2,9 @@
 
 **Fecha:** 16-dic-2026 · **Estado:** E4.1–E4.3 implementados y ejecutados con historia CHL 4 km 2011–2015 para hacer evaluable Reloncaví 2016. El resultado **no cumple** el criterio de éxito pre-registrado para el nivel Alerta. **Decisión (16-dic-2026):** se acepta el no-go y se pivota a un **monitor semanal/nowcast** y un **estudio de factibilidad con resultado negativo** (ADR-11, `reports/s4_decision.md`); E4.4/E4.5 de alerta temprana se cancelan. **No es una validación prospectiva.**
 
+
+> **Evaluación ampliada (16-dic-2026):** tras pre-registrar `docs/protocolo_evaluacion_ampliada.md`, se evaluaron 6 eventos nuevos con 156 sitios CHL 4 km. Resultado: **0/6 eventos nuevos con alerta en la ventana 7–14 d** (0/9 con los originales); carga 210/66.622 = 0,32 % en el C4 ampliado. Es replicación histórica negativa y no reabre este no-go. Ver `reports/evaluacion_ampliada/resultados.md`.
+
 ## Qué se implementó
 
 - `src/fan_risk/eval/asof.py`: features semanales as-of; cada fila es una emisión del lunes `week_start`. Cada fuente usa el último día disponible (`week_start − latencia`) y una ventana móvil de 7 días. La climatología se recalcula con `only_prior_years=True` (solo años anteriores; no usa el año objetivo ni años futuros).

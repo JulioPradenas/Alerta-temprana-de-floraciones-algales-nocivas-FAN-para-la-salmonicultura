@@ -1,0 +1,28 @@
+{
+  "fecha_ejecucion_utc": "2026-12-17T02:04:21+00:00",
+  "protocolo": "docs/protocolo_evaluacion_ampliada.md",
+  "protocolo_sha256": "ad0bafec33d72c81cc37ea0d5eaa318d83bc2b61e7feb0c9bd1fb064d6944a9c",
+  "config_sha256": "159c2962c2a4d6aff93f9bd4602925ef17cbb0d70ba89cc6a659f50d8bb77187",
+  "features": "data/processed/backtest_asof_ampliado_chl_site_week.parquet",
+  "features_sha256": "51d6b3cb9ffb8f397d4c2e0b22f274d125b834db0d373d112061503e13736c82",
+  "features_filas": 89232,
+  "sitios": 156,
+  "semanas": 572,
+  "regla_primaria": "alert_flags(z_threshold=2, persistence_weeks=2, coverage_min=0.15); solo CHL 4 km MY, latencia 8 d, ventana 7–14 d",
+  "cohorte_primaria": [
+    "chiloe_pilpilehue_2019",
+    "quellon_tepun_2020",
+    "aysen_2022",
+    "reloncavi_2023",
+    "hornopiren_2024",
+    "aysen_2024"
+  ],
+  "cohorte_secundaria": [
+    "reloncavi_2016",
+    "comau_2021",
+    "magallanes_2026"
+  ],
+  "descriptiva": [
+    "reloncavi_2019_prealerta"
+  ]
+}

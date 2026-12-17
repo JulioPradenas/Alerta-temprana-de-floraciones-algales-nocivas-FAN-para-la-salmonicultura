@@ -282,6 +282,10 @@ campos escalares y las listas/diccionarios como JSON (`acs_json`,
   (verano austral) según Mardones 2021 y León-Muñoz 2018; la etiqueta histórica
   “abril-2016” de C2/C4/S3 se conserva con nota.
 
+## Evaluación histórica ampliada — salidas (16-dic-2026)
+
+`reports/evaluacion_ampliada/resultados.md` documenta la evaluación pre-registrada de 6 eventos nuevos (9 de mortalidad con los originales). Las tablas versionadas son: `eventos.csv` (una fila por evento: cohorte, evaluabilidad, alerta, lead, conteos de casos/controles y z máximo), `reglas.csv` (recall por regla y cohorte), `carga.csv` (sitio-semanas evaluables y alertas por ámbito), `carga_acs.csv` (lectura ACS-semana), `sensibilidad.csv` (rejilla z×persistencia), `sitios_evento.csv` (emparejamiento evento→sitio con roles) y `manifiesto.json` (hashes de protocolo, config y features, fecha de ejecución). La regla primaria es la misma del índice v0 (`z_chl ≥ 2` dos semanas consecutivas, cobertura ≥ 0,15) y solo usa CHL 4 km MY; no incluye precursores. El protocolo congelado está en `docs/protocolo_evaluacion_ampliada.md` y su hash en `.sha256`.
+
 ## `fact_atmosfera_site_day` y `fact_atmosfera_site_week` — ERA5 por sitio (S3, E3.2)
 
 Se generan con `scripts/build_atmosfera.py` a partir de los Parquet mensuales de ERA5 (`derived-era5-single-levels-daily-statistics`, 0,25°). Para cada centro C4 se toma la celda de rejilla más cercana (distancia local corregida por `cos(lat)`), se reporta `era5_distance_deg` y se acepta si queda dentro de 0,5°; si no, las variables quedan `NaN` y `available=False`. **No se imputa.**

@@ -1,0 +1,7 @@
+ambito,regla,n_sitios,n_sitio_semana_evaluables,n_sitio_semana_alerta,tasa_alerta
+C4_original_21,alerta,21,8372,91,0.010869565217391304
+C4_original_21,senal_chl,21,8372,866,0.10344003822264691
+C4_ampliado_156,alerta,156,66622,210,0.0031521119149830385
+C4_ampliado_156,senal_chl,156,66622,6946,0.1042598541022485
+C4_ampliado_sitios_nuevos_135,alerta,135,58250,119,0.0020429184549356225
+C4_ampliado_sitios_nuevos_135,senal_chl,135,58250,6080,0.10437768240343348

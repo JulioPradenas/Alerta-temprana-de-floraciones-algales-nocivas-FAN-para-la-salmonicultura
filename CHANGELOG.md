@@ -4,7 +4,7 @@
 
 - Catálogo S5: se revisaron las 7 fichas nuevas contra las notas de SERNAPESCA; 10/10 eventos con `revision_humana=true`, 49 fragmentos de 16 fuentes.
 - C4 ampliado: 135 sitios nuevos (115 casos, 20 controles) en ACS 10B, 12A, 17B, 22B y 31A/30A/30B; `reloncavi_2023` reutiliza ACS 2.
-- Evaluación histórica ampliada pre-registrada (`docs/protocolo_evaluacion_ampliada.md`, SHA-256 `ad0bafec33d72c81cc37ea0d5eaa318d83bc2b61e7feb0c9bd1fb064d6944a9c`); resultados aún no calculados.
+- Evaluación histórica ampliada pre-registrada (`docs/protocolo_evaluacion_ampliada.md`, SHA-256 `ad0bafec33d72c81cc37ea0d5eaa318d83bc2b61e7feb0c9bd1fb064d6944a9c`) y ejecutada: **0/6 eventos nuevos con alerta en la ventana primaria (0/9 con los originales)**; resultado negativo, ver `reports/evaluacion_ampliada/resultados.md`.
 
 ## En preparación — capa operativa NRT (2026-12-16)
 
