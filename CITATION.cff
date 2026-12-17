@@ -3,14 +3,15 @@ message: "Si usas este software o los datos derivados, cítalo con los metadatos
 title: "Monitoreo semanal de floraciones algales nocivas (FAN) en la salmonicultura chilena"
 abstract: >-
   Monitor abierto semanal/nowcast de condiciones observadas de clorofila y
-  contexto físico en 21 centros C4 de Los Lagos y Magallanes, a partir de datos
-  de Copernicus Marine, reanálisis físico y ERA5. Incluye un backtest as-of
-  como estudio de factibilidad con resultado negativo para alerta temprana a
-  7–14 días, catálogo de eventos con citas y protocolo de monitoreo. No es una
-  alerta oficial ni reemplaza a IFOP o SERNAPESCA.
+  contexto físico en 21 centros C4 de Los Lagos y Magallanes, con capa
+  operativa NRT y automatización semanal. Incluye backtest as-of (0/3 alertas),
+  evaluación histórica ampliada a 156 sitios y 9 eventos de mortalidad
+  (0/6 eventos nuevos con alerta), catálogo revisado de 10 eventos con citas,
+  protocolo de monitoreo y registro prospectivo 2026–27. No es una alerta
+  oficial ni reemplaza a IFOP o SERNAPESCA.
 type: software
-version: "1.0.0"
-date-released: "2026-12-16"
+version: "1.1.0"
+date-released: "2026-12-17"
 license: MIT
 authors:
   - family-names: Pradenas

@@ -1,5 +1,7 @@
 # S8 — Cierre, reporte y release v1.0
 
+> **Nota (17-dic-2026, v1.1.0):** este memo documenta el cierre original en v1.0.0. El estado vigente se consolida en **v1.1.0**; ver `reports/v1.1_entrega.md`. El pendiente E8.3 (video P1) sigue igual.
+
 **Fecha:** 16-dic-2026 · **Versión:** 1.0.0
 
 ## Estado por ticket

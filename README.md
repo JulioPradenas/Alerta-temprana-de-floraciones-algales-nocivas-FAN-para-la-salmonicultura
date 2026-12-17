@@ -6,11 +6,11 @@ Costo cero · datos 100 % abiertos · código reproducible.
 [![CI](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml/badge.svg)](https://github.com/JulioPradenas/fan-salmonicultura-chile/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
-[![Release](https://img.shields.io/badge/release-v1.0.0-green)](https://github.com/JulioPradenas/fan-salmonicultura-chile/releases/tag/v1.0)
+[![Release](https://img.shields.io/badge/release-v1.1.0-green)](https://github.com/JulioPradenas/fan-salmonicultura-chile/releases/tag/v1.1)
 
 **Sitio público:** <https://juliopradenas.github.io/fan-salmonicultura-chile/> · **Registro prospectivo:** <https://juliopradenas.github.io/fan-salmonicultura-chile/reports/prospective/estado.md> · actualización semanal automática (GitHub Actions + Pages).
 
-> **Estado (16-dic-2026, v1.0.0 + capa operativa NRT, protocolo 1.1):** S0–S6 cerrados; S8 cerrado con **release v1.0.0** (video P1 con guion pendiente de grabación). El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo ampliado a **10 eventos** y 49 fragmentos de 16 fuentes, **10/10 fichas revisadas** (`revision_humana=true`; revisión documental en `reports/eventos/revision_ampliacion.md`), con etiquetas in-situ en `reports/eventos/insitu_labels.csv`; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos. C4 ampliado a las ACS 10B, 12A, 17B, 22B y 31A/30A/30B (135 sitios nuevos) y evaluación histórica ampliada **pre-registrada y ejecutada** en `docs/protocolo_evaluacion_ampliada.md`: **0/6 eventos nuevos con alerta en la ventana primaria** (0/9 con los originales), resultado negativo que no reabre el no-go; ver `reports/evaluacion_ampliada/resultados.md`. S6: dashboard v1, boletín con hash del protocolo y automatización local con `scripts/update_monitor_weekly.py`; el corte operativo usa CHL 4 km NRT (latencia medida 1,96 d, corte 2026-12-12) y muestra 7 anomalías fuertes en Magallanes; ver [operación NRT](reports/operacion_nrt.md). La actualización semanal está programada en GitHub Actions (`.github/workflows/monitor-weekly.yml`) y se publica en GitHub Pages. El seguimiento prospectivo 2026–27 está pre-registrado en `docs/protocolo_prospectivo.md`, con log semanal y reporte público; API E6.3 omitida (P2). S7 (pricing) queda exploratorio/recortado. Ver [informe técnico](reports/informe_tecnico.md), [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md), [catálogo de eventos](reports/event_catalog.md), [entrega S6](reports/s6_entrega.md), [cierre S8](reports/s8_entrega.md) y [changelog](CHANGELOG.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
+> **Estado (17-dic-2026, release v1.1.0):** S0–S6 cerrados; S8 cerrado en **v1.0.0** y consolidado en **v1.1.0** (video P1 con guion actualizado y grabación pendiente). **v1.1.0** incluye la capa operativa NRT, la automatización semanal, el registro prospectivo, el catálogo revisado, el C4 ampliado y la evaluación histórica ampliada; ver [cierre v1.1.0](reports/v1.1_entrega.md). El backtest as-of del índice v0 no cumplió el criterio pre-registrado de alerta temprana: **0/3 eventos evaluables con alerta a 7–14 días**. Tras el no-go, el proyecto pivota a **monitor semanal/nowcast** y **estudio de factibilidad con resultado negativo** (ADR-11). S5: catálogo ampliado a **10 eventos** y 49 fragmentos de 16 fuentes, **10/10 fichas revisadas** (`revision_humana=true`; revisión documental en `reports/eventos/revision_ampliacion.md`), con etiquetas in-situ en `reports/eventos/insitu_labels.csv`; extractor LLM evaluado con **F1 = 1,00** en 20 fragmentos. C4 ampliado a las ACS 10B, 12A, 17B, 22B y 31A/30A/30B (135 sitios nuevos) y evaluación histórica ampliada **pre-registrada y ejecutada** en `docs/protocolo_evaluacion_ampliada.md`: **0/6 eventos nuevos con alerta en la ventana primaria** (0/9 con los originales), resultado negativo que no reabre el no-go; ver `reports/evaluacion_ampliada/resultados.md`. S6: dashboard v1, boletín con hash del protocolo y script local `scripts/update_monitor_weekly.py`; el corte operativo usa CHL 4 km NRT (latencia medida 1,96 d, corte 2026-12-12) y muestra 7 anomalías fuertes en Magallanes; ver [operación NRT](reports/operacion_nrt.md). La actualización semanal está programada en GitHub Actions (`.github/workflows/monitor-weekly.yml`) y se publica en GitHub Pages. El seguimiento prospectivo 2026–27 está pre-registrado en `docs/protocolo_prospectivo.md`, con log semanal y reporte público; API E6.3 omitida (P2). S7 (pricing) queda exploratorio/recortado. Ver [informe técnico](reports/informe_tecnico.md), [decisión](reports/s4_decision.md), [protocolo de monitoreo](docs/protocolo_monitoreo.md), [dashboard](reports/dashboard/index.html), [informe de factibilidad](reports/backtest.md), [catálogo de eventos](reports/event_catalog.md), [evaluación ampliada](reports/evaluacion_ampliada/resultados.md), [entrega S6](reports/s6_entrega.md), [cierre S8](reports/s8_entrega.md), [cierre v1.1.0](reports/v1.1_entrega.md) y [changelog](CHANGELOG.md). Evidencias C1–C4 en `reports/spike/` y decisión inicial en `reports/memo_go_no_go.md` (tag `spike-go`). Lo que sigue documenta el diseño, los datos verificados y las mediciones; los resultados se publican con su evidencia reproducible, incluidos sus límites.
 
 ---
 
@@ -131,11 +131,11 @@ SERNAPESCA publica límites referenciales de nocividad por especie, en cél/mL, 
 
 ## Estructura del repositorio
 
-Lo que existe en la release v1.0.0:
+Lo que existe en la release v1.1.0:
 
 ```
 ├── PLAN.md                      ✅ Plan completo (v2.1), con la evidencia verificada
-├── CHANGELOG.md                 ✅ Release v1.0.0 y limitaciones conocidas
+├── CHANGELOG.md                 ✅ Historial de versiones v1.0.0 y v1.1.0
 ├── docs/
 │   ├── protocolo_prospectivo.md ✅ Pre-registro del seguimiento prospectivo 2026–27
 │   ├── backlog.md               ✅ 8 épicas, 38 tickets, ruta crítica y avance S1
@@ -153,10 +153,11 @@ Lo que existe en la release v1.0.0:
 │   ├── dashboard/index.html     ✅ Dashboard v1 de monitoreo
 │   ├── monitor_weekly_manifest.json ✅ Manifiesto S6 (protocolo + hashes)
 │   ├── s6_entrega.md            ✅ S6: dashboard v1 y boletín automatizado
-│   ├── informe_tecnico.md       ✅ Informe técnico v1.0.0
+│   ├── informe_tecnico.md       ✅ Informe técnico v1.0.0 + adenda v1.1.0
 │   ├── operacion_nrt.md         ✅ Corte operativo NRT 4 km y latencia medida
 │   ├── prospective/             ✅ estado.md + eventos_oficiales.csv (log en release)
 │   ├── s8_entrega.md            ✅ Cierre S8 y checklist de release
+│   ├── v1.1_entrega.md          ✅ Cierre v1.1.0: alcance, evidencia y pendientes
 │   ├── portafolio.md            ✅ 3 bullets verificables CV/LinkedIn
 │   ├── guion_video_3min.md      🟡 Guion del video; grabación pendiente
 │   ├── posts/                    ✅ 2 posts finales (borradores)

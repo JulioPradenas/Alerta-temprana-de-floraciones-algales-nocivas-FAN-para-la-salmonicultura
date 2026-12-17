@@ -1,18 +1,27 @@
 # Changelog
 
-## En preparación — eventos revisados y evaluación ampliada (2026-12-16)
+## v1.1.0 — 2026-12-17
 
-- Catálogo S5: se revisaron las 7 fichas nuevas contra las notas de SERNAPESCA; 10/10 eventos con `revision_humana=true`, 49 fragmentos de 16 fuentes.
-- C4 ampliado: 135 sitios nuevos (115 casos, 20 controles) en ACS 10B, 12A, 17B, 22B y 31A/30A/30B; `reloncavi_2023` reutiliza ACS 2.
-- Evaluación histórica ampliada pre-registrada (`docs/protocolo_evaluacion_ampliada.md`, SHA-256 `ad0bafec33d72c81cc37ea0d5eaa318d83bc2b61e7feb0c9bd1fb064d6944a9c`) y ejecutada: **0/6 eventos nuevos con alerta en la ventana primaria (0/9 con los originales)**; resultado negativo, ver `reports/evaluacion_ampliada/resultados.md`.
+Consolida en una versión citable todo el trabajo posterior a v1.0.0. No cambia el no-go de alerta temprana ni la regla del índice v0; reencuadra el producto como monitor semanal/nowcast con evidencia ampliada.
 
-## En preparación — capa operativa NRT (2026-12-16)
+### Operación, automatización y seguimiento
 
-- El corte vivo del monitor usa CHL 4 km NRT (latencia medida 1,96 días; cutoff 2026-12-12) con MY como fallback y para el backtest.
-- Corte 2026-12-14: 7 anomalías fuertes en Magallanes, 11 sin anomalía y 3 sin dato; `anomalia_fuerte` no es alerta.
-- Protocolo 1.1; ingestión NRT de 28 días y scripts `build_nrt_live_monitor.py`/`update_monitor_weekly.py`.
-- Ver `reports/operacion_nrt.md`. La ingesta NRT, el chequeo de frescura y la publicación en GitHub Pages se automatizan en `.github/workflows/monitor-weekly.yml` (lunes 12:30 UTC).
-- Seguimiento prospectivo 2026–27 pre-registrado (`docs/protocolo_prospectivo.md`), con log semanal en release y reporte público; la primera emisión prospectiva es 2026-12-21.
+- Capa operativa CHL 4 km NRT (latencia medida 1,96 días; cutoff 2026-12-12) con MY como fallback y para el backtest; corte 2026-12-14: 7 anomalías fuertes en Magallanes, 11 sin anomalía y 3 sin dato. `anomalia_fuerte` no es alerta.
+- Protocolo de monitoreo 1.1; ingestión NRT de 28 días y scripts `build_nrt_live_monitor.py` y `update_monitor_weekly.py`.
+- Automatización semanal en `.github/workflows/monitor-weekly.yml` (lunes 12:30 UTC): refresca NRT, valida frescura, corre tests, registra la emisión prospectiva y publica en GitHub Pages. Ver `reports/operacion_nrt.md`.
+- Seguimiento prospectivo 2026–27 pre-registrado (`docs/protocolo_prospectivo.md`): nowcast concurrente, log semanal en release y reporte público; la primera emisión prospectiva es 2026-12-21 y el cierre tentativo 2027-05-31.
+
+### Catálogo revisado, C4 ampliado y evaluación histórica
+
+- Catálogo S5 revisado: **10 eventos, 49 fragmentos de 16 fuentes, 10/10 con `revision_humana=true`**; las 7 fichas nuevas se cotejaron con las notas oficiales y se normalizaron dos grafías de taxón. Ver `reports/eventos/revision_ampliacion.md` y `reports/event_catalog.md`.
+- 5 etiquetas in-situ/oficiales en `reports/eventos/insitu_labels.csv`; auditoría de citas en `tests/test_insitu.py`.
+- C4 ampliado: 135 sitios nuevos (115 casos, 20 controles) en ACS 10B, 12A, 17B, 22B y 31A/30A/30B; `reloncavi_2023` reutiliza ACS 2. Ver `reports/spike/C4_ampliado.md`.
+- Evaluación histórica ampliada pre-registrada (`docs/protocolo_evaluacion_ampliada.md`, SHA-256 `ad0bafec33d72c81cc37ea0d5eaa318d83bc2b61e7feb0c9bd1fb064d6944a9c`) y ejecutada con 156 sitios: **0/6 eventos nuevos con alerta en la ventana primaria (0/9 con los originales)**; carga 210/66.622 = 0,32 % en el C4 ampliado. Resultado negativo; no reabre el no-go. Ver `reports/evaluacion_ampliada/resultados.md`.
+
+### Cierre y trazabilidad
+
+- Versión `1.1.0` en `pyproject.toml`, `CITATION.cff` y `fan_risk.__version__`; este changelog, `reports/v1.1_entrega.md` y `reports/informe_tecnico.md` (adenda v1.1.0) describen el estado vigente. La release v1.1 incluye el cierre sin ambigüedad respecto de v1.0.
+- Guion del video actualizado a v1.1.0; **E8.3 (P1) sigue pendiente de grabación por el autor**. No se incluye video sintético.
 
 ## v1.0.0 — 2026-12-16
 
