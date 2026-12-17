@@ -263,13 +263,15 @@ Columnas definidas en ADR-06 y PLAN.md §7.5.
 
 Implementación S5 del catálogo con evidencia. `reports/eventos/corpus.yaml`
 contiene 49 fragmentos de 16 fuentes primarias; `reports/eventos/event_catalog.yaml`
-contiene 10 eventos (3 revisados y 7 en borrador) con el esquema de ADR-06 más `citas` (campo → fragmento y
+contiene 10 eventos (10 revisados) con el esquema de ADR-06 más `citas` (campo → fragmento y
 texto citado), `fuente_url` como lista y `precision_fecha`. El Parquet tiene los
 campos escalares y las listas/diccionarios como JSON (`acs_json`,
 `centros_json`, `fuente_url_json`, `citas_json`) más `fragment_ids`.
 
-- **Estado:** revisión humana confirmada el 16-dic-2026 (`revision_humana=true` en las
-  3 filas). La extracción LLM se ejecutó sobre un golden set de 20 fragmentos
+- **Estado:** revisión documental de las 7 fichas nuevas y revisión humana confirmada
+  el 16-dic-2026; `revision_humana=true` en las 10 filas (ver
+  `reports/eventos/revision_ampliacion.md`). Se corrigieron dos grafías de taxón. La
+  extracción LLM se ejecutó sobre un golden set de 20 fragmentos
   (F1=1,00 por campo, 0 campos sin respaldo); ver `reports/llm_eval.md`.
 - **Validación:** `scripts/build_event_catalog.py` y
   `tests/test_event_catalog.py` exigen ≥20 fragmentos, una cita para cada campo
