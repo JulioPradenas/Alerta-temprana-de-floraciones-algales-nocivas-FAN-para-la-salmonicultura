@@ -57,7 +57,7 @@ La etiqueta histórica `reloncavi_2016` / “abril-2016” de C2/C4/S3 se conser
 - **ACS/región de Reloncaví:** la región y ACS 2 se apoyan en notas de SERNAPESCA posteriores (2019/2023) sobre el Seno de Reloncaví; el evento de 2016 no nombra los centros individualmente (C4 usa 3 réplicas espaciales).
 - **Centros de Magallanes:** la fuente nombra Taraba 7 y 8; C4 incluye 7 centros de ACS 43A/43B como casos de la ACS, no necesariamente todos con mortalidad verificada. El 8-oct se informaron ~300 t preliminares; al 14-oct el total fue 917,79 t.
 - **Fecha de Comau:** la nota del 2-abr-2021 dice que los planes se activaron “entre el 27 de marzo y el 1 de abril de 2021”; no fija el inicio del bloom ni una fecha de cierre. El `fecha_fin` queda nulo.
-- **Cobertura espacial:** los eventos nuevos incluyen ACS fuera de los 21 centros C4 originales (10B, 12A, 17B, 22B, 31A/30A/30B); se amplió el catálogo de sitios C4 en `reports/spike/C4_sites_ampliado.csv` y la evaluación ampliada está pre-registrada en `docs/protocolo_evaluacion_ampliada.md`. La región de Chiloé 2019 queda nula porque el texto de SERNAPESCA identifica Castro/Chiloé pero no la región de forma explícita.
+- **Cobertura espacial:** los eventos nuevos incluyen ACS fuera de los 21 centros C4 originales (10B, 12A, 17B, 22B, 31A/30A/30B); se amplió el catálogo de sitios C4 en `reports/spike/C4_sites_ampliado.csv` y la evaluación ampliada está pre-registrada y ejecutada en `docs/protocolo_evaluacion_ampliada.md` y `reports/evaluacion_ampliada/resultados.md`. La región de Chiloé 2019 queda nula porque el texto de SERNAPESCA identifica Castro/Chiloé pero no la región de forma explícita.
 
 ## E5 cerrado y ampliación posterior
 
@@ -65,5 +65,5 @@ E5.1–E5.4 quedaron cubiertos con los 3 eventos originales. Después se amplió
 
 ## Siguiente
 
-- Ejecutar la evaluación ampliada tal como está pre-registrada; no reutilizar el análisis de 3 eventos como validación de los nuevos.
+- Evaluación ampliada ejecutada tras congelar el protocolo: **0/6 eventos nuevos con alerta en la ventana primaria (0/9 con los originales)**; ver `reports/evaluacion_ampliada/resultados.md`. No reabre el no-go.
 - Mantener las etiquetas in-situ separadas del catálogo hasta su revisión específica.

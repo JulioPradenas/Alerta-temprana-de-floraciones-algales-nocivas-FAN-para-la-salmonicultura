@@ -1,0 +1,11 @@
+evento,fecha_evento,date_exact,n_emisiones_ventana,evaluable,n_casos_sitio_semana,n_casos_evaluables,n_casos_alertados_sitio_semana,n_casos_alertados,n_casos,n_controles_sitio_semana,n_controles_alertados_sitio_semana,n_controles_alertados,n_controles,alerta_en_ventana,lead_time_dias,alerta_previa_30d,lead_time_previo_30d_dias,z_chl_max_casos_ventana,z_chl_mediana_casos_ventana,n_casos_con_z_en_ventana,cohorte
+reloncavi_2016,2016-03-01,False,1,True,3,3,0,0,3,2,0,0,2,False,,False,,0.40378914556282625,0.23439591430041987,3,secundaria
+chiloe_pilpilehue_2019,2019-03-14,True,1,True,14,14,0,0,14,4,0,0,4,False,,False,,-0.11452233573269903,-0.29458318762749586,14,primaria
+quellon_tepun_2020,2020-04-02,True,1,True,23,22,0,0,23,4,0,0,4,False,,False,,1.3487499235944145,0.39165009726589917,22,primaria
+comau_2021,2021-04-02,True,1,True,5,3,0,0,5,2,0,0,2,False,,False,,0.8650831449458884,0.7232279521982893,3,secundaria
+aysen_2022,2022-01-13,False,1,True,41,37,0,0,41,4,0,0,4,False,,False,,1.629839625508353,1.4254806540675111,37,primaria
+reloncavi_2023,2023-11-29,False,1,True,3,3,0,0,3,2,0,0,2,False,,False,,-0.2714851547642315,-0.7347610277491194,3,primaria
+hornopiren_2024,2024-04-19,False,1,True,29,28,0,0,29,4,0,0,4,False,,False,,-0.05716079683910657,-0.16763865595540786,28,primaria
+aysen_2024,2024-01-09,False,1,True,8,5,0,0,8,4,0,0,4,False,,False,,0.9867510762211329,0.8079023761388948,5,primaria
+magallanes_2026,2026-10-09,True,1,True,7,7,0,0,7,2,0,0,2,False,,True,4.0,3.198969434467744,1.9691131608643488,7,secundaria
+reloncavi_2019_prealerta,2019-10-24,False,1,True,3,3,0,0,3,2,0,0,2,False,,False,,-0.47612075037306945,-0.7814480758696644,3,descriptiva
